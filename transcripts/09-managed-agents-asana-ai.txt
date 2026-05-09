@@ -1,0 +1,444 @@
+# Building with Claude Managed Agents and Asana AI Teammates
+# Speakers: Arnab Bose
+# YouTube: https://www.youtube.com/watch?v=EdmuYPBt_EM
+# Method: whisper-base
+# ============================================================
+
+[0:00] I'm going to make a little bit of the same.
+[0:07] I'm going to make a little bit of the same.
+[0:12] I'm going to make a little bit of the same.
+[0:19] I'm going to make a little bit of the same.
+[0:24] I'm going to make a little bit of the same.
+[0:31] I'm going to make a little bit of the same.
+[0:36] I'm going to make a little bit of the same.
+[0:43] I'm going to make a little bit of the same.
+[0:51] Please welcome to the stage VP of Engineering of DataDog.
+[0:57] Sesh Malah.
+[1:04] I noticed 4pm.
+[1:07] How's the energy going right now?
+[1:09] So far.
+[1:10] How are you liking the conference?
+[1:12] Great.
+[1:13] Alright.
+[1:14] Let's see some blood flowing.
+[1:15] I'll just leave it here.
+[1:21] What's on the slide?
+[1:23] Have you used any?
+[1:29] I was expecting zero hands anyways.
+[1:32] These are tools like Jigs, fixtures, gauges, and melts that you see
+[1:37] in manufacturing to produce precise and repeatable machine pods.
+[1:42] nuclear reactors, lunar landing modules that we saw this morning.
+[1:46] So machine tools for a breakthrough
+[1:48] during the industrialization period
+[1:50] that enable the scale due to the interchangeability
+[1:53] with standardization and precision.
+[1:56] So that was the inspiration for my talk
+[1:58] and what we built at Data Dog, and I will share with you
+[2:01] how all this fits into building software with Cloud Code.
+[2:05] So what you're seeing on the slide there
+[2:07] is my view of the last 18 months,
+[2:10] I think there is a different view of this graph
+[2:13] at multiple sessions today.
+[2:14] These non-scientifics, so don't please consider that my e-vowl,
+[2:18] is purely personal, but is the case of ambition with the models.
+[2:22] For most of 2025, the models were useful to me,
+[2:26] but within very narrow boundaries,
+[2:28] like local changes, small functions, tests,
+[2:31] glue code, throw away prototypes for me to learn a lot,
+[2:35] kind of learn a lot through them.
+[2:37] And then around late 2025, I think you all
+[2:39] have seen this in no-dested when the slope started to change,
+[2:43] like this exponential.
+[2:45] I started trusting Cloud with larger and more ambiguous
+[2:49] systems' scope work.
+[2:52] Before I talk about machine tools, I
+[2:57] want to go through the lineage of some ideas that let me here.
+[3:03] So this is 2024.
+[3:04] It's a write-up.
+[3:06] We were building a distributed queuing system called
+[3:09] Courier from scratch.
+[3:11] All of this was before agents, all by hand.
+[3:13] Can we believe it?
+[3:15] Like still software was built by hand then.
+[3:18] The hard part was, for any distributed system
+[3:21] that is human built or agent built,
+[3:24] it's not just building the parts, but it's building the pieces
+[3:27] and making the interaction between them
+[3:29] observable, testable, and verifiable.
+[3:33] So we were rigorous with formal modeling and simulations,
+[3:36] so you see various techniques in this post.
+[3:39] All of this is classical systems work,
+[3:41] where you identify the parts, where mistakes
+[3:44] would be expensive or hard to reverse,
+[3:46] and you raise the rigor for those parts
+[3:48] that you don't want them to slip to production.
+[3:52] The next idea was around September 2025,
+[3:56] we called it BITS Evolve.
+[3:58] It's a closed loop evolutionary optimization
+[4:00] harness inspired by AlphaEvolve from DeepMind.
+[4:05] The idea is that you let parts of code
+[4:08] improve themselves on a narrow controlled hardness.
+[4:11] I think we've seen some announcements today
+[4:13] at the keynote about dreaming and various loops.
+[4:16] So this was us trying in September 2025.
+[4:20] It's an ensemble or a council of models, big and small,
+[4:24] and they generate variants of code, whatever you designate,
+[4:28] you want them to improve.
+[4:29] In our case, it's heart functions blocks of code.
+[4:32] And then you have a cascade that you see
+[4:34] on the right-hand side of the screen
+[4:36] with benchmarks, tests, and production observability
+[4:40] decide what survives.
+[4:41] It's like natural selection.
+[4:44] So this was the first glimpse for me
+[4:47] that parts of software, maybe, could be cultivated,
+[4:50] like living organisms, like plants, or microbes,
+[4:55] and growing through variation with feedback and adaptation.
+[4:59] However, the insight was that this kind of evolution
+[5:03] is only as good as the environment it adapts within.
+[5:08] If you have bad benchmarks, they produce bad evolutions.
+[5:11] Weak observability, your optimizations are shallow.
+[5:16] So then, during this period of leap
+[5:18] or the exponential that started, we were building
+[5:21] whole distributed systems with CloudCode.
+[5:24] I mentioned the Opus 45 inflection point, where
+[5:27] I raised my ambition.
+[5:29] It wasn't like certain.
+[5:30] I didn't wake up one day and then started
+[5:33] trusting Cloud with whole systems or even my databases.
+[5:36] We have a lot of them.
+[5:38] It happened progressively.
+[5:40] Like I tried harder tasks than larger subsystems,
+[5:43] failed a lot, learned a lot through a lot of experiments,
+[5:46] and then started seeing successes around this period.
+[5:50] So what we decided to be more ambitious,
+[5:53] could we build something as big as Kafka?
+[5:57] Sure of hands, if you've heard of Kafka.
+[5:59] OK, more hands now.
+[6:01] So Kafka is a streaming service.
+[6:04] So we kind of attempted, OK, can we build this from scratch?
+[6:07] It's like repeating the same playbook
+[6:09] that we had for courier.
+[6:10] It's a queuing system, pretty close, same rigor.
+[6:13] So you will see the cascade on the right-hand side of this slide.
+[6:19] But CloudCode doing most of the construction
+[6:22] with one human building it.
+[6:25] In a few days, toward this belief,
+[6:28] we had a full functional Kafka comparable system working.
+[6:33] And we called it Helix.
+[6:35] So the source code methodology and the details are all linked
+[6:38] in this post.
+[6:38] Feel free to check them out later.
+[6:42] But taking Helix to production now
+[6:43] requires building mileage and that has been challenging for us.
+[6:49] So the next natural move for us was,
+[6:52] I spoke about bits evolve earlier, could bits evolve
+[6:56] parts of Helix the same way it evolved hot functions.
+[6:59] The ambition was like two big bricks from small functions
+[7:01] to like, can the whole component evolve?
+[7:05] Can it provide the mileage we needed so we could get to production?
+[7:08] The answer was not quite.
+[7:11] The surface area was too large.
+[7:13] Even with the verification cascade that I showed you
+[7:15] in the previous slide, quite rigorous,
+[7:18] there were too many places where the human had to interpret
+[7:21] and correct.
+[7:22] It's too multi-turned, too interactive.
+[7:25] So you're like, okay, can we look for a narrower surface?
+[7:29] Can we dial back the ambition a little bit?
+[7:32] So this post was about that.
+[7:34] So we chose our metrics aggregation server.
+[7:38] We are data docs, we have lots of metrics.
+[7:41] Could we improve the materialization logic life?
+[7:44] Not offline, like what we did with bits evolve before?
+[7:47] Can we optimize them for customer
+[7:50] with a proof carrying path around the change?
+[7:53] So a human doesn't have to review every candidate
+[7:57] that is being generated.
+[8:02] So if you look at the flow across these four projects,
+[8:05] if you observe the pattern,
+[8:07] each project exposed the bottleneck for the next.
+[8:10] There were many talks and comments today
+[8:13] about the bottleneck being moved.
+[8:16] So with Corrier, the bottleneck was construction
+[8:18] with humans building systems through careful design,
+[8:21] modeling and verification.
+[8:23] It took us one year to build Corrier.
+[8:25] And then if you compare it, it took like three days
+[8:28] to build Kafka, in like what, 12 months.
+[8:33] So with bits evolve, the bottleneck moved to the feedback loop.
+[8:36] Like the model produces variation,
+[8:39] but the harness decides what survives.
+[8:41] And with Helix, the Kafka system that we built,
+[8:43] the bottleneck moved again,
+[8:46] where agents could build large parts of the system.
+[8:48] So we have seen it.
+[8:50] But then the human have to coordinate,
+[8:53] to ship the work to production through tools
+[8:56] and mechanisms built for humans.
+[8:59] So that's the Amdus law that Dario was talking about
+[9:03] earlier today.
+[9:05] So that's the jump we are making,
+[9:07] if you look at this slide at the center,
+[9:09] from mechanization to industrialization.
+[9:12] So mechanization means agents are doing more of the work now.
+[9:16] An industrialization, if you were to borrow the metaphor,
+[9:19] and that's why I kind of introduced machine tools,
+[9:21] means work becomes repeatable,
+[9:24] verifiable, controllable, and scalable.
+[9:28] So the idea of a machine tool is,
+[9:31] I know it sounds cool,
+[9:33] but why do we need them now for agent build software?
+[9:37] Or in these for just lunar modules to land?
+[9:42] Because of the complexity and the ambiguity growing, right?
+[9:48] So each time we are trying to increase our ambition levels,
+[9:53] started from targeted changes on existing systems.
+[9:56] In the last four months, about 90% of data
+[9:59] dog used AI coding tools for production code.
+[10:02] That's roughly 3000 engineers.
+[10:04] And cloud code drove at least two thirds of that.
+[10:08] And most of the work as I described about Helix
+[10:11] was still single human driving,
+[10:12] like one engineer steering one or more agent sessions.
+[10:17] And the work was moving across this map,
+[10:20] more complex to generate on one axis,
+[10:22] and more ambiguous to verify on the other axis.
+[10:27] Here are a few concrete examples.
+[10:29] I'm not going to enumerate all of these,
+[10:31] but feel free to take a picture if useful.
+[10:34] And if any of these resonate with you,
+[10:36] I'm happy to chat about more afterward a later on.
+[10:40] But the main point I want to underline here is that
+[10:43] these are generating personalized flows
+[10:45] in our software development lifecycle,
+[10:48] because one human could do a lot more than what they were used
+[10:52] to do before.
+[10:55] So for engineers in the software delivery
+[10:58] world, a lifecycle I was talking about,
+[11:01] if I were to use the word flow,
+[11:03] it used to mean direct relationship
+[11:05] between intent and code.
+[11:08] You understood the problem, you wrote the code,
+[11:10] you tested it, you reviewed it, you shipped it,
+[11:13] you operated it, you repeated again
+[11:15] over and over again, but with agents,
+[11:18] that abstraction level is changing rapidly.
+[11:20] I haven't seen code, I mean, I haven't seen code in a while,
+[11:24] I've made my piece with it because I've been a manager for a while,
+[11:27] but many people, like they're still trying to go through
+[11:30] their seven stages of grief of not seeing code
+[11:33] on a day-to-day basis.
+[11:35] So you're no longer writing the code,
+[11:36] you're shaping the work, you're deciding what the agent should see.
+[11:39] We saw the key notes today, like outcomes, right?
+[11:42] What tools should it have?
+[11:44] What success means?
+[11:45] How failure should be detected?
+[11:47] All of this is powerful, it's like everyone's promoted three levels up
+[11:51] into management chain, which they weren't signed up for,
+[11:54] engineers, right?
+[11:56] Because it's a huge leap, and it's also disorienting,
+[11:59] it's like you pushed against gravity very fast,
+[12:03] it can feel sickening, right?
+[12:05] We haven't acclimated to this altitude of working,
+[12:09] specifically engineers who love looking at code.
+[12:12] So before this jump in moral capabilities,
+[12:16] the human team was the factory.
+[12:19] Tools were designed around human attention, our judgment,
+[12:23] and the operational memory of what's actually happening in production
+[12:27] is in this human organization, our collective brains, our minds.
+[12:34] Connecting back to career, like I said, only 12 months ago,
+[12:38] this was the world we were in, and only four months ago,
+[12:42] it continued and started to change.
+[12:45] And that's the inflection point with Cloud Code on Opus 45.
+[12:50] We are starting to see one lead human coordinate multiple interactive
+[12:55] sessions, I've seen like many screenshots of like parallel sessions,
+[12:59] like cranking out stuff, it's disorienting for me to personally watch.
+[13:04] Three, four, five agents working on different parts.
+[13:07] I heard Jared today saying he's doing 10 things at a time,
+[13:09] like the stuff she was showing was only 10% of his whatever time being spent.
+[13:15] So these tools were still human shaped.
+[13:18] The agents for two orders of magnitude faster,
+[13:20] and this tool chain is in belt for their speed.
+[13:24] So what happened is the human became the bridge between agent execution
+[13:28] and the human shaped systems.
+[13:31] And now all these operational knowledge,
+[13:34] like you wake up at night, something broken, it's just in that person's head.
+[13:39] And probably in some markdown files that agents work down and in between them.
+[13:46] So that for the amplified with cloud managed agents, right?
+[13:50] So agents are doing a lot more background work.
+[13:54] Right, it's compute.
+[13:57] And they start taking judgment bearing roles.
+[14:00] Meaning they are not just following your instructions anymore,
+[14:02] they're making their own decisions.
+[14:04] And they're running longer for hours, sometimes overnight,
+[14:08] sometimes for days.
+[14:09] I don't know the longest task, someone like benchmark 20 hours, 28 hours.
+[14:15] So they construct their own tools in these sessions, the right drone code.
+[14:20] And the mismatch is still there, like each agent invents its own tools,
+[14:24] its own glue, its own conventions.
+[14:27] And that system becomes really hard to share an operate.
+[14:31] You can see the blur between what the agent sessions produced as like intermediate tools
+[14:37] and what is your product doing like your code.
+[14:41] You get a lot of output fast.
+[14:44] A lot of it is useful, but some of it can look like false progress.
+[14:48] And most of the tool construction that only makes sense in that local session.
+[14:52] And you start to see that blur.
+[14:55] So this is where I felt we need something more structural.
+[15:00] If agents are going to build and operate large parts of our systems of a databases,
+[15:05] which are mission critical, they need the equivalent of this machine tool concept
+[15:09] that I'm trying to introduce.
+[15:12] So temper is a machine tool.
+[15:15] The idea is instead of agent inventing disconnect tools for every local need,
+[15:21] it produces precise specifications of the intent on problem domain.
+[15:27] It is a machine tool in the same sense that a jig or a CNC machine,
+[15:31] have you seen some of those computer aided hot machines where you give them specifications
+[15:36] of what your screw threading needs to be, what this needs to be,
+[15:39] this is extremely repeatable.
+[15:40] You can run them and you can build aircrafts and things like that with them.
+[15:44] So in this case, the agent does not improvise the final mechanism each time.
+[15:48] It produces the precise description and it rates with temper or a temper like mechanism
+[15:55] to make something work first.
+[15:57] And then later turn that into something repeatable, checkable and reusable.
+[16:01] So you could actually build a software factory around your code base.
+[16:10] So that's the concept of a dark factory.
+[16:15] Simon Wilson of Simon Wilson dot net.
+[16:19] Pretty amazing blog.
+[16:20] I think he is one of the most influential AI voices right now in teaching how to work
+[16:24] with agents and build software has been popularizing this phrase called dark factory.
+[16:30] I think it's a pretty good encapsulation of a software process where the agents keep working
+[16:36] without the humans on the virtual factory floor.
+[16:39] You can turn off the lights.
+[16:42] So the human role now becomes like designing the factory and the constraints and the outcomes
+[16:46] and the verification loop.
+[16:47] So this thing can run for hours and days and weeks, producing what you wanted to produce.
+[16:54] So something like temper can fill in this role of a machine tool to build such factories.
+[17:00] Let's look at a dark factory concretely with helix as a target.
+[17:07] What I shared about helix.
+[17:09] It's a Kafka like streaming service.
+[17:12] It is probably one of the five expensive services we are running at data.
+[17:16] Like Kafka.
+[17:17] So we have been shadowing our production workloads with helix.
+[17:20] In some cases, we actually believe it can be materially cheaper than our current production solution.
+[17:26] Can you believe it?
+[17:26] We took, it took like a week to build it and we started shadowing it and we saw like two to five
+[17:32] X opportunities that it can be cheaper.
+[17:35] But getting from this promising state to production still takes to work on the mileage.
+[17:42] This system needs to earn that it can run and multiple people can operate it, not just
+[17:47] the person who built it.
+[17:50] So we created a bunch of synthetic workloads that models our production shapes.
+[17:56] And we constructed a factory.
+[17:59] So software factory for helix uses temper in three distinct ways.
+[18:04] First, as an agent control plan to cloud managed agents,
+[18:10] where the sessions, roles, work use and operational life cycle are more precisely managed.
+[18:16] Second, as a way for agents to build their own tools with small temper apps,
+[18:22] bridging the STLC tooling, like get CI deployment.
+[18:27] And third, as a helix control API, the interface that and the life cycle surface around the helix data
+[18:34] plan to exercise this workload. So that was a surprise to me.
+[18:42] The surprise was it started to feel more general than agent infrastructure.
+[18:47] A lot of software, if you squint closely, is just control logic around database,
+[18:54] APIs around state, policies around mutation, life cycle transitions,
+[19:01] integrations with external systems.
+[19:04] So temper could be this universal in a sense that it can be applied to any software that has
+[19:10] this shape I described. Before I go deeper into how temper works, you might be wondering at this
+[19:16] point, why is this different from asking cloud code to build a crud app like in TypeScript or Python?
+[19:23] Cloud can do that very well. We have seen like lots of PRs and lots of code going.
+[19:28] However, in normal crud apps, the control logic is spread across routes, database constraints,
+[19:34] service code, background jobs and documentation. It may all have good tests and coverage,
+[19:40] but the operational model, which is generally a state machine shaped, is mostly implicit in the
+[19:46] code base. So the idea is temper makes that state machine explicit. This isn't particularly novel.
+[19:54] We had this with runtimes like Erlang, Erlang OTP for decades, actor runtimes, and more recently with
+[20:01] workflow engines and durable execution runtimes like temporal. They all have like popularized this
+[20:07] precise runtimes so you can like run in municipal applications. So let's look at some temper
+[20:13] internals to understand. On the build path for temper, it asks for this operational domain I'm
+[20:23] describing about the model, what you want in the form of a blueprint. Like what are the states
+[20:29] which transitions are legal? Who can request them? What effects are allowed? What invariance must hold?
+[20:38] What happens if a tool call fails? So the agent will often iterate and arrive at this blueprint
+[20:45] or multiple turns. Think of it like it's its own plan mode to arrive instead of arriving at a
+[20:51] markdown file of some description. It could arrive at this precise declarative artifacts.
+[20:58] And then you have a compiler equivalent like temper, verify it, and it can hard deploy into a runtime.
+[21:05] There are other runtimes who does this like Erlang Beam does that if you have heard of it. Anybody heard of
+[21:12] Erlang Beam? There you go. So the runt path feels the same as any other crud shaped API. You wouldn't
+[21:19] notice the difference. It's important to note that the agent is not generating arbitrary application
+[21:25] code directly. We have raised the abstraction. It's generating a structured description that
+[21:32] compiles into our entimation. The compilation step is outside the Erlang. It's same like you write
+[21:38] Rust code and you give it to Rust compiler. So temper turns this blueprint into something called
+[21:45] formal state transitions. It's very common in functional programming and actor runtimes if you
+[21:53] have used them. This is the most important technical detail. Formal here doesn't mean every possible
+[22:00] property is proved. It isn't theoretical. It means the basic shape of the application is
+[22:06] represented as a precise transition system. And when you have that, it is a much better reasoning
+[22:13] for both humans and agents than arbitrary code.
+[22:20] Pardon my completely brutalist design of this slide with no syntax highlighting. But that's
+[22:28] agent-red in spec. For a helix rollout, that spec looks like this.
+[22:34] State's actions and triggers. I actually got an idea this morning when I saw the announcement on
+[22:41] cloud-managed triggers. Maybe this could be just a pass-through. You could declare a trigger here
+[22:47] and then have cloud run them. But the idea is you define your state's actions and triggers,
+[22:53] or the agent does it, cloud does it. And in this case, like, at the deployment description,
+[22:59] start rolling is only valid when planned or entity moves to rolling and that triggers a side effect
+[23:05] like going and patching the Kubernetes stateful set, which is not important. And then call back
+[23:11] that comes back whether to mark the progress or fail. What temper does, so that artifact is
+[23:19] declarative. So what temper does, it takes this and generates that spec into this transition table,
+[23:24] a concept where the critical control logic is data-like. It is not just spaghetti,
+[23:33] imperatively encoded in code. It's just data-like that's interchangeable, uncheckable,
+[23:40] and it is not hidden in any improvised chain of service methods. This is easier for agents to work
+[23:46] with. And they can change this dynamically with safety. That's the promise, right? I have seen
+[23:53] people like writing, oraling scripts and hard deploying into beam. I think that's a pretty creative
+[24:00] way of using run times that are extremely hardened over higher-surance systems for agents to work with.
+[24:09] So in this case, if a rollout needs a new state or a rollback path, the agent can make a targeted
+[24:15] spec change and it can heart-reload it. So the iteration speed is even fast. You don't have to go
+[24:19] through C.I. and deploy and everything. When you're leaving agents overnight, I think they can come
+[24:24] up with some pretty good progress overnight without compromising on CFTPR reviews and code reviews,
+[24:31] and things like that. And we have policy gates. Because the transition table is data-like,
+[24:37] temporary evaluates the state transitions and the policy decisions together,
+[24:45] such as who can mutate a deployment rollout, which actions can an operator agent,
+[24:51] like the team of agents that are working on the dark factory, you can say this operator agents
+[24:56] can only do so much, or these actions are forbidden for a builder agent. And you can ask,
+[25:04] or you can specify independently as a human, can a completed rollout be rolled again,
+[25:10] or can fail tool result, continue on its rollout path, etc.
+[25:15] And then we have the side effects, an effect system, also very popular in typed run times,
+[25:21] like TypeScript. Effects are deliberately small typed operations here in temple. Keeping
+[25:28] them small prevents the state machine from becoming a backdoor for auditory application behavior.
+[25:32] But if you need arbitrary application behavior, you could package them as
+[25:38] wasm modules, familiar with wasm, okay, a few hands. So this is where arbitrary code generated
+[25:47] by an alarm can leave. It's a very narrow place. So what that means is it makes trouble shooting
+[25:55] easier. And the last building block for temple is the verifier. Verifier is, verification is
+[26:05] basically the bottleneck right now for pretty much everything we've seen so many announcements and
+[26:09] discussions around it. So in this in temple, the verifier is a gate before the transition table is
+[26:16] loaded into the run times. So that's what allows it to say this is safe, you can put this and load
+[26:21] it live. And it is multiple levels like a Swiss cheese pattern. Not all levels need to find
+[26:28] everything exhaustively. The agent will clot is generally very good at making judgment calls.
+[26:34] Do I need to run all levels or just some levels which same like it uses its compiler output?
+[26:40] Like level one checks the algebra of the automation. Level two, model checks the reachable state graph.
+[26:47] Can any path reach a bad state and level three runs schedules, injects, falls, do invariance survive,
+[26:54] timing failure, conditions and etc. And level four uses property tests which I highly encourage
+[27:00] that we have to start learning this mechanism of randomized testing with action sequences.
+[27:07] All of this isn't exhaustive on day one. Every discovery gap compounds the verifier.
+[27:13] I also heard Boris mentioning the compounding effect of like you find tests and you keep
+[27:19] block fixing the gaps. A missing condition revealed in production or simulation can get added to
+[27:25] the model or the test suite. And it gets compounds. So where is all this going? I don't know, I mean,
+[27:34] I can't predict much about where this could go. But the idea is if each artifact of
+[27:42] temper app or a bundle is concise, very few lines fits in your head. I spend a lot of time
+[27:47] running machine critical infrastructure for data. Walken up at night like thousands of times
+[27:52] past three or four years. You won't be able to keep your complex machine critical logic in your
+[27:58] head when you want to operate it. For a complex business domain like banking or financial systems,
+[28:04] you still should be able to encode your business logic this way. Something a human can read.
+[28:08] If the generated artifact is thousands of lines of tangled code, we are back to where we started.
+[28:14] And I don't know entirely yet that an LLM can just completely review and then sign off on it.
+[28:20] If it's just a few small artifacts with explicit roles when both humans and agents can modify the
+[28:27] system without disturbing everything around it, I still feel like this is just good systems
+[28:33] and generating anyways. And higher, sure and software like aviation and financial systems have
+[28:37] been built this way for decades. However, the cost of such rigor with humans was too high
+[28:44] for general software until now. Agents are changing their calculus. Going back to my manufacturing
+[28:51] metaphor, the win was not that one artisan could build a brilliant machine. The win was that a machine
+[28:58] built with machine tools made pots composable and inspectable and replaceable that we could build
+[29:04] larger machines. And my claim is that for software, agent builds software, we need such kind of
+[29:11] rigor for us to scale from here on if you were to really build databases and put them in production.
+[29:17] I learned where I started. If agents can build software autonomously inside factories
+[29:23] with such discipline and rigor, maybe, maybe, we don't need to stop at dark factories.
+[29:30] I don't know, there is a word dark in there, it kind of sounds sad. So the whole software
+[29:34] built this way can feel like an organism that we can grow, cultivate and evolve through feedback,
+[29:42] selection and adaptation. And it looks like, I don't know, agriculture or a directed evolution where
+[29:49] you choose the direction in which your software needs to go. You can choose Kafka to be a queue
+[29:53] because there are more customers using it as a fee for queue versus no, we need more buffers.
+[29:58] We don't need all these brokers. Or maybe just dreaming, we have dreams now in cloud.
+[30:04] That's all I have. Thank you so much for listening.

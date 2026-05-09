@@ -1,0 +1,2651 @@
+{
+  "session": {
+    "id": "06-production-faster-managed-agents",
+    "title": "How to Get to Production Faster with Claude Managed Agents",
+    "speakers": "Jess Yan, Lance Martin",
+    "video_id": "DlTCu_pNDHE"
+  },
+  "method": "whisper-base",
+  "transcript": [
+    {
+      "text": "Please welcome to the stage head of Claude Code of Anthropic, Boris Cherny, and creator",
+      "start": 60.0,
+      "duration": 8.64
+    },
+    {
+      "text": "of fun at Anthropic, Jared Sumner.",
+      "start": 68.64,
+      "duration": 4.159999999999997
+    },
+    {
+      "text": "Hello.",
+      "start": 72.8,
+      "duration": 5.239999999999995
+    },
+    {
+      "text": "All right.",
+      "start": 78.03999999999999,
+      "duration": 10.0
+    },
+    {
+      "text": "So this is a developer conference.",
+      "start": 88.04,
+      "duration": 1.7600000000000051
+    },
+    {
+      "text": "We're going to be doing a little bit of talking, but mostly we're just me like coding.",
+      "start": 89.80000000000001,
+      "duration": 5.079999999999998
+    },
+    {
+      "text": "So this is for the developers in the room.",
+      "start": 94.88000000000001,
+      "duration": 4.039999999999992
+    },
+    {
+      "text": "I'm going to start by talking a little bit about how how bun uses Claude code to build",
+      "start": 98.92,
+      "duration": 5.680000000000007
+    },
+    {
+      "text": "and maintain bun and also kind of how our setup works.",
+      "start": 104.60000000000001,
+      "duration": 4.079999999999998
+    },
+    {
+      "text": "And because it's kind of a slightly more advanced setup than what's common today.",
+      "start": 108.68,
+      "duration": 8.039999999999992
+    },
+    {
+      "text": "But first I'm going to get a few agents running to just fix and get up issues.",
+      "start": 116.72,
+      "duration": 6.319999999999993
+    },
+    {
+      "text": "This is classic Jared doing work during a talk.",
+      "start": 123.03999999999999,
+      "duration": 7.0
+    },
+    {
+      "text": "So in Buns repo, every time somebody submits an issue, we have a Claude bot automatically",
+      "start": 130.04,
+      "duration": 6.840000000000003
+    },
+    {
+      "text": "run and try to reproduce the issue.",
+      "start": 136.88,
+      "duration": 2.960000000000008
+    },
+    {
+      "text": "So you can see this person has this side effects.",
+      "start": 139.84,
+      "duration": 3.680000000000007
+    },
+    {
+      "text": "And this is one of the most recent issues.",
+      "start": 143.52,
+      "duration": 3.960000000000008
+    },
+    {
+      "text": "And we can see that robovon, which is our bot, when managed to reproduce the issue and",
+      "start": 147.48000000000002,
+      "duration": 7.799999999999983
+    },
+    {
+      "text": "submitted a PR automatically.",
+      "start": 155.28,
+      "duration": 5.560000000000002
+    },
+    {
+      "text": "And this PR is like, it has, all these PRs always have tests.",
+      "start": 160.84,
+      "duration": 6.640000000000015
+    },
+    {
+      "text": "It's one of the actual hardware requirements before you can submit a PR.",
+      "start": 167.48,
+      "duration": 6.439999999999998
+    },
+    {
+      "text": "So the challenge here is like, does this code look correct?",
+      "start": 173.92,
+      "duration": 4.280000000000001
+    },
+    {
+      "text": "And one of the things we do to check that is does the test fail in the previous version",
+      "start": 178.2,
+      "duration": 6.039999999999992
+    },
+    {
+      "text": "of bun and pass in this debug branch?",
+      "start": 184.23999999999998,
+      "duration": 3.8400000000000034
+    },
+    {
+      "text": "And the bot actually can't submit a PR without that being the case.",
+      "start": 188.07999999999998,
+      "duration": 3.920000000000016
+    },
+    {
+      "text": "And so this is just to make sure understand.",
+      "start": 192.0,
+      "duration": 2.1200000000000045
+    },
+    {
+      "text": "So this is like every single issue that goes up in the bun issue tracker, you have robovon",
+      "start": 194.12,
+      "duration": 4.759999999999991
+    },
+    {
+      "text": "automatically try to reproduce it before anyone will accept it.",
+      "start": 198.88,
+      "duration": 3.7600000000000193
+    },
+    {
+      "text": "Yeah.",
+      "start": 202.64000000000001,
+      "duration": 1.0
+    },
+    {
+      "text": "And this saves a lot of time because we have so many open get up issues.",
+      "start": 203.64000000000001,
+      "duration": 3.9199999999999875
+    },
+    {
+      "text": "It really moves the challenge from just fixing and debugging the issue to, is this the",
+      "start": 207.56,
+      "duration": 5.8799999999999955
+    },
+    {
+      "text": "right thing to merge?",
+      "start": 213.44,
+      "duration": 1.4800000000000182
+    },
+    {
+      "text": "Like is this the right fix?",
+      "start": 214.92000000000002,
+      "duration": 2.519999999999982
+    },
+    {
+      "text": "How good is it?",
+      "start": 217.44,
+      "duration": 1.0
+    },
+    {
+      "text": "Is it still like 100% of yours?",
+      "start": 218.44,
+      "duration": 2.4000000000000057
+    },
+    {
+      "text": "Is it like 10%?",
+      "start": 220.84,
+      "duration": 1.0
+    },
+    {
+      "text": "We can go to the insights and go to contributors and then if we go last three months, and this",
+      "start": 221.84,
+      "duration": 8.47999999999999
+    },
+    {
+      "text": "is specifically to main, we can see that robovon is now a bigger contributor to bun than I",
+      "start": 230.32,
+      "duration": 5.0
+    },
+    {
+      "text": "am.",
+      "start": 235.32,
+      "duration": 5.0
+    },
+    {
+      "text": "And that's with merging not all of its PRs for sure.",
+      "start": 240.32,
+      "duration": 2.6000000000000227
+    },
+    {
+      "text": "You can see we have a lot of PRs open right now.",
+      "start": 242.92000000000002,
+      "duration": 3.0
+    },
+    {
+      "text": "The challenge is really how do we know can we merge the PR?",
+      "start": 245.92000000000002,
+      "duration": 4.759999999999991
+    },
+    {
+      "text": "And that's the test.",
+      "start": 250.68,
+      "duration": 2.1599999999999966
+    },
+    {
+      "text": "And then the other thing that's really interesting about this is we have automatic code review",
+      "start": 252.84,
+      "duration": 6.560000000000031
+    },
+    {
+      "text": "bots that run and then they're going back and forth.",
+      "start": 259.40000000000003,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "So like code rabbit leaves a comment and then robovon leaves a comment.",
+      "start": 264.68,
+      "duration": 6.160000000000025
+    },
+    {
+      "text": "And then they go back and forth and they, and code rabbit did the.",
+      "start": 270.84000000000003,
+      "duration": 6.599999999999966
+    },
+    {
+      "text": "And it also marks the comments as resolved when it's done.",
+      "start": 277.44,
+      "duration": 9.800000000000011
+    },
+    {
+      "text": "And you can see they actually went a lot.",
+      "start": 287.24,
+      "duration": 1.8799999999999955
+    },
+    {
+      "text": "There's a lot of back and forth here.",
+      "start": 289.12,
+      "duration": 1.240000000000009
+    },
+    {
+      "text": "It was like 30 comments or something.",
+      "start": 290.36,
+      "duration": 1.6800000000000068
+    },
+    {
+      "text": "And so you're using like a combination of agents.",
+      "start": 292.04,
+      "duration": 1.7999999999999545
+    },
+    {
+      "text": "So this is like code review.",
+      "start": 293.84,
+      "duration": 1.8000000000000114
+    },
+    {
+      "text": "This is like quad code review and then also code rabbit and like you're using them together.",
+      "start": 295.64,
+      "duration": 4.400000000000034
+    },
+    {
+      "text": "Yeah.",
+      "start": 300.04,
+      "duration": 1.0
+    },
+    {
+      "text": "And I think basically like code rabbit is good for like kind of stylistic issues and things",
+      "start": 301.04,
+      "duration": 4.399999999999977
+    },
+    {
+      "text": "that are like make sure that it follows the cloud empty.",
+      "start": 305.44,
+      "duration": 3.1200000000000045
+    },
+    {
+      "text": "And then the code code review is really good at here's this really subtle edge case that",
+      "start": 308.56,
+      "duration": 5.8799999999999955
+    },
+    {
+      "text": "would have taken me like 30 minutes of reading all the code and having all the context to",
+      "start": 314.44,
+      "duration": 6.0
+    },
+    {
+      "text": "like figure out.",
+      "start": 320.44,
+      "duration": 1.3199999999999932
+    },
+    {
+      "text": "And so it's really good at surfacing bugs that you need the full context to really understand.",
+      "start": 321.76,
+      "duration": 9.319999999999993
+    },
+    {
+      "text": "And I think basically it's really hard to actually have all this automation without having",
+      "start": 331.08,
+      "duration": 6.439999999999998
+    },
+    {
+      "text": "code review that is in the loop with the with cloud their replying or replying is like",
+      "start": 337.52,
+      "duration": 6.800000000000011
+    },
+    {
+      "text": "very performative but like at like fixing.",
+      "start": 344.32,
+      "duration": 4.800000000000011
+    },
+    {
+      "text": "And that's also a big part of like what used to take so much time when like YPR's would",
+      "start": 349.12,
+      "duration": 6.8799999999999955
+    },
+    {
+      "text": "take so much time to merge is because you'd have to like like check out the branch locally,",
+      "start": 356.0,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "fix a land air then run the linter locally then push it back up and there's all this switching",
+      "start": 361.76,
+      "duration": 4.680000000000007
+    },
+    {
+      "text": "cost that's constantly there.",
+      "start": 366.44,
+      "duration": 2.519999999999982
+    },
+    {
+      "text": "And so when you so I think this is like an especially good use case for LLM's because otherwise",
+      "start": 368.96,
+      "duration": 7.400000000000034
+    },
+    {
+      "text": "like it just takes up so much time to ship.",
+      "start": 376.36,
+      "duration": 3.839999999999975
+    },
+    {
+      "text": "And I guess like especially for the bun code base because it's like it systems code it's",
+      "start": 380.2,
+      "duration": 5.1200000000000045
+    },
+    {
+      "text": "very easy to repro an issue and then see if the issue is fixed because this is kind of",
+      "start": 385.32,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "back to what we're talking about before with like this kind of verification loop.",
+      "start": 391.8,
+      "duration": 3.079999999999984
+    },
+    {
+      "text": "It's all systems code so it's really like a test case on a particular architecture and",
+      "start": 394.88,
+      "duration": 4.0400000000000205
+    },
+    {
+      "text": "you can essentially like repro or verify anything.",
+      "start": 398.92,
+      "duration": 2.839999999999975
+    },
+    {
+      "text": "Yeah that's one of one of the that makes it easier in bun code basis because it's a CLI",
+      "start": 401.76,
+      "duration": 4.0400000000000205
+    },
+    {
+      "text": "tool because we don't need to run a browser to test things but you can also just like",
+      "start": 405.8,
+      "duration": 7.079999999999984
+    },
+    {
+      "text": "have something set up to like take a screenshot or record a video or those sorts of things.",
+      "start": 412.88,
+      "duration": 4.8799999999999955
+    },
+    {
+      "text": "In bun's case we don't need that at least not yet.",
+      "start": 417.76,
+      "duration": 5.0
+    },
+    {
+      "text": "There's a couple of things we could do that for like we have some front end stuff that",
+      "start": 422.76,
+      "duration": 2.6000000000000227
+    },
+    {
+      "text": "would be nice.",
+      "start": 425.36,
+      "duration": 2.0
+    },
+    {
+      "text": "But yeah I think this is like the direction that I think is really interesting is because",
+      "start": 427.36,
+      "duration": 6.159999999999968
+    },
+    {
+      "text": "it saves so much time.",
+      "start": 433.52,
+      "duration": 3.1999999999999886
+    },
+    {
+      "text": "And this is not this is something that like this is specifically for bun but the more generalizable",
+      "start": 436.71999999999997,
+      "duration": 5.400000000000034
+    },
+    {
+      "text": "thing because most products are not open source is like instead of an issue maybe the starting",
+      "start": 442.12,
+      "duration": 5.9599999999999795
+    },
+    {
+      "text": "point is like a customer support ticket.",
+      "start": 448.08,
+      "duration": 2.5200000000000387
+    },
+    {
+      "text": "So like you could imagine and automatically passing customer support tickets to a cloud",
+      "start": 450.6,
+      "duration": 7.039999999999964
+    },
+    {
+      "text": "bot to then go and try to reproduce the issue and then submit a PR and then having code",
+      "start": 457.64,
+      "duration": 5.800000000000011
+    },
+    {
+      "text": "review go back and forth.",
+      "start": 463.44,
+      "duration": 2.6000000000000227
+    },
+    {
+      "text": "And that's where I think for a lot of companies it becomes a lot more impactful.",
+      "start": 466.04,
+      "duration": 4.9599999999999795
+    },
+    {
+      "text": "Because it just saves so much developer time.",
+      "start": 471.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Would you think of some kind of name for this pattern?",
+      "start": 474.0,
+      "duration": 1.920000000000016
+    },
+    {
+      "text": "It's like adversarial code review or something like that?",
+      "start": 475.92,
+      "duration": 3.079999999999984
+    },
+    {
+      "text": "Yeah I don't know.",
+      "start": 479.0,
+      "duration": 2.1999999999999886
+    },
+    {
+      "text": "But I do think like there's also a few other things about this that's like if you just do",
+      "start": 481.2,
+      "duration": 7.759999999999991
+    },
+    {
+      "text": "this then it doesn't quite work.",
+      "start": 488.96,
+      "duration": 2.160000000000025
+    },
+    {
+      "text": "The very first step you need is to like make sure the development environment is set up.",
+      "start": 491.12,
+      "duration": 4.71999999999997
+    },
+    {
+      "text": "I think this has been talked about before but like like cloud MD is very important because",
+      "start": 495.84,
+      "duration": 7.199999999999989
+    },
+    {
+      "text": "otherwise it's going to just submit PRs that don't quite make sense for you to merge.",
+      "start": 503.03999999999996,
+      "duration": 4.800000000000011
+    },
+    {
+      "text": "So like we very much emphasize in bun's code base that it runs this special command to",
+      "start": 507.84,
+      "duration": 4.400000000000034
+    },
+    {
+      "text": "do the build.",
+      "start": 512.24,
+      "duration": 1.3199999999999363
+    },
+    {
+      "text": "And this builds and runs the command so it like forwards the arguments.",
+      "start": 513.56,
+      "duration": 5.680000000000064
+    },
+    {
+      "text": "Because that's also one confusing thing is like because bun has to be compiled you want",
+      "start": 519.24,
+      "duration": 6.1200000000000045
+    },
+    {
+      "text": "to make sure that it's running the actual changes and not like a debug build that's like",
+      "start": 525.36,
+      "duration": 4.0
+    },
+    {
+      "text": "stale.",
+      "start": 529.36,
+      "duration": 2.7999999999999545
+    },
+    {
+      "text": "We also go into a lot of detail about how to run tests, how to write tests, where to put",
+      "start": 532.16,
+      "duration": 5.920000000000073
+    },
+    {
+      "text": "the test.",
+      "start": 538.08,
+      "duration": 3.5599999999999454
+    },
+    {
+      "text": "And a lot of like here's how here's all the issues that we've run into previously.",
+      "start": 541.64,
+      "duration": 5.240000000000009
+    },
+    {
+      "text": "Like basically the pattern here is like every time that you find yourself repeating something,",
+      "start": 546.88,
+      "duration": 5.8799999999999955
+    },
+    {
+      "text": "it should probably go in cloud MD.",
+      "start": 552.76,
+      "duration": 2.159999999999968
+    },
+    {
+      "text": "Because the question now is like how do you make it maintainable to have lots of clouds",
+      "start": 554.92,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "running all the time.",
+      "start": 561.16,
+      "duration": 2.6800000000000637
+    },
+    {
+      "text": "And to do that it needs to be written down.",
+      "start": 563.84,
+      "duration": 3.7999999999999545
+    },
+    {
+      "text": "It needs to be documented.",
+      "start": 567.64,
+      "duration": 2.9600000000000364
+    },
+    {
+      "text": "So like a really small detail is like we checked that we have it like to make sure that",
+      "start": 570.6,
+      "duration": 5.319999999999936
+    },
+    {
+      "text": "that clouds see the error message.",
+      "start": 575.92,
+      "duration": 2.159999999999968
+    },
+    {
+      "text": "We make it print the error message before the less informative conditions.",
+      "start": 578.0799999999999,
+      "duration": 5.840000000000032
+    },
+    {
+      "text": "So this is sort of like you have cloud write a test.",
+      "start": 583.92,
+      "duration": 3.240000000000009
+    },
+    {
+      "text": "And then the test is bad or something about it doesn't work.",
+      "start": 587.16,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "And then you see this kind of repeated like once or twice and then you just talk about",
+      "start": 590.68,
+      "duration": 3.0
+    },
+    {
+      "text": "add it to the cloud MD so that every time in the future when you write a test you do",
+      "start": 593.68,
+      "duration": 3.9600000000000364
+    },
+    {
+      "text": "it correctly the first time.",
+      "start": 597.64,
+      "duration": 1.4800000000000182
+    },
+    {
+      "text": "Yeah.",
+      "start": 599.12,
+      "duration": 1.0
+    },
+    {
+      "text": "So this is like a like compound engineering.",
+      "start": 600.12,
+      "duration": 3.1200000000000045
+    },
+    {
+      "text": "Kind of this.",
+      "start": 603.24,
+      "duration": 2.7200000000000273
+    },
+    {
+      "text": "And then also it's helpful to like give it overview of where all the folders are like what",
+      "start": 605.96,
+      "duration": 4.319999999999936
+    },
+    {
+      "text": "I'll like how the code is laid out.",
+      "start": 610.28,
+      "duration": 3.400000000000091
+    },
+    {
+      "text": "And like about dependencies.",
+      "start": 613.6800000000001,
+      "duration": 7.639999999999986
+    },
+    {
+      "text": "Another thing I think is interesting is like making sure that it can read your CI errors",
+      "start": 621.32,
+      "duration": 4.199999999999932
+    },
+    {
+      "text": "and like build logs.",
+      "start": 625.52,
+      "duration": 2.080000000000041
+    },
+    {
+      "text": "Like you want to you want to set up the agent to be able to be able to read the code like",
+      "start": 627.6,
+      "duration": 5.1200000000000045
+    },
+    {
+      "text": "to do the full loop of like writing the code, testing the code works, checking CI, monitoring",
+      "start": 632.72,
+      "duration": 6.360000000000014
+    },
+    {
+      "text": "CI and reading all the errors so that by the time it gets to a person everything is like",
+      "start": 639.08,
+      "duration": 9.159999999999968
+    },
+    {
+      "text": "set up.",
+      "start": 648.24,
+      "duration": 1.0
+    },
+    {
+      "text": "Like the ideal is that you read the code and you have very clear indications that you",
+      "start": 649.24,
+      "duration": 4.440000000000055
+    },
+    {
+      "text": "can be high confidence to merge it.",
+      "start": 653.6800000000001,
+      "duration": 2.3600000000000136
+    },
+    {
+      "text": "And the only way for that to be true is if it is set up for success.",
+      "start": 656.0400000000001,
+      "duration": 4.3599999999999
+    },
+    {
+      "text": "It's interesting.",
+      "start": 660.4,
+      "duration": 1.0
+    },
+    {
+      "text": "I remember when we when we first met you were talking about like your vision of like everyone",
+      "start": 661.4,
+      "duration": 4.1200000000000045
+    },
+    {
+      "text": "being able to run hundreds of agents in parallel and how that would work.",
+      "start": 665.52,
+      "duration": 4.840000000000032
+    },
+    {
+      "text": "And I feel like I didn't really get it at the time.",
+      "start": 670.36,
+      "duration": 2.480000000000018
+    },
+    {
+      "text": "Although now like every night I am running like hundreds of agents every single night.",
+      "start": 672.84,
+      "duration": 4.599999999999909
+    },
+    {
+      "text": "And I feel like now I'm finally there.",
+      "start": 677.4399999999999,
+      "duration": 1.32000000000005
+    },
+    {
+      "text": "But this is a thing that you've been thinking about for a long time.",
+      "start": 678.76,
+      "duration": 2.080000000000041
+    },
+    {
+      "text": "So it feels like this is sort of like the setup in order to be able to kind of scale up agents",
+      "start": 680.84,
+      "duration": 4.639999999999986
+    },
+    {
+      "text": "way more.",
+      "start": 685.48,
+      "duration": 1.0
+    },
+    {
+      "text": "Like you need the self verification so that agents can run autonomously.",
+      "start": 686.48,
+      "duration": 3.3999999999999773
+    },
+    {
+      "text": "Yeah.",
+      "start": 689.88,
+      "duration": 1.0
+    },
+    {
+      "text": "This is going to be many iterations and buttons code base.",
+      "start": 691.88,
+      "duration": 3.3999999999999773
+    },
+    {
+      "text": "We previously just had a discord bot where I could just I mentioned the bot and it would",
+      "start": 695.28,
+      "duration": 3.6399999999999864
+    },
+    {
+      "text": "spin up a container.",
+      "start": 698.92,
+      "duration": 2.800000000000068
+    },
+    {
+      "text": "It didn't have like the CI stuff.",
+      "start": 701.72,
+      "duration": 1.7199999999999136
+    },
+    {
+      "text": "It didn't have the code review stuff.",
+      "start": 703.4399999999999,
+      "duration": 3.32000000000005
+    },
+    {
+      "text": "And it's so much better now, especially with like opus 4.7.",
+      "start": 706.76,
+      "duration": 4.399999999999977
+    },
+    {
+      "text": "It's all this stuff is getting so much better.",
+      "start": 711.16,
+      "duration": 4.399999999999977
+    },
+    {
+      "text": "Oh yeah, we can also check on how it's going.",
+      "start": 716.56,
+      "duration": 4.559999999999945
+    },
+    {
+      "text": "It looks like it created a PR.",
+      "start": 721.1199999999999,
+      "duration": 2.2800000000000864
+    },
+    {
+      "text": "The first one.",
+      "start": 723.4,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 724.4,
+      "duration": 1.0
+    },
+    {
+      "text": "It wrote tests.",
+      "start": 725.4,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "So maybe while we look at it, I'm curious for like just to get a show of hands for people",
+      "start": 731.16,
+      "duration": 3.6000000000000227
+    },
+    {
+      "text": "in the room.",
+      "start": 734.76,
+      "duration": 1.0
+    },
+    {
+      "text": "Like as people think about their development process, raise your hand if it looks something",
+      "start": 735.76,
+      "duration": 4.240000000000009
+    },
+    {
+      "text": "like this where you have like a bunch of terminal windows or desktop tabs and you're",
+      "start": 740.0,
+      "duration": 2.919999999999959
+    },
+    {
+      "text": "kind of pasting in issues.",
+      "start": 742.92,
+      "duration": 2.0
+    },
+    {
+      "text": "Okay.",
+      "start": 744.92,
+      "duration": 1.0
+    },
+    {
+      "text": "So this like maybe half of people.",
+      "start": 745.92,
+      "duration": 1.6000000000000227
+    },
+    {
+      "text": "And then what if it looks like verbal bun or something more like that where it's like",
+      "start": 747.52,
+      "duration": 3.240000000000009
+    },
+    {
+      "text": "closing the loop a little more.",
+      "start": 750.76,
+      "duration": 1.4399999999999409
+    },
+    {
+      "text": "It's like the next level of abstraction.",
+      "start": 752.1999999999999,
+      "duration": 3.160000000000082
+    },
+    {
+      "text": "Sorting together.",
+      "start": 755.36,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 756.36,
+      "duration": 1.0
+    },
+    {
+      "text": "I think it's like it's not surprising because I think model capabilities are just getting",
+      "start": 757.36,
+      "duration": 3.599999999999909
+    },
+    {
+      "text": "there.",
+      "start": 760.9599999999999,
+      "duration": 1.0
+    },
+    {
+      "text": "Like I think 4.7 is the first model where it's really felt like it's able to do this.",
+      "start": 761.9599999999999,
+      "duration": 4.1200000000000045
+    },
+    {
+      "text": "And then the past maybe you could do it with like a bunch of scaffolding like you just",
+      "start": 766.0799999999999,
+      "duration": 3.080000000000041
+    },
+    {
+      "text": "throw a bunch of tokens at it and it can kind of work.",
+      "start": 769.16,
+      "duration": 2.0
+    },
+    {
+      "text": "But now it's like efficient enough.",
+      "start": 771.16,
+      "duration": 1.6000000000000227
+    },
+    {
+      "text": "You can actually do this day to day.",
+      "start": 772.76,
+      "duration": 2.3199999999999363
+    },
+    {
+      "text": "Yeah.",
+      "start": 775.0799999999999,
+      "duration": 1.0
+    },
+    {
+      "text": "Let's see.",
+      "start": 776.0799999999999,
+      "duration": 3.0400000000000773
+    },
+    {
+      "text": "So the first PR is there.",
+      "start": 779.12,
+      "duration": 1.8399999999999181
+    },
+    {
+      "text": "Let's see if it did any others.",
+      "start": 780.9599999999999,
+      "duration": 2.400000000000091
+    },
+    {
+      "text": "Okay.",
+      "start": 783.36,
+      "duration": 1.0
+    },
+    {
+      "text": "It did two PRs.",
+      "start": 784.36,
+      "duration": 6.4799999999999045
+    },
+    {
+      "text": "This looks very plausible.",
+      "start": 790.8399999999999,
+      "duration": 2.5200000000000955
+    },
+    {
+      "text": "It's cool.",
+      "start": 793.36,
+      "duration": 1.0
+    },
+    {
+      "text": "And this like this before after is this like a do you tell it to do that or is it?",
+      "start": 794.36,
+      "duration": 3.67999999999995
+    },
+    {
+      "text": "Sometimes it does it.",
+      "start": 798.04,
+      "duration": 4.399999999999977
+    },
+    {
+      "text": "It's pretty good about knowing like when it should do that.",
+      "start": 802.4399999999999,
+      "duration": 2.519999999999982
+    },
+    {
+      "text": "Like when it's like a string formatting thing.",
+      "start": 804.9599999999999,
+      "duration": 4.920000000000073
+    },
+    {
+      "text": "It's also it also kept like one style of the label which is good because no style is slightly",
+      "start": 809.88,
+      "duration": 5.0
+    },
+    {
+      "text": "different.",
+      "start": 814.88,
+      "duration": 3.0
+    },
+    {
+      "text": "Let's see.",
+      "start": 817.88,
+      "duration": 3.0
+    },
+    {
+      "text": "Does this change look good?",
+      "start": 820.88,
+      "duration": 4.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 824.88,
+      "duration": 4.7999999999999545
+    },
+    {
+      "text": "Mostly what I'm thinking right now is it did this.",
+      "start": 829.68,
+      "duration": 4.040000000000077
+    },
+    {
+      "text": "This is good because like you don't want to write one bite at a time.",
+      "start": 833.72,
+      "duration": 3.0399999999999636
+    },
+    {
+      "text": "You want to write in chunks.",
+      "start": 836.76,
+      "duration": 4.159999999999968
+    },
+    {
+      "text": "And then it used saturation to but I don't like that.",
+      "start": 840.92,
+      "duration": 5.1200000000000045
+    },
+    {
+      "text": "That's like it shouldn't have to do that.",
+      "start": 846.04,
+      "duration": 1.7200000000000273
+    },
+    {
+      "text": "Does anyone here actually know ZIG?",
+      "start": 847.76,
+      "duration": 2.240000000000009
+    },
+    {
+      "text": "Sort of.",
+      "start": 850.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 852.0,
+      "duration": 1.0
+    },
+    {
+      "text": "But yes, I feel looking at this.",
+      "start": 853.0,
+      "duration": 3.5599999999999454
+    },
+    {
+      "text": "And you can see a follow the patterns from the cloud M.D. await using.",
+      "start": 856.56,
+      "duration": 4.040000000000077
+    },
+    {
+      "text": "And then that pattern of reading all the like resolving all the front is at the same",
+      "start": 860.6,
+      "duration": 6.0
+    },
+    {
+      "text": "time.",
+      "start": 866.6,
+      "duration": 1.0
+    },
+    {
+      "text": "And so like what's your workflow?",
+      "start": 867.6,
+      "duration": 2.3999999999999773
+    },
+    {
+      "text": "Like when you see something like this are you usually going in and like commenting or",
+      "start": 870.0,
+      "duration": 3.7999999999999545
+    },
+    {
+      "text": "are you just going to wait for like code review to come in and drop a comment?",
+      "start": 873.8,
+      "duration": 5.0
+    },
+    {
+      "text": "It depends on how complicated it is.",
+      "start": 878.8,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "In this case, usually I'll wait for like this one is actually pretty simple.",
+      "start": 882.3199999999999,
+      "duration": 3.560000000000059
+    },
+    {
+      "text": "I feel pretty high confidence that if the test pass, then I would probably merge this.",
+      "start": 885.88,
+      "duration": 8.120000000000005
+    },
+    {
+      "text": "But I still would wait for the code review for at least for the cloud code review,",
+      "start": 894.0,
+      "duration": 4.959999999999923
+    },
+    {
+      "text": "wanted to run just in case.",
+      "start": 898.9599999999999,
+      "duration": 4.160000000000082
+    },
+    {
+      "text": "Because what I really like about that is it will find things that like from that aren't",
+      "start": 903.12,
+      "duration": 5.399999999999977
+    },
+    {
+      "text": "in the diff that are like from tracing the control flow, which is what you want when it's",
+      "start": 908.52,
+      "duration": 6.7999999999999545
+    },
+    {
+      "text": "like a human reviewing it is like somebody who has a lot of context who can think what are",
+      "start": 915.3199999999999,
+      "duration": 4.560000000000059
+    },
+    {
+      "text": "all the edge cases that this might run into.",
+      "start": 919.88,
+      "duration": 2.159999999999968
+    },
+    {
+      "text": "And the signal to noise ratio is pretty good.",
+      "start": 922.04,
+      "duration": 2.6399999999999864
+    },
+    {
+      "text": "It's something maybe like 10% of the time is wrong.",
+      "start": 924.68,
+      "duration": 4.519999999999982
+    },
+    {
+      "text": "Like that's and for like how that used to be like with other code review products that",
+      "start": 929.1999999999999,
+      "duration": 4.760000000000105
+    },
+    {
+      "text": "we've tried.",
+      "start": 933.96,
+      "duration": 1.4799999999999045
+    },
+    {
+      "text": "It was like basically you had to ignore most of what it said.",
+      "start": 935.44,
+      "duration": 3.840000000000032
+    },
+    {
+      "text": "It's pretty cool.",
+      "start": 939.2800000000001,
+      "duration": 2.0399999999999636
+    },
+    {
+      "text": "How long is something like this work?",
+      "start": 941.32,
+      "duration": 1.67999999999995
+    },
+    {
+      "text": "Is it like a latest model thing or like have you had like like Robobun or this kind of",
+      "start": 943.0,
+      "duration": 4.040000000000077
+    },
+    {
+      "text": "like automated repo, automated fixing like this whole pipeline, like how long has that",
+      "start": 947.0400000000001,
+      "duration": 4.67999999999995
+    },
+    {
+      "text": "been actually possible?",
+      "start": 951.72,
+      "duration": 1.2000000000000455
+    },
+    {
+      "text": "We can probably like see this in a chart somewhere.",
+      "start": 952.9200000000001,
+      "duration": 3.439999999999941
+    },
+    {
+      "text": "It's kind of a lot of commits, but I think that's that might not be on main.",
+      "start": 956.36,
+      "duration": 4.840000000000032
+    },
+    {
+      "text": "That might be the rust thing.",
+      "start": 961.2,
+      "duration": 3.919999999999959
+    },
+    {
+      "text": "Yeah, heard button is going to be written in rust soon.",
+      "start": 965.12,
+      "duration": 5.0
+    },
+    {
+      "text": "Is that I don't know.",
+      "start": 970.12,
+      "duration": 2.759999999999991
+    },
+    {
+      "text": "Or there's a I just have a cloud running and we'll see what happens.",
+      "start": 972.88,
+      "duration": 7.2000000000000455
+    },
+    {
+      "text": "But you can see like the volume of commits there is like kind of lower and then it's",
+      "start": 980.08,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "definitely gotten up a lot and then it's gone up a lot.",
+      "start": 986.32,
+      "duration": 5.480000000000018
+    },
+    {
+      "text": "Now really the bottleneck is like do I feel good about merging this and my confidence",
+      "start": 991.8000000000001,
+      "duration": 4.279999999999973
+    },
+    {
+      "text": "that it's changes are correct.",
+      "start": 996.08,
+      "duration": 1.6399999999999864
+    },
+    {
+      "text": "And that's new because it used to be like the code wasn't good enough.",
+      "start": 997.72,
+      "duration": 4.519999999999982
+    },
+    {
+      "text": "What do you think what do you think of left like like what's it going to take before?",
+      "start": 1002.24,
+      "duration": 4.360000000000014
+    },
+    {
+      "text": "Well, like is there like a missing tool or like a missing model capability or model version",
+      "start": 1006.6,
+      "duration": 4.560000000000059
+    },
+    {
+      "text": "or something for you to kind of feel like Robobun can fully close the issue comes in",
+      "start": 1011.1600000000001,
+      "duration": 4.959999999999923
+    },
+    {
+      "text": "and then like fix goes out automatically.",
+      "start": 1016.12,
+      "duration": 2.32000000000005
+    },
+    {
+      "text": "I think it needs a little bit more.",
+      "start": 1018.44,
+      "duration": 4.0
+    },
+    {
+      "text": "It takes a lot of time to verify the changes are correct.",
+      "start": 1022.44,
+      "duration": 4.440000000000055
+    },
+    {
+      "text": "This was kind of already true like when is a person pushing up a PR.",
+      "start": 1026.88,
+      "duration": 6.959999999999809
+    },
+    {
+      "text": "But I think the challenge is like how do we make it how do we make sure to communicate",
+      "start": 1033.84,
+      "duration": 7.960000000000036
+    },
+    {
+      "text": "a sufficient proof that the changes are correct or making it easier to like roll back",
+      "start": 1041.8,
+      "duration": 6.7999999999999545
+    },
+    {
+      "text": "things.",
+      "start": 1048.6,
+      "duration": 1.5599999999999454
+    },
+    {
+      "text": "I think those are kind of the two directions.",
+      "start": 1050.1599999999999,
+      "duration": 3.4400000000000546
+    },
+    {
+      "text": "But I think like for the majority of like simple issues we should probably be pressing",
+      "start": 1053.6,
+      "duration": 4.559999999999945
+    },
+    {
+      "text": "merge a lot more and the bottleneck now is actually like CI and like making sure that",
+      "start": 1058.1599999999999,
+      "duration": 8.600000000000136
+    },
+    {
+      "text": "the and having like fully running the code like making sure all the tests stuff works.",
+      "start": 1066.76,
+      "duration": 8.3599999999999
+    },
+    {
+      "text": "But I think it's like basically there for like and the large projects are still non trivial.",
+      "start": 1075.12,
+      "duration": 6.960000000000036
+    },
+    {
+      "text": "But also I've been doing some pretty large PRs lately with with cloud mostly with in the",
+      "start": 1082.08,
+      "duration": 5.240000000000009
+    },
+    {
+      "text": "not as much as Robobun but with like cloud code.",
+      "start": 1087.32,
+      "duration": 3.0800000000001546
+    },
+    {
+      "text": "Like we recently added support for built in it means processing library to bond I could",
+      "start": 1090.4,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "probably pull up the PR.",
+      "start": 1096.64,
+      "duration": 3.8799999999998818
+    },
+    {
+      "text": "And that was cloud.",
+      "start": 1100.52,
+      "duration": 3.800000000000182
+    },
+    {
+      "text": "And also we did a bunch of follow up PRs too.",
+      "start": 1104.3200000000002,
+      "duration": 3.0799999999999272
+    },
+    {
+      "text": "Yeah, it's like it's interesting because I think like when I look at different people using",
+      "start": 1107.4,
+      "duration": 3.7200000000000273
+    },
+    {
+      "text": "quad code everyone is like at a kind of different level of like sophistication or kind of like",
+      "start": 1111.1200000000001,
+      "duration": 4.160000000000082
+    },
+    {
+      "text": "adoption of this.",
+      "start": 1115.2800000000002,
+      "duration": 1.3599999999999
+    },
+    {
+      "text": "And I think for me the hardest thing is the model changes very often.",
+      "start": 1116.64,
+      "duration": 2.7999999999999545
+    },
+    {
+      "text": "So I have to be constant retune and kind of recalibrate to what it can do.",
+      "start": 1119.44,
+      "duration": 3.759999999999991
+    },
+    {
+      "text": "And like as an engineer it's hard because it's like a very weird technology.",
+      "start": 1123.2,
+      "duration": 2.9200000000000728
+    },
+    {
+      "text": "It's like the first technology I've used that's like that.",
+      "start": 1126.1200000000001,
+      "duration": 2.6399999999998727
+    },
+    {
+      "text": "And I sort of feel like this is actually the way that you do it is ahead of how the quad",
+      "start": 1128.76,
+      "duration": 4.039999999999964
+    },
+    {
+      "text": "code team does it for quad code itself.",
+      "start": 1132.8,
+      "duration": 2.560000000000173
+    },
+    {
+      "text": "And to me like that that like the way the quad code team does it is actually very automated.",
+      "start": 1135.3600000000001,
+      "duration": 4.399999999999864
+    },
+    {
+      "text": "But this is like even further ahead.",
+      "start": 1139.76,
+      "duration": 1.3200000000001637
+    },
+    {
+      "text": "This is like almost like full lift off like full fully closed like in the last two weeks",
+      "start": 1141.0800000000002,
+      "duration": 5.240000000000009
+    },
+    {
+      "text": "we've added an HTTP 3 server to bun.",
+      "start": 1146.32,
+      "duration": 3.3199999999999363
+    },
+    {
+      "text": "There's a PR for an HTTP 2 server.",
+      "start": 1149.6399999999999,
+      "duration": 1.9600000000000364
+    },
+    {
+      "text": "There's fetch support for HTTP 3 and HTTP 2.",
+      "start": 1151.6,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "There's this image processing API.",
+      "start": 1156.32,
+      "duration": 2.599999999999909
+    },
+    {
+      "text": "There's the ongoing Rust vRite which may not ship.",
+      "start": 1158.9199999999998,
+      "duration": 5.040000000000191
+    },
+    {
+      "text": "That's like the most ambitious one I've done so far.",
+      "start": 1163.96,
+      "duration": 2.6399999999998727
+    },
+    {
+      "text": "And I've done this too strong over work because it's very much not done.",
+      "start": 1166.6,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "And so even something like this like this is like a benchmark.",
+      "start": 1172.12,
+      "duration": 3.3600000000001273
+    },
+    {
+      "text": "So quad ran the benchmark for you?",
+      "start": 1175.48,
+      "duration": 2.2799999999999727
+    },
+    {
+      "text": "Yeah, I cloud ran the benchmark.",
+      "start": 1177.76,
+      "duration": 1.7999999999999545
+    },
+    {
+      "text": "I gave it like this ran in like a separate like on like a Linux box.",
+      "start": 1179.56,
+      "duration": 6.6400000000001
+    },
+    {
+      "text": "Yeah and I was like, may it get faster than sharp?",
+      "start": 1186.2,
+      "duration": 3.7999999999999545
+    },
+    {
+      "text": "And that's basically what I did.",
+      "start": 1190.0,
+      "duration": 4.039999999999964
+    },
+    {
+      "text": "I gave it like a few ideas like, oh you could try like read this code in JavaScript core",
+      "start": 1194.04,
+      "duration": 4.440000000000055
+    },
+    {
+      "text": "to like figure out how to like avoid cloning the typed array when it's not strictly necessary.",
+      "start": 1198.48,
+      "duration": 6.960000000000036
+    },
+    {
+      "text": "But like it then went and did it and figured it out.",
+      "start": 1205.44,
+      "duration": 7.0
+    },
+    {
+      "text": "And like, yeah, it's pretty crazy honestly because it was these this wouldn't none of this",
+      "start": 1212.44,
+      "duration": 6.720000000000027
+    },
+    {
+      "text": "would have worked several months ago.",
+      "start": 1219.16,
+      "duration": 4.119999999999891
+    },
+    {
+      "text": "Yeah, I feel like like within like within an anthropic like within a I lab you call this",
+      "start": 1223.28,
+      "duration": 3.880000000000109
+    },
+    {
+      "text": "kind of thing hill climbing.",
+      "start": 1227.16,
+      "duration": 1.240000000000009
+    },
+    {
+      "text": "And this is this idea that like if you give the model some sort of metric and then you give",
+      "start": 1228.4,
+      "duration": 4.519999999999982
+    },
+    {
+      "text": "it a way to verify its result, you can just make it iterate and keep going and keep going",
+      "start": 1233.0,
+      "duration": 5.0
+    },
+    {
+      "text": "until it hits that metric.",
+      "start": 1238.0,
+      "duration": 2.1200000000001182
+    },
+    {
+      "text": "And this is something like for seven I think is uniquely good at.",
+      "start": 1240.1200000000001,
+      "duration": 4.0
+    },
+    {
+      "text": "And I think it's something really underutilized because I think it's the first model that's",
+      "start": 1244.1200000000001,
+      "duration": 3.5599999999999454
+    },
+    {
+      "text": "actually very good at that.",
+      "start": 1247.68,
+      "duration": 1.599999999999909
+    },
+    {
+      "text": "And if you just give it a target, you give it a way to like improve the performance and",
+      "start": 1249.28,
+      "duration": 3.0
+    },
+    {
+      "text": "you give it a way to measure.",
+      "start": 1252.28,
+      "duration": 1.240000000000009
+    },
+    {
+      "text": "It'll just like keep going until until it's done.",
+      "start": 1253.52,
+      "duration": 2.3600000000001273
+    },
+    {
+      "text": "If you let it go in auto mode.",
+      "start": 1255.88,
+      "duration": 1.3199999999999363
+    },
+    {
+      "text": "Yeah.",
+      "start": 1257.2,
+      "duration": 1.0
+    },
+    {
+      "text": "You'll see like this is another case where like the code review comments was really,",
+      "start": 1258.2,
+      "duration": 5.240000000000009
+    },
+    {
+      "text": "really helpful because like there was like in this PR there was like a hundred comments",
+      "start": 1263.44,
+      "duration": 5.440000000000055
+    },
+    {
+      "text": "or something.",
+      "start": 1268.88,
+      "duration": 1.7999999999999545
+    },
+    {
+      "text": "And it's just going and fixing everything.",
+      "start": 1270.68,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "Yeah.",
+      "start": 1274.2,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1275.2,
+      "duration": 1.0
+    },
+    {
+      "text": "Like it goes on for a while.",
+      "start": 1276.2,
+      "duration": 3.240000000000009
+    },
+    {
+      "text": "And in the meantime, you're just work on something else.",
+      "start": 1279.44,
+      "duration": 2.0799999999999272
+    },
+    {
+      "text": "Yeah, I was this was not like my the thing I was 100% focused on.",
+      "start": 1281.52,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "I was maybe like 10% focus on this.",
+      "start": 1285.04,
+      "duration": 2.5599999999999454
+    },
+    {
+      "text": "I was doing like five things at once.",
+      "start": 1287.6,
+      "duration": 5.440000000000055
+    },
+    {
+      "text": "And this definitely wasn't possible like six months ago.",
+      "start": 1293.04,
+      "duration": 4.6400000000001
+    },
+    {
+      "text": "Three months ago like this is like very recent that this is doable.",
+      "start": 1297.68,
+      "duration": 5.199999999999818
+    },
+    {
+      "text": "Okay.",
+      "start": 1302.8799999999999,
+      "duration": 1.0
+    },
+    {
+      "text": "So how are sessions doing?",
+      "start": 1303.8799999999999,
+      "duration": 2.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1305.8799999999999,
+      "duration": 1.0
+    },
+    {
+      "text": "So we have one PR there.",
+      "start": 1306.8799999999999,
+      "duration": 1.9200000000000728
+    },
+    {
+      "text": "There's almost another PR coming up.",
+      "start": 1308.8,
+      "duration": 1.599999999999909
+    },
+    {
+      "text": "It looks like pretty soon.",
+      "start": 1310.3999999999999,
+      "duration": 2.9600000000000364
+    },
+    {
+      "text": "Uh, this one should be the trickiest one.",
+      "start": 1313.36,
+      "duration": 5.0
+    },
+    {
+      "text": "Uh, it mostly looks good though.",
+      "start": 1318.36,
+      "duration": 4.599999999999909
+    },
+    {
+      "text": "Like that or like it looks plausible based on these changes.",
+      "start": 1322.9599999999998,
+      "duration": 3.800000000000182
+    },
+    {
+      "text": "I wouldn't exactly do it this way, but I think that's we need like a better or optimized",
+      "start": 1326.76,
+      "duration": 4.039999999999964
+    },
+    {
+      "text": "way to do this.",
+      "start": 1330.8,
+      "duration": 1.0
+    },
+    {
+      "text": "Because that's a lot of checks.",
+      "start": 1331.8,
+      "duration": 1.7999999999999545
+    },
+    {
+      "text": "Um, and looking looking at your setup here.",
+      "start": 1333.6,
+      "duration": 3.0399999999999636
+    },
+    {
+      "text": "So you're using you mostly use CLI.",
+      "start": 1336.6399999999999,
+      "duration": 2.7999999999999545
+    },
+    {
+      "text": "Yeah.",
+      "start": 1339.4399999999998,
+      "duration": 1.0
+    },
+    {
+      "text": "And do you always use promo for permissions?",
+      "start": 1340.44,
+      "duration": 3.3599999999999
+    },
+    {
+      "text": "Yeah.",
+      "start": 1343.8,
+      "duration": 1.0
+    },
+    {
+      "text": "And then before that, I used dangerously skip permissions.",
+      "start": 1344.8,
+      "duration": 4.0
+    },
+    {
+      "text": "No, you guys can delete stuff if you do that.",
+      "start": 1348.8,
+      "duration": 5.080000000000155
+    },
+    {
+      "text": "I don't know.",
+      "start": 1353.88,
+      "duration": 1.0
+    },
+    {
+      "text": "I think I'm not supposed to recommend that.",
+      "start": 1354.88,
+      "duration": 3.6799999999998363
+    },
+    {
+      "text": "But I think it's just not fun to wait for cloud to like press approve because then you",
+      "start": 1358.56,
+      "duration": 5.560000000000173
+    },
+    {
+      "text": "just like go off and do something else and then it's just been sitting there.",
+      "start": 1364.1200000000001,
+      "duration": 3.3199999999999363
+    },
+    {
+      "text": "So that's why auto mode is really good.",
+      "start": 1367.44,
+      "duration": 1.599999999999909
+    },
+    {
+      "text": "Because it's actually like a real way to fix that instead of just like trusting.",
+      "start": 1369.04,
+      "duration": 6.440000000000055
+    },
+    {
+      "text": "And I also noticed like the input like the little composer, it's tucked to the bottom",
+      "start": 1375.48,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "of the screen.",
+      "start": 1379.0,
+      "duration": 1.0
+    },
+    {
+      "text": "So you're using no flicker mode.",
+      "start": 1380.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1381.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I'm using no flicker.",
+      "start": 1382.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Honestly, I think we should just like make that the default because it's so much better.",
+      "start": 1383.0,
+      "duration": 4.440000000000055
+    },
+    {
+      "text": "Like you can see I can scroll really fast and like, like you could scroll fast before,",
+      "start": 1387.44,
+      "duration": 4.679999999999836
+    },
+    {
+      "text": "but like sometimes there would be a flicker.",
+      "start": 1392.12,
+      "duration": 2.0
+    },
+    {
+      "text": "And now there's not.",
+      "start": 1394.12,
+      "duration": 2.8400000000001455
+    },
+    {
+      "text": "But folks tried no flicker mode for say why.",
+      "start": 1396.96,
+      "duration": 3.839999999999918
+    },
+    {
+      "text": "Yeah, a few people.",
+      "start": 1400.8,
+      "duration": 2.480000000000018
+    },
+    {
+      "text": "So it's like we launched it on April fools.",
+      "start": 1403.28,
+      "duration": 2.560000000000173
+    },
+    {
+      "text": "So you can think it in hindsight, it came across as a joke a little bit.",
+      "start": 1405.8400000000001,
+      "duration": 5.079999999999927
+    },
+    {
+      "text": "If you actually do quad code, no flicker equals one.",
+      "start": 1410.92,
+      "duration": 3.1599999999998545
+    },
+    {
+      "text": "Quad.",
+      "start": 1414.08,
+      "duration": 1.0
+    },
+    {
+      "text": "So just like set that environment variable.",
+      "start": 1415.08,
+      "duration": 1.5600000000001728
+    },
+    {
+      "text": "We totally rewrote the renderer that's running in the C.L.I.",
+      "start": 1416.64,
+      "duration": 4.079999999999927
+    },
+    {
+      "text": "So it's using virtualized scrolling virtualized selection.",
+      "start": 1420.72,
+      "duration": 3.1200000000001182
+    },
+    {
+      "text": "And so what this means is like constant memory usage, constant CPU usage, and also some",
+      "start": 1423.84,
+      "duration": 3.9600000000000364
+    },
+    {
+      "text": "nice stuff.",
+      "start": 1427.8,
+      "duration": 1.0
+    },
+    {
+      "text": "Like if you're a type, you can actually like click around the composer.",
+      "start": 1428.8,
+      "duration": 3.7200000000000273
+    },
+    {
+      "text": "And so you can actually click and now so fans work, which is pretty crazy for a terminal.",
+      "start": 1432.52,
+      "duration": 3.6399999999998727
+    },
+    {
+      "text": "So I'm just also having it monitor the PR.",
+      "start": 1436.1599999999999,
+      "duration": 6.920000000000073
+    },
+    {
+      "text": "And you can see it's here and some commands and then it's going to go to sleep for 20",
+      "start": 1443.08,
+      "duration": 3.8799999999998818
+    },
+    {
+      "text": "minutes and wake back up.",
+      "start": 1446.9599999999998,
+      "duration": 2.0
+    },
+    {
+      "text": "20 minutes is probably a little bit too long, but it's okay.",
+      "start": 1448.9599999999998,
+      "duration": 4.160000000000082
+    },
+    {
+      "text": "And what's that like using like a loop or something?",
+      "start": 1453.12,
+      "duration": 4.039999999999964
+    },
+    {
+      "text": "I think so.",
+      "start": 1457.1599999999999,
+      "duration": 1.3199999999999363
+    },
+    {
+      "text": "Yeah.",
+      "start": 1458.4799999999998,
+      "duration": 1.0
+    },
+    {
+      "text": "And then it's let's see how else is it doing.",
+      "start": 1459.4799999999998,
+      "duration": 8.6400000000001
+    },
+    {
+      "text": "And then the other ones are still apparently fixed in extra bug as well.",
+      "start": 1468.12,
+      "duration": 5.839999999999918
+    },
+    {
+      "text": "Okay.",
+      "start": 1473.9599999999998,
+      "duration": 1.0
+    },
+    {
+      "text": "So we got, okay.",
+      "start": 1474.9599999999998,
+      "duration": 2.759999999999991
+    },
+    {
+      "text": "So it's been, what?",
+      "start": 1477.7199999999998,
+      "duration": 1.0
+    },
+    {
+      "text": "It's been like 20 minutes or so, 25 minutes.",
+      "start": 1478.72,
+      "duration": 2.160000000000082
+    },
+    {
+      "text": "And we got one.",
+      "start": 1480.88,
+      "duration": 1.759999999999991
+    },
+    {
+      "text": "How many pairs have we gone?",
+      "start": 1482.64,
+      "duration": 1.5199999999999818
+    },
+    {
+      "text": "Three pairs.",
+      "start": 1484.16,
+      "duration": 1.0
+    },
+    {
+      "text": "Three pairs?",
+      "start": 1485.16,
+      "duration": 1.0
+    },
+    {
+      "text": "No, it's not bad.",
+      "start": 1486.16,
+      "duration": 1.3999999999998636
+    },
+    {
+      "text": "Yeah.",
+      "start": 1487.56,
+      "duration": 1.0
+    },
+    {
+      "text": "And I think we'll get a fourth one once it finishes running this rest.",
+      "start": 1488.56,
+      "duration": 5.880000000000109
+    },
+    {
+      "text": "And then in the meantime, Robobon is still running and kind of like generating even more",
+      "start": 1494.44,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "PRs.",
+      "start": 1497.96,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1498.96,
+      "duration": 1.0
+    },
+    {
+      "text": "Every time somebody submits an issue, it tries to reproduce it.",
+      "start": 1499.96,
+      "duration": 3.400000000000091
+    },
+    {
+      "text": "Yeah.",
+      "start": 1503.3600000000001,
+      "duration": 1.0
+    },
+    {
+      "text": "I kind of feel like every, like the way Quad code makes you think is every time there's",
+      "start": 1504.76,
+      "duration": 5.919999999999845
+    },
+    {
+      "text": "a new bottleneck, you have to kind of automate that bottleneck.",
+      "start": 1510.6799999999998,
+      "duration": 2.6000000000001364
+    },
+    {
+      "text": "And then there's always some other bottleneck after and you kind of move on to that.",
+      "start": 1513.28,
+      "duration": 3.839999999999918
+    },
+    {
+      "text": "And like it started like writing code was the bottleneck and it's no longer the bottleneck.",
+      "start": 1517.12,
+      "duration": 3.3599999999999
+    },
+    {
+      "text": "And then like verification and running tests, that was like the bottleneck and it's no",
+      "start": 1520.4799999999998,
+      "duration": 3.8400000000001455
+    },
+    {
+      "text": "longer the bottleneck.",
+      "start": 1524.32,
+      "duration": 1.3999999999998636
+    },
+    {
+      "text": "And now there's like a deeper layer of verification.",
+      "start": 1525.7199999999998,
+      "duration": 2.2000000000000455
+    },
+    {
+      "text": "Maybe that's it.",
+      "start": 1527.9199999999998,
+      "duration": 2.0
+    },
+    {
+      "text": "What do you think of the bottlenecks remaining?",
+      "start": 1529.9199999999998,
+      "duration": 1.6400000000001
+    },
+    {
+      "text": "It's definitely this deeper layer of verification.",
+      "start": 1531.56,
+      "duration": 3.0
+    },
+    {
+      "text": "I feel like the bottleneck after that's going to be like planning.",
+      "start": 1534.56,
+      "duration": 4.880000000000109
+    },
+    {
+      "text": "Like what should we do and what should we not do and what is the right way to fix this?",
+      "start": 1539.44,
+      "duration": 5.439999999999827
+    },
+    {
+      "text": "And like ideally, Quad would be smart enough or like we could trust Quad enough to merge",
+      "start": 1544.8799999999999,
+      "duration": 6.360000000000127
+    },
+    {
+      "text": "the PRs by itself.",
+      "start": 1551.24,
+      "duration": 2.439999999999827
+    },
+    {
+      "text": "And I think like in certain projects, you could probably do that and just have that be automatic",
+      "start": 1553.6799999999998,
+      "duration": 6.0
+    },
+    {
+      "text": "completely.",
+      "start": 1559.6799999999998,
+      "duration": 1.4800000000000182
+    },
+    {
+      "text": "I think one is not yet there for Quad or sorry for Bunn.",
+      "start": 1561.16,
+      "duration": 5.839999999999918
+    },
+    {
+      "text": "But I think it'd be really cool if like we had the tooling for us to feel confident enough",
+      "start": 1567.0,
+      "duration": 6.320000000000164
+    },
+    {
+      "text": "to do that.",
+      "start": 1573.3200000000002,
+      "duration": 1.1599999999998545
+    },
+    {
+      "text": "So like right now we're above on it.",
+      "start": 1574.48,
+      "duration": 1.7200000000000273
+    },
+    {
+      "text": "It doesn't like build features.",
+      "start": 1576.2,
+      "duration": 2.0799999999999272
+    },
+    {
+      "text": "It doesn't do like feature requests yet.",
+      "start": 1578.28,
+      "duration": 2.3200000000001637
+    },
+    {
+      "text": "That's true.",
+      "start": 1580.6000000000001,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah, it doesn't do feature requests but we do also use it sometimes.",
+      "start": 1581.6000000000001,
+      "duration": 3.0799999999999272
+    },
+    {
+      "text": "So we can also add mention it in either discord or slack and it will like try to implement",
+      "start": 1584.68,
+      "duration": 7.6400000000001
+    },
+    {
+      "text": "the feature.",
+      "start": 1592.3200000000002,
+      "duration": 2.479999999999791
+    },
+    {
+      "text": "So sometimes when people are like, hey, Bunn is missing this thing.",
+      "start": 1594.8,
+      "duration": 3.400000000000091
+    },
+    {
+      "text": "Then I just add mention the bot and maybe like an hour later there's a PR.",
+      "start": 1598.2,
+      "duration": 7.400000000000091
+    },
+    {
+      "text": "A bunch of times I've somebody's like tweeted at me something like this, can you fix this",
+      "start": 1605.6000000000001,
+      "duration": 4.599999999999909
+    },
+    {
+      "text": "bug or whatever and that's basically what I do.",
+      "start": 1610.2,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "And then I reply with a link to the PR.",
+      "start": 1613.72,
+      "duration": 2.6800000000000637
+    },
+    {
+      "text": "Should we add a Robobun account on Twitter?",
+      "start": 1616.4,
+      "duration": 6.879999999999882
+    },
+    {
+      "text": "And I think like, so like it can do feature requests but I'm hesitant for it to implement",
+      "start": 1623.28,
+      "duration": 5.120000000000118
+    },
+    {
+      "text": "literally everything anybody asked for in a good of issue because that's kind of a lot.",
+      "start": 1628.4,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "Because in some ways it's kind of crazy to put something like an image processing library",
+      "start": 1633.92,
+      "duration": 3.6800000000000637
+    },
+    {
+      "text": "inside a bun but like we talk about engineering tastes and there's like an element of taste",
+      "start": 1637.6000000000001,
+      "duration": 4.0
+    },
+    {
+      "text": "that goes into that.",
+      "start": 1641.6000000000001,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1642.6,
+      "duration": 1.0
+    },
+    {
+      "text": "You felt like that's a good idea.",
+      "start": 1643.6,
+      "duration": 1.4800000000000182
+    },
+    {
+      "text": "And wait, we're not sure yet if Quad is at the point where it would also think this is",
+      "start": 1645.08,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "a good idea.",
+      "start": 1648.6,
+      "duration": 1.0
+    },
+    {
+      "text": "But you know at some point in the future it will get there.",
+      "start": 1649.6,
+      "duration": 2.0799999999999272
+    },
+    {
+      "text": "Yeah.",
+      "start": 1651.6799999999998,
+      "duration": 1.0
+    },
+    {
+      "text": "Maybe it's starting to get there.",
+      "start": 1652.6799999999998,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1653.6799999999998,
+      "duration": 1.0
+    },
+    {
+      "text": "And I do think that like PRs become suggestions.",
+      "start": 1654.6799999999998,
+      "duration": 2.519999999999982
+    },
+    {
+      "text": "Like having like not merging PRs used to be like you feel bad if you don't merge like",
+      "start": 1657.1999999999998,
+      "duration": 6.8400000000001455
+    },
+    {
+      "text": "a coworker's PR because like they put work into that.",
+      "start": 1664.04,
+      "duration": 4.7999999999999545
+    },
+    {
+      "text": "You don't have to feel bad when it's like Quad.",
+      "start": 1668.84,
+      "duration": 4.839999999999918
+    },
+    {
+      "text": "So like if the PR is wrong or whatever reason then you can just not merge it.",
+      "start": 1673.6799999999998,
+      "duration": 8.160000000000082
+    },
+    {
+      "text": "But it does mean that like the bar for what you merge is like should it be there.",
+      "start": 1681.84,
+      "duration": 11.160000000000082
+    },
+    {
+      "text": "Because I think there's also a difference with when it's like people because with people",
+      "start": 1693.0,
+      "duration": 3.8799999999998818
+    },
+    {
+      "text": "you don't want people to feel bad about their like lost work.",
+      "start": 1696.88,
+      "duration": 6.2000000000000455
+    },
+    {
+      "text": "So sort of in some ways it does actually end up raising the bar for what you decide to",
+      "start": 1703.0800000000002,
+      "duration": 3.8799999999998818
+    },
+    {
+      "text": "merge.",
+      "start": 1706.96,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1707.96,
+      "duration": 1.0
+    },
+    {
+      "text": "It's interesting.",
+      "start": 1708.96,
+      "duration": 1.0
+    },
+    {
+      "text": "How's the bottlenecks move?",
+      "start": 1709.96,
+      "duration": 1.6000000000001364
+    },
+    {
+      "text": "The dynamics change a little bit.",
+      "start": 1711.5600000000002,
+      "duration": 2.1599999999998545
+    },
+    {
+      "text": "It's sort of like having to trust each other, having to trust people on the team.",
+      "start": 1713.72,
+      "duration": 3.400000000000091
+    },
+    {
+      "text": "This kind of changes a little bit.",
+      "start": 1717.1200000000001,
+      "duration": 1.4400000000000546
+    },
+    {
+      "text": "Now it's a little bit more about like do we have the right automation and like do we",
+      "start": 1718.5600000000002,
+      "duration": 2.5599999999999454
+    },
+    {
+      "text": "trust automation?",
+      "start": 1721.1200000000001,
+      "duration": 1.400000000000091
+    },
+    {
+      "text": "Like as a group.",
+      "start": 1722.5200000000002,
+      "duration": 1.599999999999909
+    },
+    {
+      "text": "Yeah.",
+      "start": 1724.1200000000001,
+      "duration": 1.3199999999999363
+    },
+    {
+      "text": "So I think we're almost at time.",
+      "start": 1725.44,
+      "duration": 1.759999999999991
+    },
+    {
+      "text": "Is there any like maybe one last thing we want to show people where we can kind of check",
+      "start": 1727.2,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "in on kind of like the progress that we've made?",
+      "start": 1731.68,
+      "duration": 4.879999999999882
+    },
+    {
+      "text": "I don't think so.",
+      "start": 1736.56,
+      "duration": 3.7200000000000273
+    },
+    {
+      "text": "Yeah, it's still going one last onto that fourth PR.",
+      "start": 1740.28,
+      "duration": 3.9600000000000364
+    },
+    {
+      "text": "It's going back and forth like found a bug and then fixed a bug.",
+      "start": 1744.24,
+      "duration": 5.120000000000118
+    },
+    {
+      "text": "Looks like it's about to submit the PR now.",
+      "start": 1749.3600000000001,
+      "duration": 2.599999999999909
+    },
+    {
+      "text": "Okay.",
+      "start": 1751.96,
+      "duration": 1.0
+    },
+    {
+      "text": "Let's wait for this one.",
+      "start": 1752.96,
+      "duration": 2.480000000000018
+    },
+    {
+      "text": "It's about to have one more.",
+      "start": 1755.44,
+      "duration": 2.0
+    },
+    {
+      "text": "This is like the cool thing about auto mode.",
+      "start": 1757.44,
+      "duration": 1.759999999999991
+    },
+    {
+      "text": "It's like in auto mode I can wet like quad runs like for hours and hours at a time.",
+      "start": 1759.2,
+      "duration": 4.599999999999909
+    },
+    {
+      "text": "Like I run it almost every night.",
+      "start": 1763.8,
+      "duration": 1.2000000000000455
+    },
+    {
+      "text": "I'll just have a bunch of quads running in auto mode.",
+      "start": 1765.0,
+      "duration": 2.7200000000000273
+    },
+    {
+      "text": "And as I before this, it just didn't work because it always got stuck at some kind of",
+      "start": 1767.72,
+      "duration": 2.880000000000109
+    },
+    {
+      "text": "permission request.",
+      "start": 1770.6000000000001,
+      "duration": 1.8399999999999181
+    },
+    {
+      "text": "And then those crazy like this entire thing was one prompt.",
+      "start": 1772.44,
+      "duration": 4.119999999999891
+    },
+    {
+      "text": "And that just ran for 30 minutes.",
+      "start": 1776.56,
+      "duration": 1.5199999999999818
+    },
+    {
+      "text": "Yeah.",
+      "start": 1778.08,
+      "duration": 1.0
+    },
+    {
+      "text": "Okay.",
+      "start": 1779.08,
+      "duration": 1.0
+    },
+    {
+      "text": "So it's pushing it.",
+      "start": 1780.08,
+      "duration": 10.559999999999945
+    },
+    {
+      "text": "It's about to submit the PR.",
+      "start": 1790.6399999999999,
+      "duration": 6.759999999999991
+    },
+    {
+      "text": "That sounds like the right fix too.",
+      "start": 1797.3999999999999,
+      "duration": 1.5199999999999818
+    },
+    {
+      "text": "This has been an issue that's been open for a long time.",
+      "start": 1798.9199999999998,
+      "duration": 3.240000000000009
+    },
+    {
+      "text": "Okay.",
+      "start": 1802.1599999999999,
+      "duration": 5.800000000000182
+    },
+    {
+      "text": "And we got a PR.",
+      "start": 1807.96,
+      "duration": 7.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1814.96,
+      "duration": 1.0
+    },
+    {
+      "text": "We can go in this issue and we can see how many outputs it has.",
+      "start": 1815.96,
+      "duration": 2.0
+    },
+    {
+      "text": "20.",
+      "start": 1817.96,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1818.96,
+      "duration": 1.0
+    },
+    {
+      "text": "Kind of a lot.",
+      "start": 1819.96,
+      "duration": 3.0
+    },
+    {
+      "text": "Cool.",
+      "start": 1822.96,
+      "duration": 1.5
+    },
+    {
+      "text": "Maybe we can pause there.",
+      "start": 1824.46,
+      "duration": 2.1400000000001
+    },
+    {
+      "text": "But to me, this is just like such a cool vision of where engineering is going.",
+      "start": 1826.6000000000001,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "I think for everyone in this room.",
+      "start": 1832.1200000000001,
+      "duration": 2.6799999999998363
+    },
+    {
+      "text": "And you know, we're going to see this first.",
+      "start": 1834.8,
+      "duration": 1.9200000000000728
+    },
+    {
+      "text": "We're going to have to figure it out first.",
+      "start": 1836.72,
+      "duration": 1.3199999999999363
+    },
+    {
+      "text": "And then everyone else is going to have to figure this out.",
+      "start": 1838.04,
+      "duration": 2.7999999999999545
+    },
+    {
+      "text": "So you know, like we were talking about this morning just excited to be on this journey",
+      "start": 1840.84,
+      "duration": 3.0
+    },
+    {
+      "text": "together.",
+      "start": 1843.84,
+      "duration": 1.0
+    },
+    {
+      "text": "And like you can see, we haven't figured everything out yet.",
+      "start": 1844.84,
+      "duration": 3.520000000000209
+    },
+    {
+      "text": "But I think like the mode that we're in is just constantly experimenting, constantly trying",
+      "start": 1848.3600000000001,
+      "duration": 3.3599999999999
+    },
+    {
+      "text": "to see what the next bottleneck is so we can solve it.",
+      "start": 1851.72,
+      "duration": 5.839999999999918
+    },
+    {
+      "text": "It's very exciting.",
+      "start": 1857.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Because it's so cool.",
+      "start": 1859.56,
+      "duration": 6.0
+    },
+    {
+      "text": "Cool.",
+      "start": 1865.56,
+      "duration": 3.0
+    },
+    {
+      "text": "All right.",
+      "start": 1868.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Should I like?",
+      "start": 1869.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1870.56,
+      "duration": 1.0
+    },
+    {
+      "text": "You can read it.",
+      "start": 1871.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1888.56,
+      "duration": 7.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1895.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1896.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1897.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1898.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1899.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1900.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1901.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1902.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1903.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1904.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1905.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1906.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1907.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1908.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1909.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1910.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1911.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1912.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1913.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1914.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1915.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1916.56,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1917.56,
+      "duration": 1.0
+    }
+  ]
+}

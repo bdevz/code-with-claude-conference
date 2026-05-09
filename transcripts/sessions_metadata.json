@@ -1,0 +1,56 @@
+[
+  {
+    "id": "01-opening-keynote",
+    "title": "Opening Keynote",
+    "speakers": "Boris Cherny, Ami Vora, Dianne Penn, Angela Jiang, Katelyn Lesse, Cat Wu",
+    "video_id": "GMIWm5y90xA"
+  },
+  {
+    "id": "02-whats-new-claude-code",
+    "title": "What's New in Claude Code",
+    "speakers": "Dickson Tsai",
+    "video_id": "IMZa42k6L6M"
+  },
+  {
+    "id": "03-memory-dreaming-self-learning-agents",
+    "title": "Memory and Dreaming for Self-Learning Agents",
+    "speakers": "Mahesh Murag",
+    "video_id": "y5TmF_6o6xk"
+  },
+  {
+    "id": "04-caching-harnesses-advisors-github",
+    "title": "Caching, Harnesses, and Advisors: Building on Claude at GitHub Scale",
+    "speakers": "Mario Rodriguez, Brad Abrams",
+    "video_id": "E9gaQHrw_rg"
+  },
+  {
+    "id": "05-expanding-toolkit",
+    "title": "The Expanding Toolkit",
+    "speakers": "Lucas Gonzalez",
+    "video_id": "7xco5Qd2Oo8"
+  },
+  {
+    "id": "06-production-faster-managed-agents",
+    "title": "How to Get to Production Faster with Claude Managed Agents",
+    "speakers": "Jess Yan, Lance Martin",
+    "video_id": "DlTCu_pNDHE"
+  },
+  {
+    "id": "07-conversation-dario-daniela-amodei",
+    "title": "A Conversation with Dario Amodei & Daniela Amodei",
+    "speakers": "Dario Amodei, Daniela Amodei, Ami Vora",
+    "video_id": "OFDm3T7pVlc"
+  },
+  {
+    "id": "08-live-coding-boris-jarred",
+    "title": "Live Coding Session with Boris Cherny and Jarred Sumner",
+    "speakers": "Boris Cherny, Jarred Sumner",
+    "video_id": "bJKdXhnw7NU"
+  },
+  {
+    "id": "09-managed-agents-asana-ai",
+    "title": "Building with Claude Managed Agents and Asana AI Teammates",
+    "speakers": "Arnab Bose",
+    "video_id": "EdmuYPBt_EM"
+  }
+]

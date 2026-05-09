@@ -1,0 +1,534 @@
+# How to Get to Production Faster with Claude Managed Agents
+# Speakers: Jess Yan, Lance Martin
+# YouTube: https://www.youtube.com/watch?v=DlTCu_pNDHE
+# Method: whisper-base
+# ============================================================
+
+[1:00] Please welcome to the stage head of Claude Code of Anthropic, Boris Cherny, and creator
+[1:08] of fun at Anthropic, Jared Sumner.
+[1:12] Hello.
+[1:18] All right.
+[1:28] So this is a developer conference.
+[1:29] We're going to be doing a little bit of talking, but mostly we're just me like coding.
+[1:34] So this is for the developers in the room.
+[1:38] I'm going to start by talking a little bit about how how bun uses Claude code to build
+[1:44] and maintain bun and also kind of how our setup works.
+[1:48] And because it's kind of a slightly more advanced setup than what's common today.
+[1:56] But first I'm going to get a few agents running to just fix and get up issues.
+[2:03] This is classic Jared doing work during a talk.
+[2:10] So in Buns repo, every time somebody submits an issue, we have a Claude bot automatically
+[2:16] run and try to reproduce the issue.
+[2:19] So you can see this person has this side effects.
+[2:23] And this is one of the most recent issues.
+[2:27] And we can see that robovon, which is our bot, when managed to reproduce the issue and
+[2:35] submitted a PR automatically.
+[2:40] And this PR is like, it has, all these PRs always have tests.
+[2:47] It's one of the actual hardware requirements before you can submit a PR.
+[2:53] So the challenge here is like, does this code look correct?
+[2:58] And one of the things we do to check that is does the test fail in the previous version
+[3:04] of bun and pass in this debug branch?
+[3:08] And the bot actually can't submit a PR without that being the case.
+[3:12] And so this is just to make sure understand.
+[3:14] So this is like every single issue that goes up in the bun issue tracker, you have robovon
+[3:18] automatically try to reproduce it before anyone will accept it.
+[3:22] Yeah.
+[3:23] And this saves a lot of time because we have so many open get up issues.
+[3:27] It really moves the challenge from just fixing and debugging the issue to, is this the
+[3:33] right thing to merge?
+[3:34] Like is this the right fix?
+[3:37] How good is it?
+[3:38] Is it still like 100% of yours?
+[3:40] Is it like 10%?
+[3:41] We can go to the insights and go to contributors and then if we go last three months, and this
+[3:50] is specifically to main, we can see that robovon is now a bigger contributor to bun than I
+[3:55] am.
+[4:00] And that's with merging not all of its PRs for sure.
+[4:02] You can see we have a lot of PRs open right now.
+[4:05] The challenge is really how do we know can we merge the PR?
+[4:10] And that's the test.
+[4:12] And then the other thing that's really interesting about this is we have automatic code review
+[4:19] bots that run and then they're going back and forth.
+[4:24] So like code rabbit leaves a comment and then robovon leaves a comment.
+[4:30] And then they go back and forth and they, and code rabbit did the.
+[4:37] And it also marks the comments as resolved when it's done.
+[4:47] And you can see they actually went a lot.
+[4:49] There's a lot of back and forth here.
+[4:50] It was like 30 comments or something.
+[4:52] And so you're using like a combination of agents.
+[4:53] So this is like code review.
+[4:55] This is like quad code review and then also code rabbit and like you're using them together.
+[5:00] Yeah.
+[5:01] And I think basically like code rabbit is good for like kind of stylistic issues and things
+[5:05] that are like make sure that it follows the cloud empty.
+[5:08] And then the code code review is really good at here's this really subtle edge case that
+[5:14] would have taken me like 30 minutes of reading all the code and having all the context to
+[5:20] like figure out.
+[5:21] And so it's really good at surfacing bugs that you need the full context to really understand.
+[5:31] And I think basically it's really hard to actually have all this automation without having
+[5:37] code review that is in the loop with the with cloud their replying or replying is like
+[5:44] very performative but like at like fixing.
+[5:49] And that's also a big part of like what used to take so much time when like YPR's would
+[5:56] take so much time to merge is because you'd have to like like check out the branch locally,
+[6:01] fix a land air then run the linter locally then push it back up and there's all this switching
+[6:06] cost that's constantly there.
+[6:08] And so when you so I think this is like an especially good use case for LLM's because otherwise
+[6:16] like it just takes up so much time to ship.
+[6:20] And I guess like especially for the bun code base because it's like it systems code it's
+[6:25] very easy to repro an issue and then see if the issue is fixed because this is kind of
+[6:31] back to what we're talking about before with like this kind of verification loop.
+[6:34] It's all systems code so it's really like a test case on a particular architecture and
+[6:38] you can essentially like repro or verify anything.
+[6:41] Yeah that's one of one of the that makes it easier in bun code basis because it's a CLI
+[6:45] tool because we don't need to run a browser to test things but you can also just like
+[6:52] have something set up to like take a screenshot or record a video or those sorts of things.
+[6:57] In bun's case we don't need that at least not yet.
+[7:02] There's a couple of things we could do that for like we have some front end stuff that
+[7:05] would be nice.
+[7:07] But yeah I think this is like the direction that I think is really interesting is because
+[7:13] it saves so much time.
+[7:16] And this is not this is something that like this is specifically for bun but the more generalizable
+[7:22] thing because most products are not open source is like instead of an issue maybe the starting
+[7:28] point is like a customer support ticket.
+[7:30] So like you could imagine and automatically passing customer support tickets to a cloud
+[7:37] bot to then go and try to reproduce the issue and then submit a PR and then having code
+[7:43] review go back and forth.
+[7:46] And that's where I think for a lot of companies it becomes a lot more impactful.
+[7:51] Because it just saves so much developer time.
+[7:54] Would you think of some kind of name for this pattern?
+[7:55] It's like adversarial code review or something like that?
+[7:59] Yeah I don't know.
+[8:01] But I do think like there's also a few other things about this that's like if you just do
+[8:08] this then it doesn't quite work.
+[8:11] The very first step you need is to like make sure the development environment is set up.
+[8:15] I think this has been talked about before but like like cloud MD is very important because
+[8:23] otherwise it's going to just submit PRs that don't quite make sense for you to merge.
+[8:27] So like we very much emphasize in bun's code base that it runs this special command to
+[8:32] do the build.
+[8:33] And this builds and runs the command so it like forwards the arguments.
+[8:39] Because that's also one confusing thing is like because bun has to be compiled you want
+[8:45] to make sure that it's running the actual changes and not like a debug build that's like
+[8:49] stale.
+[8:52] We also go into a lot of detail about how to run tests, how to write tests, where to put
+[8:58] the test.
+[9:01] And a lot of like here's how here's all the issues that we've run into previously.
+[9:06] Like basically the pattern here is like every time that you find yourself repeating something,
+[9:12] it should probably go in cloud MD.
+[9:14] Because the question now is like how do you make it maintainable to have lots of clouds
+[9:21] running all the time.
+[9:23] And to do that it needs to be written down.
+[9:27] It needs to be documented.
+[9:30] So like a really small detail is like we checked that we have it like to make sure that
+[9:35] that clouds see the error message.
+[9:38] We make it print the error message before the less informative conditions.
+[9:43] So this is sort of like you have cloud write a test.
+[9:47] And then the test is bad or something about it doesn't work.
+[9:50] And then you see this kind of repeated like once or twice and then you just talk about
+[9:53] add it to the cloud MD so that every time in the future when you write a test you do
+[9:57] it correctly the first time.
+[9:59] Yeah.
+[10:00] So this is like a like compound engineering.
+[10:03] Kind of this.
+[10:05] And then also it's helpful to like give it overview of where all the folders are like what
+[10:10] I'll like how the code is laid out.
+[10:13] And like about dependencies.
+[10:21] Another thing I think is interesting is like making sure that it can read your CI errors
+[10:25] and like build logs.
+[10:27] Like you want to you want to set up the agent to be able to be able to read the code like
+[10:32] to do the full loop of like writing the code, testing the code works, checking CI, monitoring
+[10:39] CI and reading all the errors so that by the time it gets to a person everything is like
+[10:48] set up.
+[10:49] Like the ideal is that you read the code and you have very clear indications that you
+[10:53] can be high confidence to merge it.
+[10:56] And the only way for that to be true is if it is set up for success.
+[11:00] It's interesting.
+[11:01] I remember when we when we first met you were talking about like your vision of like everyone
+[11:05] being able to run hundreds of agents in parallel and how that would work.
+[11:10] And I feel like I didn't really get it at the time.
+[11:12] Although now like every night I am running like hundreds of agents every single night.
+[11:17] And I feel like now I'm finally there.
+[11:18] But this is a thing that you've been thinking about for a long time.
+[11:20] So it feels like this is sort of like the setup in order to be able to kind of scale up agents
+[11:25] way more.
+[11:26] Like you need the self verification so that agents can run autonomously.
+[11:29] Yeah.
+[11:31] This is going to be many iterations and buttons code base.
+[11:35] We previously just had a discord bot where I could just I mentioned the bot and it would
+[11:38] spin up a container.
+[11:41] It didn't have like the CI stuff.
+[11:43] It didn't have the code review stuff.
+[11:46] And it's so much better now, especially with like opus 4.7.
+[11:51] It's all this stuff is getting so much better.
+[11:56] Oh yeah, we can also check on how it's going.
+[12:01] It looks like it created a PR.
+[12:03] The first one.
+[12:04] Yeah.
+[12:05] It wrote tests.
+[12:11] So maybe while we look at it, I'm curious for like just to get a show of hands for people
+[12:14] in the room.
+[12:15] Like as people think about their development process, raise your hand if it looks something
+[12:20] like this where you have like a bunch of terminal windows or desktop tabs and you're
+[12:22] kind of pasting in issues.
+[12:24] Okay.
+[12:25] So this like maybe half of people.
+[12:27] And then what if it looks like verbal bun or something more like that where it's like
+[12:30] closing the loop a little more.
+[12:32] It's like the next level of abstraction.
+[12:35] Sorting together.
+[12:36] Yeah.
+[12:37] I think it's like it's not surprising because I think model capabilities are just getting
+[12:40] there.
+[12:41] Like I think 4.7 is the first model where it's really felt like it's able to do this.
+[12:46] And then the past maybe you could do it with like a bunch of scaffolding like you just
+[12:49] throw a bunch of tokens at it and it can kind of work.
+[12:51] But now it's like efficient enough.
+[12:52] You can actually do this day to day.
+[12:55] Yeah.
+[12:56] Let's see.
+[12:59] So the first PR is there.
+[13:00] Let's see if it did any others.
+[13:03] Okay.
+[13:04] It did two PRs.
+[13:10] This looks very plausible.
+[13:13] It's cool.
+[13:14] And this like this before after is this like a do you tell it to do that or is it?
+[13:18] Sometimes it does it.
+[13:22] It's pretty good about knowing like when it should do that.
+[13:24] Like when it's like a string formatting thing.
+[13:29] It's also it also kept like one style of the label which is good because no style is slightly
+[13:34] different.
+[13:37] Let's see.
+[13:40] Does this change look good?
+[13:44] Yeah.
+[13:49] Mostly what I'm thinking right now is it did this.
+[13:53] This is good because like you don't want to write one bite at a time.
+[13:56] You want to write in chunks.
+[14:00] And then it used saturation to but I don't like that.
+[14:06] That's like it shouldn't have to do that.
+[14:07] Does anyone here actually know ZIG?
+[14:10] Sort of.
+[14:12] Yeah.
+[14:13] But yes, I feel looking at this.
+[14:16] And you can see a follow the patterns from the cloud M.D. await using.
+[14:20] And then that pattern of reading all the like resolving all the front is at the same
+[14:26] time.
+[14:27] And so like what's your workflow?
+[14:30] Like when you see something like this are you usually going in and like commenting or
+[14:33] are you just going to wait for like code review to come in and drop a comment?
+[14:38] It depends on how complicated it is.
+[14:42] In this case, usually I'll wait for like this one is actually pretty simple.
+[14:45] I feel pretty high confidence that if the test pass, then I would probably merge this.
+[14:54] But I still would wait for the code review for at least for the cloud code review,
+[14:58] wanted to run just in case.
+[15:03] Because what I really like about that is it will find things that like from that aren't
+[15:08] in the diff that are like from tracing the control flow, which is what you want when it's
+[15:15] like a human reviewing it is like somebody who has a lot of context who can think what are
+[15:19] all the edge cases that this might run into.
+[15:22] And the signal to noise ratio is pretty good.
+[15:24] It's something maybe like 10% of the time is wrong.
+[15:29] Like that's and for like how that used to be like with other code review products that
+[15:33] we've tried.
+[15:35] It was like basically you had to ignore most of what it said.
+[15:39] It's pretty cool.
+[15:41] How long is something like this work?
+[15:43] Is it like a latest model thing or like have you had like like Robobun or this kind of
+[15:47] like automated repo, automated fixing like this whole pipeline, like how long has that
+[15:51] been actually possible?
+[15:52] We can probably like see this in a chart somewhere.
+[15:56] It's kind of a lot of commits, but I think that's that might not be on main.
+[16:01] That might be the rust thing.
+[16:05] Yeah, heard button is going to be written in rust soon.
+[16:10] Is that I don't know.
+[16:12] Or there's a I just have a cloud running and we'll see what happens.
+[16:20] But you can see like the volume of commits there is like kind of lower and then it's
+[16:26] definitely gotten up a lot and then it's gone up a lot.
+[16:31] Now really the bottleneck is like do I feel good about merging this and my confidence
+[16:36] that it's changes are correct.
+[16:37] And that's new because it used to be like the code wasn't good enough.
+[16:42] What do you think what do you think of left like like what's it going to take before?
+[16:46] Well, like is there like a missing tool or like a missing model capability or model version
+[16:51] or something for you to kind of feel like Robobun can fully close the issue comes in
+[16:56] and then like fix goes out automatically.
+[16:58] I think it needs a little bit more.
+[17:02] It takes a lot of time to verify the changes are correct.
+[17:06] This was kind of already true like when is a person pushing up a PR.
+[17:13] But I think the challenge is like how do we make it how do we make sure to communicate
+[17:21] a sufficient proof that the changes are correct or making it easier to like roll back
+[17:28] things.
+[17:30] I think those are kind of the two directions.
+[17:33] But I think like for the majority of like simple issues we should probably be pressing
+[17:38] merge a lot more and the bottleneck now is actually like CI and like making sure that
+[17:46] the and having like fully running the code like making sure all the tests stuff works.
+[17:55] But I think it's like basically there for like and the large projects are still non trivial.
+[18:02] But also I've been doing some pretty large PRs lately with with cloud mostly with in the
+[18:07] not as much as Robobun but with like cloud code.
+[18:10] Like we recently added support for built in it means processing library to bond I could
+[18:16] probably pull up the PR.
+[18:20] And that was cloud.
+[18:24] And also we did a bunch of follow up PRs too.
+[18:27] Yeah, it's like it's interesting because I think like when I look at different people using
+[18:31] quad code everyone is like at a kind of different level of like sophistication or kind of like
+[18:35] adoption of this.
+[18:36] And I think for me the hardest thing is the model changes very often.
+[18:39] So I have to be constant retune and kind of recalibrate to what it can do.
+[18:43] And like as an engineer it's hard because it's like a very weird technology.
+[18:46] It's like the first technology I've used that's like that.
+[18:48] And I sort of feel like this is actually the way that you do it is ahead of how the quad
+[18:52] code team does it for quad code itself.
+[18:55] And to me like that that like the way the quad code team does it is actually very automated.
+[18:59] But this is like even further ahead.
+[19:01] This is like almost like full lift off like full fully closed like in the last two weeks
+[19:06] we've added an HTTP 3 server to bun.
+[19:09] There's a PR for an HTTP 2 server.
+[19:11] There's fetch support for HTTP 3 and HTTP 2.
+[19:16] There's this image processing API.
+[19:18] There's the ongoing Rust vRite which may not ship.
+[19:23] That's like the most ambitious one I've done so far.
+[19:26] And I've done this too strong over work because it's very much not done.
+[19:32] And so even something like this like this is like a benchmark.
+[19:35] So quad ran the benchmark for you?
+[19:37] Yeah, I cloud ran the benchmark.
+[19:39] I gave it like this ran in like a separate like on like a Linux box.
+[19:46] Yeah and I was like, may it get faster than sharp?
+[19:50] And that's basically what I did.
+[19:54] I gave it like a few ideas like, oh you could try like read this code in JavaScript core
+[19:58] to like figure out how to like avoid cloning the typed array when it's not strictly necessary.
+[20:05] But like it then went and did it and figured it out.
+[20:12] And like, yeah, it's pretty crazy honestly because it was these this wouldn't none of this
+[20:19] would have worked several months ago.
+[20:23] Yeah, I feel like like within like within an anthropic like within a I lab you call this
+[20:27] kind of thing hill climbing.
+[20:28] And this is this idea that like if you give the model some sort of metric and then you give
+[20:33] it a way to verify its result, you can just make it iterate and keep going and keep going
+[20:38] until it hits that metric.
+[20:40] And this is something like for seven I think is uniquely good at.
+[20:44] And I think it's something really underutilized because I think it's the first model that's
+[20:47] actually very good at that.
+[20:49] And if you just give it a target, you give it a way to like improve the performance and
+[20:52] you give it a way to measure.
+[20:53] It'll just like keep going until until it's done.
+[20:55] If you let it go in auto mode.
+[20:57] Yeah.
+[20:58] You'll see like this is another case where like the code review comments was really,
+[21:03] really helpful because like there was like in this PR there was like a hundred comments
+[21:08] or something.
+[21:10] And it's just going and fixing everything.
+[21:14] Yeah.
+[21:15] Yeah.
+[21:16] Like it goes on for a while.
+[21:19] And in the meantime, you're just work on something else.
+[21:21] Yeah, I was this was not like my the thing I was 100% focused on.
+[21:25] I was maybe like 10% focus on this.
+[21:27] I was doing like five things at once.
+[21:33] And this definitely wasn't possible like six months ago.
+[21:37] Three months ago like this is like very recent that this is doable.
+[21:42] Okay.
+[21:43] So how are sessions doing?
+[21:45] Yeah.
+[21:46] So we have one PR there.
+[21:48] There's almost another PR coming up.
+[21:50] It looks like pretty soon.
+[21:53] Uh, this one should be the trickiest one.
+[21:58] Uh, it mostly looks good though.
+[22:02] Like that or like it looks plausible based on these changes.
+[22:06] I wouldn't exactly do it this way, but I think that's we need like a better or optimized
+[22:10] way to do this.
+[22:11] Because that's a lot of checks.
+[22:13] Um, and looking looking at your setup here.
+[22:16] So you're using you mostly use CLI.
+[22:19] Yeah.
+[22:20] And do you always use promo for permissions?
+[22:23] Yeah.
+[22:24] And then before that, I used dangerously skip permissions.
+[22:28] No, you guys can delete stuff if you do that.
+[22:33] I don't know.
+[22:34] I think I'm not supposed to recommend that.
+[22:38] But I think it's just not fun to wait for cloud to like press approve because then you
+[22:44] just like go off and do something else and then it's just been sitting there.
+[22:47] So that's why auto mode is really good.
+[22:49] Because it's actually like a real way to fix that instead of just like trusting.
+[22:55] And I also noticed like the input like the little composer, it's tucked to the bottom
+[22:59] of the screen.
+[23:00] So you're using no flicker mode.
+[23:01] Yeah.
+[23:02] I'm using no flicker.
+[23:03] Honestly, I think we should just like make that the default because it's so much better.
+[23:07] Like you can see I can scroll really fast and like, like you could scroll fast before,
+[23:12] but like sometimes there would be a flicker.
+[23:14] And now there's not.
+[23:16] But folks tried no flicker mode for say why.
+[23:20] Yeah, a few people.
+[23:23] So it's like we launched it on April fools.
+[23:25] So you can think it in hindsight, it came across as a joke a little bit.
+[23:30] If you actually do quad code, no flicker equals one.
+[23:34] Quad.
+[23:35] So just like set that environment variable.
+[23:36] We totally rewrote the renderer that's running in the C.L.I.
+[23:40] So it's using virtualized scrolling virtualized selection.
+[23:43] And so what this means is like constant memory usage, constant CPU usage, and also some
+[23:47] nice stuff.
+[23:48] Like if you're a type, you can actually like click around the composer.
+[23:52] And so you can actually click and now so fans work, which is pretty crazy for a terminal.
+[23:56] So I'm just also having it monitor the PR.
+[24:03] And you can see it's here and some commands and then it's going to go to sleep for 20
+[24:06] minutes and wake back up.
+[24:08] 20 minutes is probably a little bit too long, but it's okay.
+[24:13] And what's that like using like a loop or something?
+[24:17] I think so.
+[24:18] Yeah.
+[24:19] And then it's let's see how else is it doing.
+[24:28] And then the other ones are still apparently fixed in extra bug as well.
+[24:33] Okay.
+[24:34] So we got, okay.
+[24:37] So it's been, what?
+[24:38] It's been like 20 minutes or so, 25 minutes.
+[24:40] And we got one.
+[24:42] How many pairs have we gone?
+[24:44] Three pairs.
+[24:45] Three pairs?
+[24:46] No, it's not bad.
+[24:47] Yeah.
+[24:48] And I think we'll get a fourth one once it finishes running this rest.
+[24:54] And then in the meantime, Robobon is still running and kind of like generating even more
+[24:57] PRs.
+[24:58] Yeah.
+[24:59] Every time somebody submits an issue, it tries to reproduce it.
+[25:03] Yeah.
+[25:04] I kind of feel like every, like the way Quad code makes you think is every time there's
+[25:10] a new bottleneck, you have to kind of automate that bottleneck.
+[25:13] And then there's always some other bottleneck after and you kind of move on to that.
+[25:17] And like it started like writing code was the bottleneck and it's no longer the bottleneck.
+[25:20] And then like verification and running tests, that was like the bottleneck and it's no
+[25:24] longer the bottleneck.
+[25:25] And now there's like a deeper layer of verification.
+[25:27] Maybe that's it.
+[25:29] What do you think of the bottlenecks remaining?
+[25:31] It's definitely this deeper layer of verification.
+[25:34] I feel like the bottleneck after that's going to be like planning.
+[25:39] Like what should we do and what should we not do and what is the right way to fix this?
+[25:44] And like ideally, Quad would be smart enough or like we could trust Quad enough to merge
+[25:51] the PRs by itself.
+[25:53] And I think like in certain projects, you could probably do that and just have that be automatic
+[25:59] completely.
+[26:01] I think one is not yet there for Quad or sorry for Bunn.
+[26:07] But I think it'd be really cool if like we had the tooling for us to feel confident enough
+[26:13] to do that.
+[26:14] So like right now we're above on it.
+[26:16] It doesn't like build features.
+[26:18] It doesn't do like feature requests yet.
+[26:20] That's true.
+[26:21] Yeah, it doesn't do feature requests but we do also use it sometimes.
+[26:24] So we can also add mention it in either discord or slack and it will like try to implement
+[26:32] the feature.
+[26:34] So sometimes when people are like, hey, Bunn is missing this thing.
+[26:38] Then I just add mention the bot and maybe like an hour later there's a PR.
+[26:45] A bunch of times I've somebody's like tweeted at me something like this, can you fix this
+[26:50] bug or whatever and that's basically what I do.
+[26:53] And then I reply with a link to the PR.
+[26:56] Should we add a Robobun account on Twitter?
+[27:03] And I think like, so like it can do feature requests but I'm hesitant for it to implement
+[27:08] literally everything anybody asked for in a good of issue because that's kind of a lot.
+[27:13] Because in some ways it's kind of crazy to put something like an image processing library
+[27:17] inside a bun but like we talk about engineering tastes and there's like an element of taste
+[27:21] that goes into that.
+[27:22] Yeah.
+[27:23] You felt like that's a good idea.
+[27:25] And wait, we're not sure yet if Quad is at the point where it would also think this is
+[27:28] a good idea.
+[27:29] But you know at some point in the future it will get there.
+[27:31] Yeah.
+[27:32] Maybe it's starting to get there.
+[27:33] Yeah.
+[27:34] And I do think that like PRs become suggestions.
+[27:37] Like having like not merging PRs used to be like you feel bad if you don't merge like
+[27:44] a coworker's PR because like they put work into that.
+[27:48] You don't have to feel bad when it's like Quad.
+[27:53] So like if the PR is wrong or whatever reason then you can just not merge it.
+[28:01] But it does mean that like the bar for what you merge is like should it be there.
+[28:13] Because I think there's also a difference with when it's like people because with people
+[28:16] you don't want people to feel bad about their like lost work.
+[28:23] So sort of in some ways it does actually end up raising the bar for what you decide to
+[28:26] merge.
+[28:27] Yeah.
+[28:28] It's interesting.
+[28:29] How's the bottlenecks move?
+[28:31] The dynamics change a little bit.
+[28:33] It's sort of like having to trust each other, having to trust people on the team.
+[28:37] This kind of changes a little bit.
+[28:38] Now it's a little bit more about like do we have the right automation and like do we
+[28:41] trust automation?
+[28:42] Like as a group.
+[28:44] Yeah.
+[28:45] So I think we're almost at time.
+[28:47] Is there any like maybe one last thing we want to show people where we can kind of check
+[28:51] in on kind of like the progress that we've made?
+[28:56] I don't think so.
+[29:00] Yeah, it's still going one last onto that fourth PR.
+[29:04] It's going back and forth like found a bug and then fixed a bug.
+[29:09] Looks like it's about to submit the PR now.
+[29:11] Okay.
+[29:12] Let's wait for this one.
+[29:15] It's about to have one more.
+[29:17] This is like the cool thing about auto mode.
+[29:19] It's like in auto mode I can wet like quad runs like for hours and hours at a time.
+[29:23] Like I run it almost every night.
+[29:25] I'll just have a bunch of quads running in auto mode.
+[29:27] And as I before this, it just didn't work because it always got stuck at some kind of
+[29:30] permission request.
+[29:32] And then those crazy like this entire thing was one prompt.
+[29:36] And that just ran for 30 minutes.
+[29:38] Yeah.
+[29:39] Okay.
+[29:40] So it's pushing it.
+[29:50] It's about to submit the PR.
+[29:57] That sounds like the right fix too.
+[29:58] This has been an issue that's been open for a long time.
+[30:02] Okay.
+[30:07] And we got a PR.
+[30:14] Yeah.
+[30:15] We can go in this issue and we can see how many outputs it has.
+[30:17] 20.
+[30:18] Yeah.
+[30:19] Kind of a lot.
+[30:22] Cool.
+[30:24] Maybe we can pause there.
+[30:26] But to me, this is just like such a cool vision of where engineering is going.
+[30:32] I think for everyone in this room.
+[30:34] And you know, we're going to see this first.
+[30:36] We're going to have to figure it out first.
+[30:38] And then everyone else is going to have to figure this out.
+[30:40] So you know, like we were talking about this morning just excited to be on this journey
+[30:43] together.
+[30:44] And like you can see, we haven't figured everything out yet.
+[30:48] But I think like the mode that we're in is just constantly experimenting, constantly trying
+[30:51] to see what the next bottleneck is so we can solve it.
+[30:57] It's very exciting.
+[30:59] Because it's so cool.
+[31:05] Cool.
+[31:08] All right.
+[31:09] Should I like?
+[31:10] Yeah.
+[31:11] You can read it.
+[31:28] Yeah.
+[31:35] Yeah.
+[31:36] Yeah.
+[31:37] Yeah.
+[31:38] Yeah.
+[31:39] Yeah.
+[31:40] Yeah.
+[31:41] Yeah.
+[31:42] Yeah.
+[31:43] Yeah.
+[31:44] Yeah.
+[31:45] Yeah.
+[31:46] Yeah.
+[31:47] Yeah.
+[31:48] Yeah.
+[31:49] Yeah.
+[31:50] Yeah.
+[31:51] Yeah.
+[31:52] Yeah.
+[31:53] Yeah.
+[31:54] Yeah.
+[31:55] Yeah.
+[31:56] Yeah.
+[31:57] Yeah.

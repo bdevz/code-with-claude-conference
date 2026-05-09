@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Panel: Harvey, Cognition/Devon, and Gamma -- Code with Claude 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg-primary: #faf8f5;
+    --bg-secondary: #f0ece4;
+    --bg-card: #ffffff;
+    --bg-code: #1a1a2e;
+    --bg-quote: #fdf6ee;
+    --text-primary: #2d2d2d;
+    --text-secondary: #5a5a5a;
+    --text-tertiary: #8a8a8a;
+    --text-inverse: #f0ece4;
+    --accent-primary: #c45d3e;
+    --accent-secondary: #3d6b5e;
+    --accent-tertiary: #5b7fa5;
+    --accent-highlight: #d4a853;
+    --accent-purple: #7c5cbf;
+    --border-light: #e0dcd4;
+    --border-medium: #c8c2b6;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+h1, h2, h3 { line-height: 1.3; font-weight: 700; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); letter-spacing: -0.01em; }
+h3 { font-size: clamp(1.05rem, 2vw, 1.25rem); }
+
+a { color: var(--accent-primary); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-secondary); }
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+.badge-accent { background: var(--accent-primary); color: white; }
+.badge-green { background: var(--accent-secondary); color: white; }
+.badge-blue { background: var(--accent-tertiary); color: white; }
+.badge-gold { background: var(--accent-highlight); color: var(--text-primary); }
+.badge-purple { background: var(--accent-purple); color: white; }
+.badge-outline { border: 1.5px solid var(--border-medium); color: var(--text-secondary); }
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: clamp(1.2rem, 3vw, 2rem);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--border-light); margin-bottom: 1.5rem; overflow-x: auto; }
+.tab {
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: inherit;
+    font-size: inherit;
+}
+.tab:hover { color: var(--text-primary); }
+.tab.active { color: var(--accent-primary); border-bottom-color: var(--accent-primary); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Collapsible */
+details { margin: 0.75rem 0; }
+details summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    color: var(--accent-primary);
+    list-style: none;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s;
+}
+details summary:hover { background: var(--border-light); }
+details summary::before { content: '\25B8  '; transition: transform 0.2s; }
+details[open] summary::before { content: '\25BE  '; }
+details[open] summary { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+details > div {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border-light);
+    border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: var(--bg-card);
+}
+
+/* Header */
+.hero {
+    padding: clamp(2rem, 6vw, 4rem) 0;
+    border-bottom: 1px solid var(--border-light);
+}
+.hero .meta { color: var(--text-secondary); margin-top: 0.5rem; }
+
+/* Quote block */
+.quote-block {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1.25rem 1.75rem;
+    margin: 1rem 0;
+    background: var(--bg-quote);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    position: relative;
+}
+.quote-block::before {
+    content: '\201C';
+    font-size: 3.5rem;
+    color: var(--accent-primary);
+    opacity: 0.2;
+    position: absolute;
+    top: -0.25rem;
+    left: 0.5rem;
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+.quote-text {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.7;
+    padding-left: 1rem;
+}
+.quote-attribution {
+    font-size: 0.85rem;
+    color: var(--accent-primary);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+    font-style: normal;
+}
+
+/* Legacy quote (simple) */
+.quote {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: var(--bg-secondary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+/* Key point list */
+.kp-list { list-style: none; padding: 0; }
+.kp-list li {
+    padding: 0.6rem 0 0.6rem 1.5rem;
+    position: relative;
+    border-bottom: 1px solid var(--border-light);
+}
+.kp-list li:last-child { border-bottom: none; }
+.kp-list li::before {
+    content: '\2192';
+    position: absolute;
+    left: 0;
+    color: var(--accent-primary);
+    font-weight: bold;
+}
+
+/* Transcript highlight list */
+.transcript-lines { list-style: none; padding: 0; }
+.transcript-lines li {
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    border-bottom: 1px dotted var(--border-light);
+}
+.transcript-lines li:last-child { border-bottom: none; }
+.transcript-lines li::before {
+    content: '\25AA';
+    position: absolute;
+    left: 0;
+    color: var(--accent-tertiary);
+    font-size: 0.7rem;
+    top: 0.7rem;
+}
+
+/* Speaker mismatch note */
+.actual-speakers-note {
+    background: linear-gradient(135deg, #fef3c7, #fdf6ee);
+    border: 1px solid #f59e0b;
+    border-left: 4px solid #f59e0b;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.actual-speakers-note strong {
+    color: #92400e;
+}
+
+/* Session summary paragraphs */
+.session-summary p {
+    margin-bottom: 1rem;
+    line-height: 1.85;
+}
+.session-summary p:last-child { margin-bottom: 0; }
+
+/* Footer */
+.footer {
+    padding: 2rem 0;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .tabs { gap: 0; }
+    .tab { padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+    .quote-block { padding: 1rem 1.25rem; }
+    .quote-text { font-size: 0.95rem; }
+}
+</style>
+</head>
+<body>
+    <div class="wrap">
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:1rem 0; border-bottom:1px solid var(--border-light); font-size:0.9rem;">
+            <div><a href="06-production-faster-managed-agents.html" style="color:var(--text-secondary);">&larr; Live Coding: Boris Cherny &amp; Jarred Sumner (Bun)</a></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div><a href="08-live-coding-boris-jarred.html" style="color:var(--text-secondary);">Angela Jiang &amp; Guillermo Rauch: Vercel and the Agent Infrastructure &rarr;</a></div>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+            <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap;">
+                <span class="badge badge-accent">Session 7</span>
+                <span class="badge badge-outline">~35 min</span>
+            </div>
+            <h1>Startup Panel: Harvey, Cognition/Devon, and Gamma</h1>
+            <div class="tag-row" style="margin-top:1rem;"><span class="badge badge-green">Startups</span><span class="badge badge-blue">Legal AI</span><span class="badge badge-gold">Autonomous Agents</span><span class="badge badge-purple">Product Strategy</span><span class="badge badge-green">Growth</span></div>
+        </div>
+
+        
+        <div class="actual-speakers-note">
+            <strong>Note on session content:</strong> Despite the video title referencing a Dario/Daniela conversation, this session is actually a startup panel featuring Harvey (legal AI), Cognition/Devon (autonomous agents), and Gamma (70M-user presentation tool), moderated by Beth Robertson.
+        </div>
+        
+
+        <!-- Speakers -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:0.5rem;">Speakers</h2>
+            
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-primary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">N</div>
+            <div>
+                <div style="font-weight:600;">Nico</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Harvey (Legal AI)</div>
+            </div>
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-secondary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">W</div>
+            <div>
+                <div style="font-weight:600;">Walden</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Cognition / Devon</div>
+            </div>
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-tertiary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">D</div>
+            <div>
+                <div style="font-weight:600;">Deni</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Gamma (Presentations)</div>
+            </div>
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-highlight);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">B</div>
+            <div>
+                <div style="font-weight:600;">Beth Robertson</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Anthropic (Moderator)</div>
+            </div>
+        </div>
+        
+        </section>
+
+        <!-- Notable Quotes -->
+        
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Notable Quotes</h2>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-primary);">
+                <div class="quote-text">Our product didn&#x27;t work when we first came up with it.</div>
+                <div class="quote-attribution" style="color: var(--accent-primary);">-- Walden (Cognition)</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-secondary);">
+                <div class="quote-text">A specialized agent is just a very nice generalized agent with the right skills and tools.</div>
+                <div class="quote-attribution" style="color: var(--accent-secondary);">-- Walden (Cognition)</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-tertiary);">
+                <div class="quote-text">Ship it before it&#x27;s ready.</div>
+                <div class="quote-attribution" style="color: var(--accent-tertiary);">-- Panel consensus</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-highlight);">
+                <div class="quote-text">Each model inflection required a complete re-architecture.</div>
+                <div class="quote-attribution" style="color: var(--accent-highlight);">-- Nico (Harvey)</div>
+            </div>
+            
+        </section>
+        
+
+        <!-- Key Points -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Key Points</h2>
+            <ul class="kp-list">
+                <li>Harvey: bet early on model capabilities improving fast enough for legal vertical</li>
+<li>Cognition/Devon: built autonomous agents before the concept existed; &#x27;our product didn&#x27;t work when we first came up with it&#x27;</li>
+<li>Gamma: 70 million users, MCP as acquisition channel, agent-mediated communication</li>
+<li>Each model inflection required complete re-architecture of the product</li>
+<li>Cognition: 5-7x growth in agent usage from 2025 to 2026</li>
+<li>&#x27;A specialized agent is just a very nice generalized agent with the right skills and tools&#x27;</li>
+<li>Startup wisdom: &#x27;ship it before it&#x27;s ready,&#x27; &#x27;prioritize hiring great people,&#x27; &#x27;seek uncomfortability&#x27;</li>
+            </ul>
+        </section>
+
+        <!-- Diagram -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Concept Map</h2>
+            
+    <svg width="100%" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg"
+         style="background:var(--bg-card); border-radius:var(--radius-md); border:1px solid var(--border-light);">
+        <style>text { font-family: Inter, sans-serif; }</style>
+        <line x1="350" y1="200" x2="350.0" y2="45.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="471.18387978254464" y2="103.35908071189631" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="501.1138263881827" y2="234.49074476322875" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="417.25197956322154" y2="339.65017452487496" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="282.7480204367785" y2="339.65017452487496" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="198.88617361181733" y2="234.49074476322875" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="228.81612021745536" y2="103.35908071189633" stroke="#e0dcd4" stroke-width="1.5"/>
+        
+        <g>
+            <rect x="221.0" y="31.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="49.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Harvey: bet early on model capabilities im...</text>
+        </g>
+        
+        <g>
+            <rect x="342.18387978254464" y="89.35908071189631" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="471.18387978254464" y="107.35908071189631" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Cognition/Devon: built autonomous agents b...</text>
+        </g>
+        
+        <g>
+            <rect x="372.1138263881827" y="220.49074476322875" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="501.1138263881827" y="238.49074476322875" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Gamma: 70 million users, MCP as acquisitio...</text>
+        </g>
+        
+        <g>
+            <rect x="288.25197956322154" y="325.65017452487496" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="417.25197956322154" y="343.65017452487496" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Each model inflection required complete re...</text>
+        </g>
+        
+        <g>
+            <rect x="153.74802043677852" y="325.65017452487496" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="282.7480204367785" y="343.65017452487496" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Cognition: 5-7x growth in agent usage from...</text>
+        </g>
+        
+        <g>
+            <rect x="69.88617361181733" y="220.49074476322875" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="198.88617361181733" y="238.49074476322875" text-anchor="middle" font-size="9.5" fill="#2d2d2d">&#x27;A specialized agent is just a very nice g...</text>
+        </g>
+        
+        <g>
+            <rect x="99.81612021745536" y="89.35908071189633" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="228.81612021745536" y="107.35908071189633" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Startup wisdom: &#x27;ship it before it&#x27;s ready...</text>
+        </g>
+        
+        
+    <circle cx="350" cy="200" r="50" fill="#c45d3e" />
+    <text x="350" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="700">
+        Session 7
+    </text>
+    <text x="350" y="212" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">Key Points</text>
+    
+    </svg>
+    
+        </section>
+
+        <!-- Session Summary -->
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Session Summary</h2>
+            <div class="card session-summary" style="line-height:1.85; padding:clamp(1.5rem, 4vw, 2.5rem);">
+                <p>Three of the most prominent AI-native startups -- Harvey (legal AI), Cognition/Devon
+(autonomous coding agents), and Gamma (AI presentations, 70M users) -- joined
+moderator Beth Robertson for a candid panel on building products on rapidly
+evolving AI foundations.</p>
+<p>Nico from Harvey described the legal AI company&#x27;s early bet: that model capabilities
+would improve fast enough to make a legal vertical product viable before competitors
+could catch up. Each model capability inflection -- from GPT-4 to Claude 3 to
+Opus 4.7 -- required a complete re-architecture of their product, but the bet
+paid off because each generation unlocked new legal workflows.</p>
+<p>Walden from Cognition (makers of Devon, the autonomous coding agent) shared the
+most contrarian take: they built an autonomous agent product before autonomous agents
+were a recognized category. &quot;Our product didn&#x27;t work when we first came up with it&quot; --
+they were literally waiting for models to catch up to their vision. From 2025 to 2026,
+they saw 5-7x growth in agent usage. His key insight: &quot;A specialized agent is just
+a very nice generalized agent with the right skills and tools.&quot;</p>
+<p>Deni from Gamma described their journey to 70 million users, highlighting MCP as
+a powerful acquisition channel and the emerging concept of agent-mediated communication --
+where agents interact with products on behalf of users, fundamentally changing
+distribution models.</p>
+<p>The panel converged on several startup principles: ship it before it&#x27;s ready (because
+the model improvements will bail you out), prioritize hiring great people (AI changes
+everything except the importance of talent), and actively seek uncomfortability (the
+AI landscape changes too fast for comfort zones).</p>
+
+            </div>
+        </section>
+
+        <!-- Video -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Watch</h2>
+            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:var(--radius-md); box-shadow:var(--shadow-md);">
+                <iframe src="https://www.youtube.com/embed/OFDm3T7pVlc"
+                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Transcript Highlights (collapsible) -->
+        
+        <details style="margin-top:2rem;">
+            <summary>Transcript Highlights (20 key moments)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:1rem;">
+                    Curated excerpts from the session transcript, capturing key moments and insights.
+                </p>
+                <ul class="transcript-lines">
+                    <li>We bet that model capabilities would improve fast enough. That bet paid off.</li>
+<li>Our product didn&#x27;t work when we first came up with it.</li>
+<li>We were literally waiting for the models to catch up to our vision.</li>
+<li>Each model inflection required a complete re-architecture of the product.</li>
+<li>From GPT-4 to Claude 3 to Opus 4.7 -- each one unlocked new workflows.</li>
+<li>5 to 7x growth in agent usage from 2025 to 2026.</li>
+<li>A specialized agent is just a very nice generalized agent with the right skills and tools.</li>
+<li>Gamma has 70 million users now. MCP has been a powerful acquisition channel.</li>
+<li>Agent-mediated communication -- agents interacting with products on behalf of users.</li>
+<li>That changes distribution models fundamentally.</li>
+<li>Ship it before it&#x27;s ready. The model improvements will bail you out.</li>
+<li>Prioritize hiring great people. AI changes everything except the importance of talent.</li>
+<li>Seek uncomfortability. The AI landscape changes too fast for comfort zones.</li>
+<li>The legal vertical is perfect for AI because stakes are high and volume is massive.</li>
+<li>Every model generation unlocked new legal workflows we couldn&#x27;t do before.</li>
+<li>Devon started as an idea that the technology couldn&#x27;t support yet.</li>
+<li>We built the product and waited. That takes a certain kind of conviction.</li>
+<li>The specialized vs generalized agent debate is a false dichotomy.</li>
+<li>Give a generalized agent the right skills and tools, and it becomes specialized.</li>
+<li>Building on Claude means building on a foundation that gets better every quarter.</li>
+                </ul>
+            </div>
+        </details>
+        
+
+        <!-- Raw Transcript (collapsible) -->
+        
+        <details style="margin-top:1rem;">
+            <summary>Raw Transcript Preview (Whisper)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:0.75rem;">
+                    Raw Whisper transcription. May contain errors -- see curated highlights above for verified content.
+                </p>
+                <pre style="background:var(--bg-code); color:var(--text-inverse); padding:1.5rem;
+                            border-radius:var(--radius-sm); overflow-x:auto; font-size:0.8rem;
+                            line-height:1.6; font-family:var(--font-mono); max-height:400px; overflow-y:auto;"># ============================================================
+
+[0:30] I&#x27;m going to do a little bit of the same thing.
+[0:37] I&#x27;m going to do a little bit of the same thing.
+[0:42] I&#x27;m going to do a little bit of the same thing.
+[0:49] I&#x27;m going to do a little bit of the same thing.
+[0:54] I&#x27;m going to do a little bit of the same thing.
+[1:01] I&#x27;m going to do a little bit of the same thing.
+[1:06] I&#x27;m going to do a little bit of the same thing.
+[1:11] I&#x27;m going to do a little bit of the same thing.
+[1:16] I&#x27;m going to do a little bit of the same thing.
+[1:21] I&#x27;m going to do a little bit of the same thing.
+[1:28] I&#x27;m going to do a little bit of the same thing.
+[1:33] I&#x27;m going to do a little bit of the same thing.
+[1:39] These, welcome to the stage,
+[1:41] Head of product for AI at Gamma, Dini Patiha,
+[1:45] co-founder of cognition, Waldenian,
+[1:48] head of applied research,
+[1:50] ship Harvey, Nico Gruppen,
+[1:52] and head of startups and venture partnerships of Anthropic,
+[1:55] Beth Robertson.
+[2:01] Hello everyone.
+[2:02] My name is Beth Robertson,
+[2:04] and I lead the startup team here at Anthropic,
+[2:06] and I am so excited to have all of you in the room with us today.
+[2:10] Now everyone in this room is working through the same architectural questions
+[2:15] that come with building frontier AI companies.
+[2:18] And these three humans, next to me,
+[2:20] are absolutely no strangers to them.
+[2:22] So I&#x27;m excited today to take us on a tour of how the bets that they&#x27;ve made,
+[2:26] and kind of some of the nuances that they&#x27;ve had to navigate
+[2:29] as they are building at the frontier.
+[2:31] So before we kick things off,
+[2:33] I&#x27;d love to invite us to just go down the line.
+[2:35] Who are you?
+[2:36] Introduce yourself, please.
+[2:37] What&#x27;s your day job?
+[2:39] What does your business do?
+[2:40] And what is one core bet that you took when founding your company?
+[2:44] Core bet.
+[2:45] All right.
+[2:46] Well, first of all, Beth and Anthropic,
+[2:47] thanks for having us.
+[2:48] This is an incredible event.
+[2:50] I&#x27;m Nico Gruppen.
+[2:51] I lead applied research at Harvey.
+[2:54] Harvey is the gender-to-vei platform for legal and professional services.
+[2:58] And I think Harvey, and I would argue this is the case for most application layer companies,
+[3:05] is really a large bet that model capabilities are going to improve really rapidly,
+[3:11] and that those capabilities are going to generalize well to the legal vertical.
+</pre>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-top:0.5rem;">
+                    Full transcript available in <code>transcripts/07-conversation-dario-daniela-amodei.txt</code>
+                </p>
+            </div>
+        </details>
+        
+
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:2rem 0; border-top:1px solid var(--border-light); font-size:0.9rem; margin-top:2rem;">
+            <div><a href="06-production-faster-managed-agents.html" style="color:var(--text-secondary);">&larr; Live Coding: Boris Cherny &amp; Jarred Sumner (Bun)</a></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div><a href="08-live-coding-boris-jarred.html" style="color:var(--text-secondary);">Angela Jiang &amp; Guillermo Rauch: Vercel and the Agent Infrastructure &rarr;</a></div>
+        </div>
+
+        <div class="footer">
+            <p>Code with Claude SF 2026 -- Session Summary</p>
+            <p style="margin-top:0.25rem; font-size:0.8rem;">Content verified against Whisper transcripts</p>
+        </div>
+    </div>
+</body>
+</html>

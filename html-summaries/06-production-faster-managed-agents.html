@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Coding: Boris Cherny &amp; Jarred Sumner (Bun) -- Code with Claude 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg-primary: #faf8f5;
+    --bg-secondary: #f0ece4;
+    --bg-card: #ffffff;
+    --bg-code: #1a1a2e;
+    --bg-quote: #fdf6ee;
+    --text-primary: #2d2d2d;
+    --text-secondary: #5a5a5a;
+    --text-tertiary: #8a8a8a;
+    --text-inverse: #f0ece4;
+    --accent-primary: #c45d3e;
+    --accent-secondary: #3d6b5e;
+    --accent-tertiary: #5b7fa5;
+    --accent-highlight: #d4a853;
+    --accent-purple: #7c5cbf;
+    --border-light: #e0dcd4;
+    --border-medium: #c8c2b6;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+h1, h2, h3 { line-height: 1.3; font-weight: 700; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); letter-spacing: -0.01em; }
+h3 { font-size: clamp(1.05rem, 2vw, 1.25rem); }
+
+a { color: var(--accent-primary); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-secondary); }
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+.badge-accent { background: var(--accent-primary); color: white; }
+.badge-green { background: var(--accent-secondary); color: white; }
+.badge-blue { background: var(--accent-tertiary); color: white; }
+.badge-gold { background: var(--accent-highlight); color: var(--text-primary); }
+.badge-purple { background: var(--accent-purple); color: white; }
+.badge-outline { border: 1.5px solid var(--border-medium); color: var(--text-secondary); }
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: clamp(1.2rem, 3vw, 2rem);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--border-light); margin-bottom: 1.5rem; overflow-x: auto; }
+.tab {
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: inherit;
+    font-size: inherit;
+}
+.tab:hover { color: var(--text-primary); }
+.tab.active { color: var(--accent-primary); border-bottom-color: var(--accent-primary); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Collapsible */
+details { margin: 0.75rem 0; }
+details summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    color: var(--accent-primary);
+    list-style: none;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s;
+}
+details summary:hover { background: var(--border-light); }
+details summary::before { content: '\25B8  '; transition: transform 0.2s; }
+details[open] summary::before { content: '\25BE  '; }
+details[open] summary { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+details > div {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border-light);
+    border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: var(--bg-card);
+}
+
+/* Header */
+.hero {
+    padding: clamp(2rem, 6vw, 4rem) 0;
+    border-bottom: 1px solid var(--border-light);
+}
+.hero .meta { color: var(--text-secondary); margin-top: 0.5rem; }
+
+/* Quote block */
+.quote-block {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1.25rem 1.75rem;
+    margin: 1rem 0;
+    background: var(--bg-quote);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    position: relative;
+}
+.quote-block::before {
+    content: '\201C';
+    font-size: 3.5rem;
+    color: var(--accent-primary);
+    opacity: 0.2;
+    position: absolute;
+    top: -0.25rem;
+    left: 0.5rem;
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+.quote-text {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.7;
+    padding-left: 1rem;
+}
+.quote-attribution {
+    font-size: 0.85rem;
+    color: var(--accent-primary);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+    font-style: normal;
+}
+
+/* Legacy quote (simple) */
+.quote {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: var(--bg-secondary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+/* Key point list */
+.kp-list { list-style: none; padding: 0; }
+.kp-list li {
+    padding: 0.6rem 0 0.6rem 1.5rem;
+    position: relative;
+    border-bottom: 1px solid var(--border-light);
+}
+.kp-list li:last-child { border-bottom: none; }
+.kp-list li::before {
+    content: '\2192';
+    position: absolute;
+    left: 0;
+    color: var(--accent-primary);
+    font-weight: bold;
+}
+
+/* Transcript highlight list */
+.transcript-lines { list-style: none; padding: 0; }
+.transcript-lines li {
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    border-bottom: 1px dotted var(--border-light);
+}
+.transcript-lines li:last-child { border-bottom: none; }
+.transcript-lines li::before {
+    content: '\25AA';
+    position: absolute;
+    left: 0;
+    color: var(--accent-tertiary);
+    font-size: 0.7rem;
+    top: 0.7rem;
+}
+
+/* Speaker mismatch note */
+.actual-speakers-note {
+    background: linear-gradient(135deg, #fef3c7, #fdf6ee);
+    border: 1px solid #f59e0b;
+    border-left: 4px solid #f59e0b;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.actual-speakers-note strong {
+    color: #92400e;
+}
+
+/* Session summary paragraphs */
+.session-summary p {
+    margin-bottom: 1rem;
+    line-height: 1.85;
+}
+.session-summary p:last-child { margin-bottom: 0; }
+
+/* Footer */
+.footer {
+    padding: 2rem 0;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .tabs { gap: 0; }
+    .tab { padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+    .quote-block { padding: 1rem 1.25rem; }
+    .quote-text { font-size: 0.95rem; }
+}
+</style>
+</head>
+<body>
+    <div class="wrap">
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:1rem 0; border-bottom:1px solid var(--border-light); font-size:0.9rem;">
+            <div><a href="05-expanding-toolkit.html" style="color:var(--text-secondary);">&larr; A Conversation with Dario &amp; Daniela Amodei</a></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div><a href="07-conversation-dario-daniela-amodei.html" style="color:var(--text-secondary);">Startup Panel: Harvey, Cognition/Devon, and Gamma &rarr;</a></div>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+            <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap;">
+                <span class="badge badge-accent">Session 6</span>
+                <span class="badge badge-outline">~30 min</span>
+            </div>
+            <h1>Live Coding: Boris Cherny &amp; Jarred Sumner (Bun)</h1>
+            <div class="tag-row" style="margin-top:1rem;"><span class="badge badge-green">Live Demo</span><span class="badge badge-blue">Async Development</span><span class="badge badge-gold">CLAUDE.md</span><span class="badge badge-purple">Hill Climbing</span><span class="badge badge-green">Robobun</span></div>
+        </div>
+
+        
+        <div class="actual-speakers-note">
+            <strong>Note on session content:</strong> Despite the video title referencing &#x27;Production Faster with Managed Agents,&#x27; this session is actually the live coding session with Boris Cherny and Jarred Sumner demonstrating real-world Claude Code workflows with Bun&#x27;s Robobun bot.
+        </div>
+        
+
+        <!-- Speakers -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:0.5rem;">Speakers</h2>
+            
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-primary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">B</div>
+            <div>
+                <div style="font-weight:600;">Boris Cherny</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Head of Claude Code, Anthropic</div>
+            </div>
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-secondary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">J</div>
+            <div>
+                <div style="font-weight:600;">Jarred Sumner</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Creator of Bun</div>
+            </div>
+        </div>
+        
+        </section>
+
+        <!-- Notable Quotes -->
+        
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Notable Quotes</h2>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-primary);">
+                <div class="quote-text">Robobun is now a bigger contributor to bun than I am.</div>
+                <div class="quote-attribution" style="color: var(--accent-primary);">-- Jarred Sumner</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-secondary);">
+                <div class="quote-text">Every time you find yourself repeating something, it should probably go in cloud.md.</div>
+                <div class="quote-attribution" style="color: var(--accent-secondary);">-- Boris Cherny</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-tertiary);">
+                <div class="quote-text">In the last two weeks we&#x27;ve added an HTTP 3 server, HTTP 2 server, fetch support, image processing API.</div>
+                <div class="quote-attribution" style="color: var(--accent-tertiary);">-- Jarred Sumner</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-highlight);">
+                <div class="quote-text">Give it a target, a way to improve, and a way to measure. It&#x27;ll just keep going until it&#x27;s done.</div>
+                <div class="quote-attribution" style="color: var(--accent-highlight);">-- Boris Cherny</div>
+            </div>
+            
+        </section>
+        
+
+        <!-- Key Points -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Key Points</h2>
+            <ul class="kp-list">
+                <li>Bun&#x27;s &#x27;Robobun&#x27; bot auto-reproduces GitHub issues and submits PRs autonomously</li>
+<li>Robobun is now a bigger contributor to Bun than Jarred himself</li>
+<li>Code review bots (Claude Code Review + CodeRabbit) going back and forth on PRs</li>
+<li>CLAUDE.md is critical for agent success: encode patterns, preferences, and project knowledge</li>
+<li>Pattern: every time you repeat something to Claude, put it in CLAUDE.md</li>
+<li>Auto mode for overnight running (no permission prompts stalling the agent)</li>
+<li>No-flicker mode (CLAUDE_CODE_NO_FLICKER=1) for cleaner terminal output</li>
+<li>Hill climbing: give the model a metric + verification method and it iterates to convergence</li>
+<li>Opus 4.7 is first model where hill-climbing works reliably day-to-day</li>
+<li>4 PRs generated live during the session in ~25 minutes</li>
+<li>&#x27;PRs become suggestions&#x27; -- no guilt about not merging generated PRs</li>
+            </ul>
+        </section>
+
+        <!-- Diagram -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Concept Map</h2>
+            
+    <svg width="100%" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg"
+         style="background:var(--bg-card); border-radius:var(--radius-md); border:1px solid var(--border-light);">
+        <style>text { font-family: Inter, sans-serif; }</style>
+        <line x1="350" y1="200" x2="350.0" y2="45.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="459.60155108391484" y2="90.39844891608514" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="505.0" y2="200.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="459.60155108391484" y2="309.60155108391484" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="350.0" y2="355.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="240.39844891608516" y2="309.60155108391484" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="195.0" y2="200.00000000000003" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="240.3984489160851" y2="90.39844891608514" stroke="#e0dcd4" stroke-width="1.5"/>
+        
+        <g>
+            <rect x="221.0" y="31.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="49.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Bun&#x27;s &#x27;Robobun&#x27; bot auto-reproduces GitHub...</text>
+        </g>
+        
+        <g>
+            <rect x="330.60155108391484" y="76.39844891608514" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="459.60155108391484" y="94.39844891608514" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Robobun is now a bigger contributor to Bun...</text>
+        </g>
+        
+        <g>
+            <rect x="376.0" y="186.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="505.0" y="204.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Code review bots (Claude Code Review + Cod...</text>
+        </g>
+        
+        <g>
+            <rect x="330.60155108391484" y="295.60155108391484" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="459.60155108391484" y="313.60155108391484" text-anchor="middle" font-size="9.5" fill="#2d2d2d">CLAUDE.md is critical for agent success: e...</text>
+        </g>
+        
+        <g>
+            <rect x="221.0" y="341.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="359.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Pattern: every time you repeat something t...</text>
+        </g>
+        
+        <g>
+            <rect x="111.39844891608516" y="295.60155108391484" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="240.39844891608516" y="313.60155108391484" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Auto mode for overnight running (no permis...</text>
+        </g>
+        
+        <g>
+            <rect x="66.0" y="186.00000000000003" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="195.0" y="204.00000000000003" text-anchor="middle" font-size="9.5" fill="#2d2d2d">No-flicker mode (CLAUDE_CODE_NO_FLICKER=1)...</text>
+        </g>
+        
+        <g>
+            <rect x="111.3984489160851" y="76.39844891608514" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="240.3984489160851" y="94.39844891608514" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Hill climbing: give the model a metric + v...</text>
+        </g>
+        
+        
+    <circle cx="350" cy="200" r="50" fill="#c45d3e" />
+    <text x="350" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="700">
+        Session 6
+    </text>
+    <text x="350" y="212" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">Key Points</text>
+    
+    </svg>
+    
+        </section>
+
+        <!-- Session Summary -->
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Session Summary</h2>
+            <div class="card session-summary" style="line-height:1.85; padding:clamp(1.5rem, 4vw, 2.5rem);">
+                <p>Boris Cherny and Jarred Sumner (creator of Bun) gave the conference&#x27;s most
+electrifying session -- a live coding demonstration that generated 4 real PRs
+in approximately 25 minutes, showcasing the practical reality of async AI development.</p>
+<p>The star of the show was Robobun, Bun&#x27;s autonomous bot built on Claude Code.
+Robobun monitors GitHub issues, automatically reproduces bugs, writes fixes,
+and submits pull requests -- all without human intervention. The remarkable reveal:
+Robobun is now a bigger contributor to the Bun codebase than Jarred himself. In
+just the last two weeks, Robobun had contributed an HTTP/3 server, HTTP/2 server,
+fetch support, and an image processing API.</p>
+<p>The session was a masterclass in practical Claude Code usage patterns. CLAUDE.md
+emerged as the single most important file for agent success -- Boris&#x27;s rule of
+thumb: &quot;every time you find yourself repeating something, it should probably go
+in cloud.md.&quot; They demonstrated auto mode for overnight runs (eliminating
+permission prompts that would stall the agent) and no-flicker mode
+(CLAUDE_CODE_NO_FLICKER=1) for cleaner terminal output.</p>
+<p>The most technically significant pattern was hill climbing: give the model a target
+metric, a way to improve, and a way to measure results, and &quot;it&#x27;ll just keep going
+until it&#x27;s done.&quot; Boris noted that Opus 4.7 is the first model where this technique
+works reliably for day-to-day development. The approach transforms Claude Code
+from a tool you prompt into a system that autonomously optimizes toward a goal.</p>
+<p>Code review bots (Claude Code Review and CodeRabbit) were shown going back and
+forth on PRs, creating a feedback loop between AI reviewers. A philosophical shift
+was articulated: &quot;PRs become suggestions&quot; -- there should be no guilt about not
+merging a generated PR, because the cost of generating it is nearly zero.</p>
+
+            </div>
+        </section>
+
+        <!-- Video -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Watch</h2>
+            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:var(--radius-md); box-shadow:var(--shadow-md);">
+                <iframe src="https://www.youtube.com/embed/DlTCu_pNDHE"
+                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Transcript Highlights (collapsible) -->
+        
+        <details style="margin-top:2rem;">
+            <summary>Transcript Highlights (20 key moments)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:1rem;">
+                    Curated excerpts from the session transcript, capturing key moments and insights.
+                </p>
+                <ul class="transcript-lines">
+                    <li>Let me show you how we actually use Claude Code day to day at Bun.</li>
+<li>Robobun is now a bigger contributor to bun than I am.</li>
+<li>It monitors GitHub issues, reproduces bugs, writes fixes, and submits PRs.</li>
+<li>All without human intervention. It just runs.</li>
+<li>In the last two weeks we&#x27;ve added an HTTP 3 server, HTTP 2 server, fetch support, image processing API.</li>
+<li>Every time you find yourself repeating something, it should probably go in cloud.md.</li>
+<li>CLAUDE.md is the single most important file for agent success.</li>
+<li>Auto mode -- no permission prompts. The agent just keeps going overnight.</li>
+<li>CLAUDE_CODE_NO_FLICKER=1 for cleaner terminal output.</li>
+<li>Give it a target, a way to improve, and a way to measure.</li>
+<li>It&#x27;ll just keep going until it&#x27;s done.</li>
+<li>Opus 4.7 is the first model where hill climbing really works day-to-day.</li>
+<li>We&#x27;re generating PRs live right now. Four so far in about 25 minutes.</li>
+<li>Claude Code Review and CodeRabbit are going back and forth on this PR.</li>
+<li>PRs become suggestions. No guilt about not merging.</li>
+<li>The cost of generating a PR is nearly zero now.</li>
+<li>This is the async development future: wake up to PRs ready to merge.</li>
+<li>The code review bots create a feedback loop between AI reviewers.</li>
+<li>This isn&#x27;t a demo. This is how we actually work.</li>
+<li>Let&#x27;s see if we can get one more PR in before we run out of time.</li>
+                </ul>
+            </div>
+        </details>
+        
+
+        <!-- Raw Transcript (collapsible) -->
+        
+        <details style="margin-top:1rem;">
+            <summary>Raw Transcript Preview (Whisper)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:0.75rem;">
+                    Raw Whisper transcription. May contain errors -- see curated highlights above for verified content.
+                </p>
+                <pre style="background:var(--bg-code); color:var(--text-inverse); padding:1.5rem;
+                            border-radius:var(--radius-sm); overflow-x:auto; font-size:0.8rem;
+                            line-height:1.6; font-family:var(--font-mono); max-height:400px; overflow-y:auto;"># ============================================================
+
+[1:00] Please welcome to the stage head of Claude Code of Anthropic, Boris Cherny, and creator
+[1:08] of fun at Anthropic, Jared Sumner.
+[1:12] Hello.
+[1:18] All right.
+[1:28] So this is a developer conference.
+[1:29] We&#x27;re going to be doing a little bit of talking, but mostly we&#x27;re just me like coding.
+[1:34] So this is for the developers in the room.
+[1:38] I&#x27;m going to start by talking a little bit about how how bun uses Claude code to build
+[1:44] and maintain bun and also kind of how our setup works.
+[1:48] And because it&#x27;s kind of a slightly more advanced setup than what&#x27;s common today.
+[1:56] But first I&#x27;m going to get a few agents running to just fix and get up issues.
+[2:03] This is classic Jared doing work during a talk.
+[2:10] So in Buns repo, every time somebody submits an issue, we have a Claude bot automatically
+[2:16] run and try to reproduce the issue.
+[2:19] So you can see this person has this side effects.
+[2:23] And this is one of the most recent issues.
+[2:27] And we can see that robovon, which is our bot, when managed to reproduce the issue and
+[2:35] submitted a PR automatically.
+[2:40] And this PR is like, it has, all these PRs always have tests.
+[2:47] It&#x27;s one of the actual hardware requirements before you can submit a PR.
+[2:53] So the challenge here is like, does this code look correct?
+[2:58] And one of the things we do to check that is does the test fail in the previous version
+[3:04] of bun and pass in this debug branch?
+[3:08] And the bot actually can&#x27;t submit a PR without that being the case.
+[3:12] And so this is just to make sure understand.
+[3:14] So this is like every single issue that goes up in the bun issue tracker, you have robovon
+[3:18] automatically try to reproduce it before anyone will accept it.
+[3:22] Yeah.
+[3:23] And this saves a lot of time because we have so many open get up issues.
+[3:27] It really moves the challenge from just fixing and debugging the issue to, is this the
+[3:33] right thing to merge?
+[3:34] Like is this the right fix?
+[3:37] How good is it?
+[3:38] Is it still like 100% of yours?
+[3:40] Is it like 10%?
+[3:41] We can go to the insights and go to contributors and then if we go last three months, and this
+[3:50] is specifically to main, we can see that robovon is now a bigger contributor to bun than I
+[3:55] am.
+[4:00] And that&#x27;s with merging not all of its PRs for sure.
+[4:02] You can see we have a lot of PRs open right now.
+[4:05] The challenge is really how do we know can we merge the PR?
+[4:10] And that&#x27;s the test.
+[4:12] And then the other thing that&#x27;s really interesting about this is we have automatic code review
+[4:19] bots that run and then they&#x27;re going back and forth.
+[4:24] So like code rabbit leaves a comment and then robovon leaves a comment.
+[4:30] And then they go back and forth and they, and code rabbit did the.
+[4:37] And it also marks the comments as resolved when it&#x27;s done.
+[4:47] And you can see they actually went a lot.
+</pre>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-top:0.5rem;">
+                    Full transcript available in <code>transcripts/06-production-faster-managed-agents.txt</code>
+                </p>
+            </div>
+        </details>
+        
+
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:2rem 0; border-top:1px solid var(--border-light); font-size:0.9rem; margin-top:2rem;">
+            <div><a href="05-expanding-toolkit.html" style="color:var(--text-secondary);">&larr; A Conversation with Dario &amp; Daniela Amodei</a></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div><a href="07-conversation-dario-daniela-amodei.html" style="color:var(--text-secondary);">Startup Panel: Harvey, Cognition/Devon, and Gamma &rarr;</a></div>
+        </div>
+
+        <div class="footer">
+            <p>Code with Claude SF 2026 -- Session Summary</p>
+            <p style="margin-top:0.25rem; font-size:0.8rem;">Content verified against Whisper transcripts</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,440 @@
+# Opening Keynote
+# Speakers: Boris Cherny, Ami Vora, Dianne Penn, Angela Jiang, Katelyn Lesse, Cat Wu
+# YouTube: https://www.youtube.com/watch?v=GMIWm5y90xA
+# Method: whisper-base
+# ============================================================
+
+[0:30] Oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh
+[1:00] Bonjour !
+[1:30] I'm going to go to the bathroom.
+[1:32] I'm going to go to the bathroom.
+[1:34] I'm going to go to the bathroom.
+[1:36] I'm going to go to the bathroom.
+[1:38] I'm going to go to the bathroom.
+[1:40] I'm going to go to the bathroom.
+[1:42] I'm going to go to the bathroom.
+[1:44] I'm going to go to the bathroom.
+[1:46] I'm going to go to the bathroom.
+[1:48] I'm going to go to the bathroom.
+[1:50] I'm going to go to the bathroom.
+[1:52] I'm going to go to the bathroom.
+[1:54] I'm going to go to the bathroom.
+[1:56] I'm going to go to the bathroom.
+[1:58] One strength, my speed.
+[2:00] One speed.
+[2:02] Please welcome to the stage Chief Product Officer,
+[2:04] Aband profit.
+[2:06] I'm Eww Bharat.
+[2:12] Good morning everyone.
+[2:16] It is such a pleasure to see you all.
+[2:18] Thank you for joining us.
+[2:22] When I think about why I'm here today I go back
+[2:26] first time I wrote a computer program and it worked. I didn't grow up coding. I grew up
+[2:32] in the foothills of the Appalachians. I never built my own computer. I didn't even
+[2:37] play video games. The first time I actually tried to build anything complicated was in
+[2:43] my college computer science classes. Now this was so long ago we had to wait in line to
+[2:49] log directly into the servers because they were the only thing powerful enough to handle
+[2:54] our ray tracers. This might be familiar to some of you. The home of servers, the smell
+[3:01] of old pizza, coffee, and that very specific aroma of a windowless basement computer lab.
+[3:10] I can still remember that feeling of hitting compile and waiting to see if my program
+[3:16] worked. That feeling of joy, discovery, a little relief. And the excitement that I had made
+[3:25] something that had never existed in the world before. That's what hooked me. And that's
+[3:32] why I'm here today. But so much has changed. What I could only get by waiting in line at
+[3:39] a college computer science lab. That's available to anyone, any day of the week, anywhere
+[3:45] in the world. No line, no weird smells, no barriers. Just that same feeling of excitement,
+[3:54] joy, and relief. And I know a lot of you feel the same way. People say to me all the time,
+[4:00] I feel like clogs has given me superpowers. It's one of my favorite things to hear. And we're
+[4:06] seeing people use those powers. For instance, Scott McVicar runs developer inference stripe. One of
+[4:13] his teams had 50,000 lines of scallop that needed to become Java before they could upgrade their JDK.
+[4:20] The initial estimate was 10 engineering weeks. They used cloud and finished in four days. And
+[4:28] sometimes speed isn't just about efficiency. It's about what's waiting on the other side.
+[4:33] Felicia Cacuru is the co-founder and CEO of Binti. Her software runs the systems that case workers
+[4:41] used to place kids in foster care. The paperwork, the home visits, the licensing process. This year,
+[4:49] her team used the cloud API to give case workers back hours they used to spend on paperwork. That
+[4:56] took 20 days off the process of licensing a foster family. 20 days. It's not just an efficiency
+[5:04] metric. That's a kid connecting with a family. And that excitement, joy, relief, that feeling of
+[5:13] discovery, something I hear from everyone. I'm going to guess though that everyone here experiences
+[5:19] it differently. Some of you are living on the frontier every day. Some of you are bringing along
+[5:24] the people around you. And some of you came here because like me, you can feel the ground shifting
+[5:31] under us and you want a view of what's to come. Trust me, I feel all those things. Often in the
+[5:38] same morning, I come to work with a plan and then I have to tear it up by lunch time because
+[5:43] something new has happened. That sounds familiar. And you know, that makes sense when we step back and
+[5:51] look at how fast these models are getting better. Inthropic, we talk a lot about the exponential.
+[5:58] And I think that's what we're all feeling right now. Remember a couple years ago, the frontier
+[6:05] of model development was something so good, it could write a decent email. And we were pretty happy
+[6:13] about that. A year ago, we were standing on this stage. Opus 4 was the headline. And the idea that
+[6:20] an agent could run for an hour without a human checking in felt like a stretch goal. But then
+[6:27] six months ago, agents were running end to end overnight. So we'd wake up to finished work.
+[6:35] And then last month, Mithos read the entire Open BSD source tree and found a 27-year-old
+[6:43] vulnerability that had survived every human reviewer, every fuzzer, every static analyzer,
+[6:49] thrown at it for almost three decades. The jumps keep getting bigger and the intervals keep
+[6:57] getting shorter. But even though model capabilities are improving on an exponential, most organizations
+[7:03] are still adopting AI on a linear path. And that means there's a gap between what AI can do
+[7:11] and what it's actually doing for people. Closing that gap, translating model capability into
+[7:17] something real people used to solve their problems, that's what developers do. That's what you all
+[7:24] are doing. And we're seeing it happen. Year over year, API volume is up nearly 17X on the
+[7:31] Cloud platform. And on Cloud code, the average developer is now spending 20 hours per week running
+[7:37] Cloud. Now, like you, we have been shipping a lot lately. And we want you to walk away from today
+[7:45] with a clear picture of where we're headed. So you can plan for it and ride the exponential with us.
+[7:52] Let me say up front, we don't have a new model to unveil. Today is about how we're making our
+[7:58] products work better for you. So you can close the gap for the rest of the world. And this morning,
+[8:04] we'll show you what that looks like. First, Diane will talk about our foundation, the model layer.
+[8:10] She'll share more about our frontier models and what's coming. On the Cloud platform, we're
+[8:15] shipping updates to Cloud managed agents, outcomes, dreaming, multi-agent orchestration. And
+[8:21] Angelin Caitlin will walk you through how the platform handles the infrastructure. So you don't
+[8:25] have to. And on Cloud code, Cat and Boris will walk you through how you can use new primitives
+[8:31] like routines to let Cloud code prompt itself, even when you're away from your computer.
+[8:37] But all this comes back to you and what you're going to build. Because most people will never call
+[8:43] the Cloud API. They'll never open a terminal and type Cloud. They'll experience AI through
+[8:49] something one of you built on the Cloud platform. Whether that's a designer exploring new directions
+[8:56] with Canva or a lawyer getting a brief out the door faster with LaGora or a developer using
+[9:03] anyone of the world's best coding agents. So thank you. You all shape what AI feels like for
+[9:11] everyone else. We'd never be able to build everything that people need to solve their problems.
+[9:21] That's something only you all can do. And one way we want to show our gratitude is by sharing
+[9:29] a little exciting news. As of today, we are increasing rate limits for developers on Cloud code and
+[9:35] the Cloud platform to help you keep building and closing that gap for the world. More specifically,
+[9:41] we are doubling Cloud codes five hour rate limits for pro max team and see base enterprise plans.
+[9:48] And we're raising our API limits considerably for Cloud Opus. We are making this possible by
+[9:55] expanding our compute partnerships. We're partnering with SpaceX to use all the capacity of their
+[10:01] Colossus One data center. And we're investing this directly into individual developers and small teams.
+[10:09] Over time, we'll continue to explore every way to help you get the best out of Cloud, including our existing compute efforts
+[10:17] and even bolder bets. So thanks for being here today. Thanks for partnering with us to shape what AI
+[10:24] looks like for the world. Thanks for giving people superpowers. Up next, Diane who leads our research PMT. Thank you.
+[10:39] Thanks, Tommy. I'm Diane and I joined in Throphic back in 2023. And I've been a part of every model since
+[10:51] Cloud 2. For those of you who are counting that's bringing 18 versions of Cloud across Hikou,
+[10:58] Sonnet, Opus, and now Mythos to users and developers like you. We wrestled with making Opus 3
+[11:08] great at adhering to JSON and also making it the best at writing long form code. With Sonnet 3.5
+[11:15] new, or as we all now finally know it, Sonnet 3.6, we talked Cloud to make and use a computer safely.
+[11:24] And with Sonnet 3.7, which had a tendency to be slightly too over-eager, we figured out the right
+[11:31] way to expose that to users and developers so you could get the most out of Cloud. This time last
+[11:38] year, we used Cloud 4 to be able to use thinking dials in a way that worked well and to address
+[11:45] test time compute. And we haven't slowed down. In the last 12 months, we shipped eight frontier
+[11:53] models to developers and users, each one building upon the last, allowing you to write better code,
+[12:02] and the products you build go further than previously before. The model layer underpins everything
+[12:10] else you'll hear about today. And that's the bottom line. As model intelligence increases,
+[12:18] your starting line moves forward and you could do more than ever before.
+[12:24] We talk about the exponential a lot at Anthropic. You heard it a little bit from Ami as well.
+[12:32] For me, the exponential means that as model intelligence increase the use cases you can build
+[12:39] and deliver to your users increases exponentially. For example,
+[12:45] agent code is far more impactful than code autocomplete. And in this way, new products and new
+[12:53] experiences create new markets and grow the pie for everyone. In research, we don't think about
+[13:01] the exponential a sweep and sh numbers going up. It's also about creating and tracking capabilities
+[13:09] that previously didn't exist until we designed and created them.
+[13:15] Tool use, computer use, thinking that adapts to the problem.
+[13:20] Agentic loops that hold a plan over hundreds or thousands of steps. And long context windows
+[13:29] that teach cloud knowledge that it previously didn't have. And these capabilities don't just stop
+[13:36] at code. Today, clock and generate and iterate on visual designs,
+[13:43] analyze and create complex work deliverables. And also navigate business domains you might be a
+[13:49] part of in open-ended and big US fashions. That's because the model intelligence, the core foundation
+[13:58] has gotten smart enough and strong enough to support all of this.
+[14:02] When you're building on cloud, you're building on the model family that created these capabilities
+[14:09] first and has had the most time to make them reliable. Let me make that concrete with our latest model
+[14:17] Opus47. AMP, the coding agent, moved their entire smart mode onto Opus47 because it scored the
+[14:26] highest on their benchmarks and they were able to simplify their tooling, change their scaffold
+[14:32] because the model no longer needed the help. Rakuten ran it on their benchmarks and resolved
+[14:39] three times the number of production engineering tasks than they previously could.
+[14:45] And finally, into a cell Opus47, identify its own logical faults during the planning stage,
+[14:54] figure out what was wrong, backtrack, resolve it, ultimately leading to faster and cleaner execution.
+[15:03] The day after we launched Opus47, we launched Cloud Design by Anthropic Labs, one of my favorite
+[15:10] launches this year. Already, people are building production interfaces with a combination of
+[15:16] cloud design and cloud code. This is because Opus47 has a real taste for visual design,
+[15:25] the right nuances to show while adhering to your design principles.
+[15:30] And we also hear from everyday users that people like to use cloud because it understands a full
+[15:36] assignment and can figure out when to push back and question assumptions. At the same time,
+[15:44] as each of us already know having built on these systems, the models are unfinished and
+[15:50] their works in progress. They can still be stomped sometimes by very basic things and also lose the
+[15:56] thread when you introduce a lot of context. That's what makes this exciting and thanks for being on
+[16:03] this journey with us. Here's a little about what we're working on and what's ahead.
+[16:09] First, higher judgment and better quality co-taste. This means versions of cloud that you can trust
+[16:17] with complex, autonomous, engineering work. Second, context windows that feel infinite when combined
+[16:27] with high quality memory. So it feels like you could do long running tasks while getting better
+[16:32] results. And finally, multi-agence coordination, powering teams of agents and instances of
+[16:41] cloud that collaborate on big goals that are too big for any single instance ever could.
+[16:50] The way I think about progress and model intelligence is task horizon, which is a measure of how
+[16:57] long a version of cloud or model can work autonomously while improving on its deliverables and the
+[17:04] quality of its work. Last time this year, models can work for minutes. Now, most of you and I probably
+[17:13] have agents that are running for hours on end. And tomorrow, we'll have agents that are proactive,
+[17:21] always on and know what to work on without losing the thread. So what do we as developers make of all
+[17:30] of this? The exponential will keep improving and you need to build for emerging capabilities,
+[17:38] not just for today's versions of cloud. This is because new models would be far more capable
+[17:44] than the ones we have accesses today. It used to be that we have to build scaffolding to keep
+[17:51] every version of cloud up. And now scaffolding is there to actually amplify model intelligence.
+[17:58] Use the have to design complex iterative loops, give it the right tools, figure out how to do
+[18:03] retryus. And now all of that can be folded into the right thinking and the right execution right
+[18:10] within the model. You are already seeing where this can go. Opeth Preview, missiles is the next
+[18:19] point of that exponential and it's not a small step. Therefore, how we all work with model and
+[18:28] cloud need to change. Here are some things we think about at Anthropic. First, you need to design
+[18:36] for the next version of cloud, not just the current one. We've seen countless times that the
+[18:42] developers who win are the ones who optimize their architectures to absorb the next intelligence jump,
+[18:49] not just today's incremental accuracy. This means maintaining and creating harder e-vows,
+[18:57] building ambitious prototypes that you don't think might work today. Because that's how you'll
+[19:03] notice when the exponential is improving and moving under you, that's something that previously
+[19:10] didn't work, all of a sudden starts passing. That's a sign that you probably have something magical
+[19:17] to give to your users that didn't work before. And here is what the teams that are getting the
+[19:23] most out of cloud have figured out. Model upgrades are a business opportunity. The teams that are
+[19:32] getting the most out of cloud models are the ones who make upgrade cheap. This is automated e-vows,
+[19:39] simple scaffolding and ambitious prototypes and uses of capabilities that others haven't
+[19:47] imagined yet. We believe that the exponential on slide one is going to keep looking like that.
+[19:55] As model intelligence increase, U.S. developers have the chance to make a head start to experiment
+[20:03] with building new use cases, creating exciting new products for your users, and ultimately
+[20:09] creating new designs and markets and ultimately growing the pie.
+[20:16] Everything Caitlin and Angela are about to show you will give you the tooling to make all of this
+[20:22] possible and come to life. Thank you so much for being here.
+[20:42] So model capabilities are on the exponential, but businesses are still operating on the linear.
+[20:50] And so as a business, it's never been more important to make sure that you're really able to harness
+[20:55] the power of that exponential. But what's stopping businesses from really snapping to that?
+[21:01] Well, it really boils down to two key problems. The first one is getting the right outcomes.
+[21:07] Getting the right outcomes is still too difficult, right? You have to be able to do a lot of prompt
+[21:13] optimization, tool construction, harness engineering. There's still a lot of work that it takes to
+[21:18] really steer the model to exactly what you need it to go. That's right. And the second problem is
+[21:23] you want to ship fast, but you want to ship scaleably at the same time. Everyone in the text space
+[21:29] is moving insanely fast right now, and you've got to keep up. But to win, you need quality too.
+[21:35] It's really easy to ship prototypes, but it's really hard to scale in production.
+[21:42] So we've built a cloud platform to give you everything you need to get those great outcomes
+[21:47] and to ship with speed and scale at the same time. The platform comes with API primitives
+[21:53] that are tuned to cloud models. It gives you infrastructure to build and scale agentic systems,
+[21:58] and it gives you controls to operate those systems. That's right. So if we go back to our problem
+[22:05] statements that we hear all the time from different businesses, one of the most common ones that
+[22:09] Kaelenite here all the time is how much businesses need high intelligence, but of course at lower cost.
+[22:17] So one of the ways that we're solving this is with the advisor strategy. This is really easy
+[22:22] to implement. All you have to do is update your tools array inside the messages API.
+[22:27] And what we're doing is that we're actually providing an agent architecture that splits execution
+[22:32] from advising. So in execution, you can pick a smaller model. It'll be a little cheaper,
+[22:37] but then that small model when it needs advice and what to do next, it can actually reach out to
+[22:41] a bigger model for help. Yes, so in practice, this means you could use a Hiku or a Sonnet class model
+[22:47] to execute an opus as an advisor. And when we ran this with Sonnet executing and opus advising,
+[22:53] we saw Sonnet perform way better than Sonnet alone. But more importantly, we saw Sonnet perform
+[22:59] even more cheaply than Sonnet alone because opus was able to advise it to get its work done better.
+[23:05] A great example of this was Eve legal. Eve legal used the advisor strategy and they told us they
+[23:11] got frontier model quality at five times lower cost. Yeah, and that's awesome. We love stuff like
+[23:17] this because you can go ahead and use this in things like a freemium model. When you offer these
+[23:22] kinds of freemium experience to your users, you have to be conscious of the costs that you're
+[23:26] going to incur. But obviously you want to make sure you have a good experience for them. It's also
+[23:30] really great for areas where you have an extremely high volume amount of workloads. And of course,
+[23:34] you have to be a little conscious of your ROI. So that's all great. But what about speed and scale?
+[23:41] Those two things that Caitlin mentioned to be really difficult to achieve at the same time.
+[23:47] Well, most recently we introduced Clawed Managed Agents. Clawed Managed Agents is an
+[23:51] agentic harness that's paired with production grade infrastructure. Teams are able to go from
+[23:56] prototype to production in literally a matter of days. The teams that we've worked with have been
+[24:01] able to ship literally 10 times faster with managed agents. Another great thing with managed agents
+[24:07] that we love is that it bundles in a lot of the best practices out of the box. So for example,
+[24:11] when you build an agent, one of the best practices that you want to make sure that you do is of course
+[24:15] give it memory. That way the agent persists user preferences and it kind of remembers closer to what
+[24:20] you wanted to do every single session. It's a little difficult to build memory. And so this is
+[24:24] an example of a best practice that we actually just bundle in out of the box and it's automatically
+[24:29] tuned for Clawed. And we want to make sure that everyone hears this. When we do give you memory,
+[24:33] that memory is ultimately yours. So you can take that and port it wherever you'd like.
+[24:39] So one of our favorite examples of someone who built on managed agents was notion.
+[24:44] Notion wanted to build for speed and scale at the same time so they chose to build on managed
+[24:48] agents and they built the ability for you to fire off Clawed agents directly within their
+[24:53] product experience for long running complex autonomous tasks. Yeah, and we love that feature.
+[24:59] All right. Well, today we are upgrading Clawed managed agents with three really powerful features.
+[25:09] We're going to be introducing multi agent orchestration so that you can actually create
+[25:13] fleets of agents to solve really complex tasks. We're going to use outcomes which allow you to
+[25:18] specify exactly what success looks like. And then Clawed will literally just iterate until it gets
+[25:23] it done. And we're going to introduce Dreaming. And this one we're really excited about. But with
+[25:27] Dreaming, Clawed is actually able to self-learn. It's able to actually inspect over its previous
+[25:32] sessions, figure out skills that it missed, lessons it should have learned, and actually apply
+[25:36] those directly to memory on its own. But instead of just showing these all talking about all
+[25:41] these with you, we're actually going to show you live what these things look like. So okay,
+[25:44] let's do that. Let's do it. So Caitlin and I have been inspired by some of the announcements
+[25:52] earlier today. There's greater API rate limits for Opus. And we've been hanging out with a
+[25:59] particular space company for most recently. So we've been inspired to create a little startup of
+[26:05] our own, a fictional one to be clear, called Bumara. And with Bumara, we decided, you know, why don't
+[26:11] we build a gentics software that helps us autonomously land drones on the moon. And we really
+[26:18] care about speed and scale at the same time. So obviously, we are going to build this on Clawed
+[26:22] Vantage agents. Exactly. So let's say we line up our first customer. And this hypothetical first
+[26:28] customer wants to land drones on the moon to mine for hypothetical materials. And this is a big
+[26:34] ambitious job. And despite all of our dreams, we're not actually aerospace engineers. So we're going
+[26:39] to need really awesome agents to get this work done for us. So we're going to integrate all three
+[26:44] of the new features that we just talked about. And we did this for our first customer. And I'm
+[26:48] going to show you using the Clawed API CLI, how we actually set that up. So for the first things,
+[26:54] first, this is a big job. So we actually want multiple agents to help us get this work done.
+[26:58] So I'm going to go ahead and show you the agents that we actually have set up for our customer.
+[27:02] The first one we have a commander agent. And really the commander agent's job is to make sure
+[27:06] that this whole mission goes well. Then we've got a detector agent. And the detector agent's job
+[27:12] is to make sure that we're actually finding the sites to land on that will have high quality
+[27:16] mining materials. And then we've got our navigator agent. And the navigator is making sure that
+[27:21] we're landing our drones safely and flying them to their destination. So I'm going to go ahead and
+[27:27] actually set up our commander to be a coordinator of the other two agents. And when this is running,
+[27:35] what's actually happening is that the commander is spinning up a session. And then for each of
+[27:39] these sub agents, they have their own independent threads so that they have independent context windows.
+[27:44] This is a very intentional design. And we found that by doing this all together and then merging
+[27:47] in all the results, we get better performance. Exactly. So that's multi agent. Let's go ahead and
+[27:52] integrate outcomes. So the way outcomes work is we want to make sure that our customer, which has
+[27:58] very specific criteria for what they want to accomplish, can define that criteria. And then we
+[28:03] can provision a greater agent that actually makes sure we get that outcome. And so outcomes actually
+[28:08] just start with a pretty simple markdown file. So here you can see a markdown file, again, really,
+[28:14] really simple. And it just kind of outlines this criteria that shows us whether a run is successful.
+[28:19] So we want our drones to touch down softly. We want them to land on clear ground. And pretty
+[28:26] importantly, actually, we want to have enough fuel and reserve so that we can get our drones safely
+[28:30] back to Earth. So in order to actually set out this rubric for our outcomes, I'm going to go ahead
+[28:36] and send an event to our session that defines this rubric as our outcomes. Yeah. When this is
+[28:44] running, like Caitlin mentioned, we actually create a separate greater. And this greater agent is
+[28:48] evaluating across the session as to whether or not in each run, we've actually met the rubric
+[28:52] that was specified. Now, of course, it could one shot this, but more likely than not, it probably
+[28:57] needs to iterate over a couple of sessions to do it. And as Caitlin has highlighted here, you can
+[29:01] specify the max number of iterations you want to allow this to do. So we've integrated
+[29:06] multi agent. We've integrated outcomes. And it's time to test. Our customer gave us some data
+[29:11] on six hypothetical sites that they might want to land their drones on for us to run some simulation
+[29:17] sessions and see what happens. So I'm going to pop over into Lumara's dashboard where you can see
+[29:22] that I ran a simulation against these six sites. Yeah. And this is pretty good. I mean, this is a
+[29:27] one shot with our whole system. It's got the multi agent architecture. It's got the outcomes
+[29:31] feature integrated. And you can see here that it's solved four out of six sites correctly.
+[29:36] But clearly, it could have done a bit better on sites three and sites four. And like any two,
+[29:40] you know, good founders, we obviously want to hill climb on this system. And normally hill climbing
+[29:45] is a pretty difficult process. You have to put a lot of work together to go and do that. But we're
+[29:48] going to show you how we are hill climbing on this with just dreaming. Yeah. So we ran this
+[29:52] simulation yesterday. We weren't quite happy with our results. And we came into the claw developer
+[29:57] console into our dreaming interface. And you can see I can actually just hit this little button
+[30:02] that says dream. Choose a memory store where a dreaming agent can go and look over all of those
+[30:08] past simulation sessions and write its learning to memory so that all of our new sessions can
+[30:13] actually reference those learnings in memory to do a better job. So I did this last night. And
+[30:19] this is our dream that ran. And you can see that we wrote a bunch of stuff to memory, which is awesome.
+[30:27] And crucially, most importantly, the agent actually chose to write a descent playbook so that all
+[30:33] of our additional sessions that we run going forward will have this playbook to reference,
+[30:37] including all sorts of heuristics from the different missions that it ran previously. This
+[30:42] is like a really robust playbook of a whole bunch of information that we can go ahead and use.
+[30:46] So this ran overnight last night. And I popped back into Lumar's dashboard this morning and ran
+[30:52] a new simulation now that our system is upgraded. And that's awesome. We were able to actually
+[30:58] hill climb and not regress on any of the ones that we cared about, but the two sites that could
+[31:03] have improved have actually improved. And to hill climb on this, all we had to do was just have
+[31:07] Caitlin press the button and the console called dream. All right, awesome. Let's wrap up.
+[31:14] And everything that we showed you here today live in this demo is available on the clawed platform
+[31:18] for you all to build on. Multi agent orchestration, outcomes and dreaming are now making the clawed
+[31:25] managed agents primitive so much more powerful so that you can use it to construct deep,
+[31:29] powerful, agentic systems that scale. Whether you're landing drones on tons of the moon or you're
+[31:36] building the next big business, clawed managed agents is here to help you construct the agentic
+[31:40] systems that you need and solve the problems that you're looking to solve. Now we'd love to pass it
+[31:45] on to Kat and Boris who will show you how clawed code is making it even more fun to build as a developer.
+[32:02] Thank you. Angela and Caitlin just showed you how the clawed platform
+[32:07] closes the gap between what models can do and what agents' businesses ship. We have a related
+[32:13] challenge on clawed code. We also want to close the gap between model capabilities and what every
+[32:19] developer can actually do with them. First, I just want to thank all the developers here in this room.
+[32:26] Thank you for trusting clawed code on your production databases. Back when Sonic 37 was our frontier model.
+[32:35] And what our product was a bit rough around the edges. Your support is what makes our team so
+[32:41] excited to come in every day and make clawed code even better. Let's start with why clawed code
+[32:48] exists. Software development is being reinvented in real time. The mission of clawed code is the
+[32:55] closest gap between the great ideas that you all have and shipping a product to the market.
+[33:02] And the way that we enable this is we build tools that elicit the frontier intelligence from our
+[33:07] models and we make them accessible to every builder. And we don't think of ourselves as having a
+[33:14] finished roadmap for you. We think of ourselves more like mountaineers kind of like climbing alongside
+[33:20] you into terrain that none of us have explored before. Learning together what works as we go.
+[33:27] And we're growing with you. We're growing with increasing AI capabilities and we're navigating
+[33:32] these new challenges together. I still remember a year ago when I would give clawed code a task and
+[33:39] I would carefully review every single edit it was trying to make. Every single permission prompt
+[33:44] giving it really detailed feedback on what I liked and what I didn't. And just like holding
+[33:49] its hand every step of the way until the result was good. I remember some of these tasks would be
+[33:54] like 100, 200 permission prompts until I got the final result. And now most of you are running
+[34:01] in auto mode. You're delegating permissions to clawed. And you're checking in after clawed has
+[34:06] done a lot of its work and has a PR for you to review. Over the last year we've expanded the
+[34:14] number of ways that you can use clawed. We started with the terminal then we launched the IDE and now we
+[34:21] have desktop. We started with the CLI. This is still the interface for power users who want a
+[34:29] minimal text interface who want all the latest customizations and the most control. Then we added
+[34:35] IDE because a lot of you actually want the same powerful agents but you want to follow along with
+[34:41] all the code changes that it's making. And then based on all of your feedback for something a bit more
+[34:47] visual we knew where we had to go next. We launched our newest surface called code on desktop. It's
+[34:54] a surface that's designed for people who want this like full screen graphical interface built in
+[35:00] preview so you can watch as Cod develops your app, a sidebar control plane for all your agents,
+[35:07] and the ability to render images and rich outputs. We've built desktop to be a control plane not
+[35:13] only for your local sessions but for your remote ones as well with visual indicators for which agents
+[35:19] are stuck and which ones are ready to go. The IDE and the desktop app are built on the Cod
+[35:26] agent SDK. The same SDK that many of you are already building on. Many enterprises have adopted
+[35:35] Cod code tools wall to wall. And in a through this is driven a 200% increase in the number of PRs
+[35:42] per engineer while keeping the same code quality bar even as our engineering team has scaled substantially.
+[35:51] Together with you all we're discovering and redefining the future of what software engineering
+[35:56] looks like. We're embracing these new challenges by embracing automations powered by quad to
+[36:02] overcome each. I'm going to walk through a few of them right now. Here's the feedback that we
+[36:08] heard from our users and what we've built with the help of this community. We heard from you that
+[36:15] you want to spend less time on code review so we shift code review that deploys a team of agents
+[36:21] to catch critical bugs on your behalf. Thousands of companies use this every day including all
+[36:27] internal and through our big teams. We heard from you that you really want to code on the go.
+[36:34] So we launched remote control and we added Cod code to the iOS and Android Cod apps so that you
+[36:41] can fire off a task from anywhere. You're no longer walking around with an open laptop,
+[36:48] balancing it, trying not to fall. And you're no longer stuck at your desk. You can now go to a park,
+[36:54] touch grass and still code. We heard that you're spending a lot of time babysitting PRs,
+[37:03] fixing FWAQII CI tests, addressing code review comments, resolving all the merge conflicts.
+[37:09] So we added auto fix. It just listens to all these events proactively puts up fixes so that your
+[37:15] PRs are always green. We heard from you that you're kicking off code tasks on new tickets and new
+[37:23] customer bug reports. So we thought we should build routines. So we have routines and if you configure
+[37:29] once, listen for web hooks, API events or run on the schedule and it will just kick off code
+[37:37] automatically for you. So instead of you having to manually kick things off, Cod will handle it.
+[37:44] And last, we heard from you that you're launching so many features that your security teams are
+[37:49] having a hard time keeping up. So we built Cod security. It scans your whole code base overnight
+[37:57] and it can kick off Cod code to address the vulnerabilities that it finds. All of these primitives
+[38:03] composed together and this helps all of us together adapt to the future of what engineering looks like.
+[38:13] Everything I've covered is something that you can pick up today. It's been especially exciting
+[38:18] to see how a range of companies have taken these tools and adopted them at the scale of entire orgs.
+[38:25] First, I wanted to share about Shopify. They power e-commerce for millions of merchants worldwide
+[38:31] and they've imbued AI across the entire engineering org and changed their culture.
+[38:37] They're using Cod code across the company both on engineering teams but also non-engineering
+[38:43] so design, product, data science. They're building a directway into their platform and
+[38:49] standing up tools at scale. Andrew McNamara is the director of Applied AI at Shopify and in his
+[38:55] words, the speed is just crazy. Cod code has completely transformed how they build internal tools.
+[39:02] Another example is Mercado Libre. They're Latin America's most popular e-commerce platform.
+[39:09] They serve over 100 million buyers. Their org is 23,000 engineers and everyone runs on Cod code.
+[39:18] When that happens across an org, the work itself changes shape. Engineers are pointing agents
+[39:24] at tech debt that people haven't touched in a long time and people don't have time for.
+[39:29] It's reviewed more than 500,000 PRs with human oversight and modernized more than 9,000 apps.
+[39:36] Oscar Mullin, who leads technology, is aiming for 90% autonomous coding and fully of agent-driven
+[39:43] PR loop by Q3 of this year and we hear this from many others across the industry.
+[39:50] The detail I love the most here actually isn't this number. It's not a lot of the managers and
+[39:55] VPs we talk to are like getting their hands dirty in the code base again. Cod code is putting
+[40:02] coding back in the hands of people who've spent the last decades on roadmaps and reviews and now
+[40:08] they're back building. We see this across the industry, millions of developers are getting more
+[40:14] product ships at a higher quality than before. Now let's see what this actually looks like in practice.
+[40:21] To take you through it, please welcome the head of Cod code, Boris Churney.
+[40:32] Thanks, Cod. Can we do a quick selfie?
+[40:45] Whew, all right. Before I jump into this demo, I just want to mention something.
+[40:53] Everything that we're showing today still feels magical to me and I work on Quadgoode every day.
+[41:00] Even in Anthropic, we share screenshots back and forth of the cool things that people are building
+[41:05] with Quad and things that people are doing in the wild and honestly I just feel excited to be
+[41:12] on this journey together discovering all of this. So today I'm excited to share a few more
+[41:19] examples of what this looks like. Unfortunately, we can't all work in the winner-tron business.
+[41:30] So for this demo, let's imagine that we're an engineer at Acme Pay and it's a payments infrastructure
+[41:36] company. We're going to start the Quad desktop app and we're going to start by working on a single
+[41:43] task. In this session, Cod's working on adding refunds to Acme's merchant dashboard.
+[41:49] It's building a full implementation item potency so a duplicate webhook doesn't double refund
+[41:56] a merchant. There is multi-currency handling across all the regions Acme serves and audit logging
+[42:02] for the compliance team. It writes the implementation and it's going to verify its own work.
+[42:11] Quad pulls up the merchant dashboard. It triggers a refund.
+[42:20] And
+[42:20] there's no success toast. That's a real edge case. Quad sees the failure. It traces a back-to-race
+[42:34] condition in the optimistic update. It fixes it and it's going to verify that it actually works in
+[42:41] a browser before it calls the task done. Now let's zoom out. This session wasn't running alone.
+[42:54] It's actually one of many sessions that were all running in parallel and being managed in parallel.
+[43:03] In the Quad desktop app, you can now see all your quad code sessions, which ones are running,
+[43:09] which ones need your input, and which have PRs that have already been merged and closed.
+[43:19] Synchronous coding is now just a slice of what's happening at any given moment.
+[43:24] And we think that going forward, a lot more code is going to start to be written in an A sync way.
+[43:31] And this is why we keep talking about verification. If Claude can check its work,
+[43:35] you can just let it run while you work on something else and you come back to a fully working result.
+[43:42] And for me personally, a lot of my code nowadays is written by routines. I'm not the one doing the
+[43:48] prompting. I'm the one creating a routine that does the prompting. For engineers in the room,
+[43:54] think of it like a higher order function. Routines are a higher order prompt.
+[43:58] For example, the refund session that we just looked at, a teammate filed the GitHub issue overnight,
+[44:08] a routine watching the repo picked it up A sync and then kicked off the work in quad.
+[44:14] With routines, developers can set up A sync automations and wake up to PRs that are ready to merge.
+[44:20] Here's our routines view. Routines can be run on a schedule. They can be kicked off by webhooks
+[44:30] or they can even be kicked off by arbitrary API calls. You can run them locally on your machine
+[44:37] or on remote cloud compute.
+[44:39] Let's look at one more feature. This is CI AutoFix that Kat talked about earlier.
+[44:56] And what it's doing is it's watching the PR, the prior session just opened.
+[45:01] It's job is to babysit the PR to get it all the way to production. It's going to auto fix any
+[45:07] comments from code review and security review. It's going to auto fix CI and it's going to auto rebase
+[45:12] if there's merge complex. And look at what just happened. CI flaked on the network timeout.
+[45:19] The routine woke up, it diagnosed it as a known info issue. It retried the job and outscreen.
+[45:26] And actually in the cloud code code base, we have it not just retry it. We have it fix the route
+[45:30] cause every time. Then Shrineer who owns the PR is never going to see a red X and that work is off
+[45:37] their plate. That's the shift. The default isn't I'm going to prompt cloud code. The default is now
+[45:47] I will have I will have cloud prompt cloud code. Everything you just saw is available today,
+[45:56] including routines, the latest updates, the cloud desktop app. We're excited for you to try it out
+[46:02] and let us know what you think. We hope these features continue to close the gap between your ideas
+[46:09] and shipping products. And that's really what every talk today was pointing out.
+[46:18] Diane's capability curve, Antioen Caitlin's agents that grade and improve themselves.
+[46:23] What Kat and I just showed you, these are three layers of one story. The capabilities are ready
+[46:30] here. The gap left is how fast we put it to work. I encourage you to spend the rest of today
+[46:37] exploring these layers. Research talks if you're evaluating the models,
+[46:42] cloud platform sessions if you're building for your users, or cloud code workshops if you want
+[46:49] to learn more ways to bring cloud into your day-to-day development work.
+[46:53] Diane, go deep and start building with us. Thank you.

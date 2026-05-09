@@ -1,0 +1,2026 @@
+{
+  "session": {
+    "id": "03-memory-dreaming-self-learning-agents",
+    "title": "Memory and Dreaming for Self-Learning Agents",
+    "speakers": "Mahesh Murag",
+    "video_id": "y5TmF_6o6xk"
+  },
+  "method": "whisper-base",
+  "transcript": [
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 0.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 7.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 14.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 19.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 24.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 31.0,
+      "duration": 3.0
+    },
+    {
+      "text": "One, one, one.",
+      "start": 34.0,
+      "duration": 3.0
+    },
+    {
+      "text": "One, one.",
+      "start": 37.0,
+      "duration": 5.0
+    },
+    {
+      "text": "One, one.",
+      "start": 42.0,
+      "duration": 4.0
+    },
+    {
+      "text": "One, one.",
+      "start": 46.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Please welcome to the stage Chief Product Officer of GitHub Mario Rodriguez.",
+      "start": 51.0,
+      "duration": 16.0
+    },
+    {
+      "text": "Hello, hello everyone.",
+      "start": 67.0,
+      "duration": 2.0
+    },
+    {
+      "text": "It's great to be back.",
+      "start": 69.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I had code workload.",
+      "start": 71.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I love developer conferences.",
+      "start": 72.0,
+      "duration": 2.0
+    },
+    {
+      "text": "You know, they're a little bit messy.",
+      "start": 74.0,
+      "duration": 2.0
+    },
+    {
+      "text": "They're vibrant.",
+      "start": 76.0,
+      "duration": 1.0
+    },
+    {
+      "text": "They're still deaf first, not agent first.",
+      "start": 77.0,
+      "duration": 3.0
+    },
+    {
+      "text": "This is what we took half fun.",
+      "start": 80.0,
+      "duration": 3.0
+    },
+    {
+      "text": "We're here to have fun and to learn together.",
+      "start": 83.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Now, you're here because you want to learn more about the platform.",
+      "start": 87.0,
+      "duration": 4.0
+    },
+    {
+      "text": "I'm here to share with you some of the top things that we end up doing",
+      "start": 91.0,
+      "duration": 4.0
+    },
+    {
+      "text": "to running, co-pilot, and all of our inference on top of this platform.",
+      "start": 95.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Now, I want to get started with the why.",
+      "start": 100.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Like, I give a very mission driven.",
+      "start": 103.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Now, our vision is to kind of empower developers to provide the best tools out there to advance human progress.",
+      "start": 106.0,
+      "duration": 8.0
+    },
+    {
+      "text": "But when I talk to customers overall, I'm telling them something that they want to achieve.",
+      "start": 114.0,
+      "duration": 5.0
+    },
+    {
+      "text": "They want to achieve a set of outcomes.",
+      "start": 119.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And for them, they want to keep their people in flow.",
+      "start": 121.0,
+      "duration": 4.0
+    },
+    {
+      "text": "They want to keep developers in flow.",
+      "start": 125.0,
+      "duration": 3.0
+    },
+    {
+      "text": "They want their teams to gain velocity.",
+      "start": 128.0,
+      "duration": 3.0
+    },
+    {
+      "text": "They want teams to actually achieve more with the people that they have.",
+      "start": 131.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And they want to do this at scale.",
+      "start": 135.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And to be able to do it at scale, you have to have efficiency.",
+      "start": 138.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And you also have to have trust.",
+      "start": 142.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And I start with this because almost every single product decision that I make",
+      "start": 145.0,
+      "duration": 5.0
+    },
+    {
+      "text": "kind of is grounded on these pillars.",
+      "start": 150.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Even when we actually talk about the platform and integrated with our cloud platform,",
+      "start": 153.0,
+      "duration": 4.0
+    },
+    {
+      "text": "I want to make sure that I keep developers in flow.",
+      "start": 157.0,
+      "duration": 4.0
+    },
+    {
+      "text": "I want to make sure that teams gain that velocity.",
+      "start": 161.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And I want to make sure that companies can do that with intelligence and trust.",
+      "start": 164.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Now, as I think about it forward, I was thinking really hard.",
+      "start": 171.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Like, what do I want to say here?",
+      "start": 175.0,
+      "duration": 3.0
+    },
+    {
+      "text": "If I was sitting there, what I would like to understand is, okay, how do you operate?",
+      "start": 178.0,
+      "duration": 5.0
+    },
+    {
+      "text": "You know, we do billions and billions.",
+      "start": 183.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Probably over a big enough time since trillions of messages into against the platform.",
+      "start": 185.0,
+      "duration": 7.0
+    },
+    {
+      "text": "So I wanted to kind of give you the best practices, or maybe not even best practices,",
+      "start": 192.0,
+      "duration": 4.0
+    },
+    {
+      "text": "because things change so often almost at a weekly basis.",
+      "start": 196.0,
+      "duration": 3.0
+    },
+    {
+      "text": "But kind of like the key learnings, the things that are at the bottom of almost all the decisions",
+      "start": 199.0,
+      "duration": 5.0
+    },
+    {
+      "text": "that we make to be able to integrate with the platform and achieve that scale and that efficiency that is necessary.",
+      "start": 204.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So I'm going to divide it into three things.",
+      "start": 210.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Number one is prompt caching.",
+      "start": 213.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Without that, you know, we're not dead, but oh my god.",
+      "start": 215.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Like the amount of money that we spend compared to what we do, it's incredible, right?",
+      "start": 219.0,
+      "duration": 5.0
+    },
+    {
+      "text": "So just one percent efficiency on this means a lot to us.",
+      "start": 224.0,
+      "duration": 5.0
+    },
+    {
+      "text": "It's kind of like high frequency trading.",
+      "start": 229.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Just one percent efficiency means millions overall.",
+      "start": 231.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So I just want to spend a little bit more on how we're doing that.",
+      "start": 235.0,
+      "duration": 4.0
+    },
+    {
+      "text": "The second thing is we're collaborating with anthropic on capabilities to make sure that our customers are using the right inference",
+      "start": 239.0,
+      "duration": 8.0
+    },
+    {
+      "text": "that write a amount of intelligence at the right time.",
+      "start": 247.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And then one of those is this advisor model.",
+      "start": 251.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And we have two ways of looking at it both through an advisor and a critic.",
+      "start": 254.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So Brad and I will share a little bit more about that too.",
+      "start": 258.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And then the third one is, okay, every time a new model drops,",
+      "start": 262.0,
+      "duration": 4.0
+    },
+    {
+      "text": "and if you're integrating with the platform, you know that this happens constantly.",
+      "start": 266.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And you get a call at five, you know, am on a Saturday, it's like, hey, we're launching on Tuesday.",
+      "start": 269.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So how do we actually go through that the right way?",
+      "start": 275.0,
+      "duration": 3.0
+    },
+    {
+      "text": "How do we make decisions like what is the default model to keep developers in flow?",
+      "start": 278.0,
+      "duration": 6.0
+    },
+    {
+      "text": "And how do we make the decisions to actually route to the right intelligence at the right time overall?",
+      "start": 284.0,
+      "duration": 7.0
+    },
+    {
+      "text": "So I'll start with this.",
+      "start": 291.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And this is a dashboard.",
+      "start": 293.0,
+      "duration": 1.0
+    },
+    {
+      "text": "This is not our dashboard.",
+      "start": 294.0,
+      "duration": 1.0
+    },
+    {
+      "text": "But if you are on top of the platform, I believe anthropic released this last week.",
+      "start": 295.0,
+      "duration": 4.0
+    },
+    {
+      "text": "We got a little bit preview of it.",
+      "start": 299.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And what allows you to understand is how are you doing, you know, like your cash hit ratios,",
+      "start": 301.0,
+      "duration": 5.0
+    },
+    {
+      "text": "how many messages you're sending, against messages, API, right?",
+      "start": 306.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And I think this is great.",
+      "start": 310.0,
+      "duration": 1.0
+    },
+    {
+      "text": "This is the first step because without data, it's really, really hard to make decisions.",
+      "start": 311.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Really, really hard.",
+      "start": 318.0,
+      "duration": 1.0
+    },
+    {
+      "text": "So if you haven't checked it out, please do so.",
+      "start": 319.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Now, the one that I want to spend a little bit more time on, it's ours.",
+      "start": 322.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And this is just one look.",
+      "start": 327.0,
+      "duration": 2.0
+    },
+    {
+      "text": "This is not the entirety of all of our dashboards that we have.",
+      "start": 329.0,
+      "duration": 3.0
+    },
+    {
+      "text": "But it's one where we take a look at deltas between models.",
+      "start": 332.0,
+      "duration": 5.0
+    },
+    {
+      "text": "In this case, I want you to look mainly at the left hand side that's Opus 4.6.",
+      "start": 337.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And then on the right is 4.7.",
+      "start": 342.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And then the next kernel is the delta between them.",
+      "start": 344.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So when a new model drops, and sometimes we get it in EAP,",
+      "start": 347.0,
+      "duration": 4.0
+    },
+    {
+      "text": "we go ahead and run a set of benchmarks against it.",
+      "start": 351.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So think about terminal benchmark 2.",
+      "start": 354.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And then, or one of the sweet, we have our own ones as well.",
+      "start": 356.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And then we try to decide, OK, how is the model performing?",
+      "start": 360.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And then we ship it, and then we pay attention to that data again.",
+      "start": 364.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And then after a period of probably 30 days, we're probably done,",
+      "start": 367.0,
+      "duration": 4.0
+    },
+    {
+      "text": "or maybe sometimes even sooner, we're done with all of the optimizations for that model.",
+      "start": 371.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Now, you can see over here, kind of the median cash tokens,",
+      "start": 375.0,
+      "duration": 5.0
+    },
+    {
+      "text": "and at the end, the cash rate, for us to operate the service at scale,",
+      "start": 380.0,
+      "duration": 5.0
+    },
+    {
+      "text": "we need to run above 94, usually 94, 95, 96%.",
+      "start": 385.0,
+      "duration": 6.0
+    },
+    {
+      "text": "If we operate at 70%, that means usually that we have a bug, believe it or not.",
+      "start": 391.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Like we're doing something not right.",
+      "start": 395.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And then we need to change the approach on how we're calling the model,",
+      "start": 398.0,
+      "duration": 3.0
+    },
+    {
+      "text": "how we assemble in the prompt, how we're doing the end to end to keep that developer in flow.",
+      "start": 401.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So we pay attention to that.",
+      "start": 408.0,
+      "duration": 2.0
+    },
+    {
+      "text": "The same thing, if I want to actually change the default model from 4.6 to 4.7,",
+      "start": 410.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I need to understand what's the cash rate difference, and what actually means to me.",
+      "start": 417.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Again, we make billions and billions of calls over all.",
+      "start": 421.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So just 1% in that, in this case, is 1.3%.",
+      "start": 425.0,
+      "duration": 3.0
+    },
+    {
+      "text": "It means a lot to us.",
+      "start": 428.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Now, you also have to take into account that from an input perspective,",
+      "start": 430.0,
+      "duration": 6.0
+    },
+    {
+      "text": "your cash rate is only 10% of the cost.",
+      "start": 436.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So there's a 10x difference in there.",
+      "start": 439.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So you're constantly invalidating that cash.",
+      "start": 441.0,
+      "duration": 2.0
+    },
+    {
+      "text": "That is not a very good thing.",
+      "start": 443.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Overall, because you're going to be paying 10x more.",
+      "start": 446.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And then we kind of go across that, in this case,",
+      "start": 450.0,
+      "duration": 2.0
+    },
+    {
+      "text": "we did a baseline against 4.6 on it, and then also on high queue.",
+      "start": 452.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Now, imagine a state like this for a second,",
+      "start": 457.0,
+      "duration": 3.0
+    },
+    {
+      "text": "and there's a bunch of red, as you can see in this screen, overall.",
+      "start": 460.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Then we have a decision to make.",
+      "start": 464.0,
+      "duration": 2.0
+    },
+    {
+      "text": "We have a decision to make to try to figure out how to get all of those reds into green.",
+      "start": 466.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And it's not a look. It's a lot of hard work.",
+      "start": 471.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And I want to make sure you understand that.",
+      "start": 474.0,
+      "duration": 2.0
+    },
+    {
+      "text": "It's a lot of hard work to get it, you know, maybe from 50% to 70% is not,",
+      "start": 476.0,
+      "duration": 3.0
+    },
+    {
+      "text": "because you're just kind of easy, kind of, hanging through it.",
+      "start": 479.0,
+      "duration": 2.0
+    },
+    {
+      "text": "But from 70 to 80, from 80 to 90, and 90 and above,",
+      "start": 481.0,
+      "duration": 4.0
+    },
+    {
+      "text": "there's a lot of hard work that goes into this, an engineer.",
+      "start": 485.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And there's three things that we take a look at.",
+      "start": 488.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Number one is, we make sure that there's no,",
+      "start": 491.0,
+      "duration": 3.0
+    },
+    {
+      "text": "and these are lessons learned. Like, we have made these mistakes before,",
+      "start": 494.0,
+      "duration": 3.0
+    },
+    {
+      "text": "and that's why I wanted to share it with you.",
+      "start": 497.0,
+      "duration": 3.0
+    },
+    {
+      "text": "We put no dynamic content in the prefix, right?",
+      "start": 500.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Like, you need to keep that prefix as static as possible.",
+      "start": 504.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And as an example, at one moment, we had UUIDs in the actual system prompt,",
+      "start": 507.0,
+      "duration": 5.0
+    },
+    {
+      "text": "and then we're getting constantly reset, and then that was invalidating the entirety of the cache rate.",
+      "start": 512.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So remember, the system, then there's tools, then there's the conversation,",
+      "start": 518.0,
+      "duration": 5.0
+    },
+    {
+      "text": "and then there's the last message that you're sending.",
+      "start": 523.0,
+      "duration": 3.0
+    },
+    {
+      "text": "That's kind of the hierarchy.",
+      "start": 526.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So you want to keep that system prompt as stable as humanly possible,",
+      "start": 528.0,
+      "duration": 4.0
+    },
+    {
+      "text": "no dynamic content on it.",
+      "start": 532.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Then those tools, we made a lot of mistakes in tools at times.",
+      "start": 535.0,
+      "duration": 4.0
+    },
+    {
+      "text": "If you actually load in tools dynamically, and you're changing that tools prefix,",
+      "start": 539.0,
+      "duration": 4.0
+    },
+    {
+      "text": "then all of a sudden, everything, the entire conversation gets invalidated again.",
+      "start": 543.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So you have to do work, and you have to make sure you have a lot of regression tests,",
+      "start": 547.0,
+      "duration": 5.0
+    },
+    {
+      "text": "because you're going to be experimental with what?",
+      "start": 552.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Skills and tools, overall, in your end to end, you have to have regression tests to make sure",
+      "start": 555.0,
+      "duration": 5.0
+    },
+    {
+      "text": "that you're not affecting your tools.",
+      "start": 560.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And then the third thing, then, overall, is that we need to have that cache affinity.",
+      "start": 563.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And let me tell you, it's really hard when you're doing a multi-hard, a multi-modal hardness.",
+      "start": 568.0,
+      "duration": 5.0
+    },
+    {
+      "text": "So take, for example, Copilot, the customer can be calling, let's say,",
+      "start": 573.0,
+      "duration": 5.0
+    },
+    {
+      "text": "opus, then calling a GPT model, and then going to an OSS model,",
+      "start": 578.0,
+      "duration": 5.0
+    },
+    {
+      "text": "and then coming back into opus again.",
+      "start": 583.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And then through all of that, I have to make sure that the next opus call,",
+      "start": 585.0,
+      "duration": 5.0
+    },
+    {
+      "text": "that last one that happened, actually has the right cache affinity too.",
+      "start": 590.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So we do a lot of work when it comes to our multi-modal hardness to make sure that that is guaranteed.",
+      "start": 594.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So, the next slide.",
+      "start": 601.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So here's an example on something that we ran, in also to the bonken myths.",
+      "start": 604.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So one of the key things that I heard many times, actually, when I go to customers,",
+      "start": 610.0,
+      "duration": 4.0
+    },
+    {
+      "text": "and they asked me about integrating with a platform is,",
+      "start": 614.0,
+      "duration": 3.0
+    },
+    {
+      "text": "hey, its long context means that it's more expensive.",
+      "start": 617.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And the answer to us is no.",
+      "start": 621.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And this is a quick test that we ended up running.",
+      "start": 623.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So there's a smaller context window, and you can see in there that my average compaction",
+      "start": 625.0,
+      "duration": 5.0
+    },
+    {
+      "text": "went up three times, compared to a largest context window.",
+      "start": 630.0,
+      "duration": 4.0
+    },
+    {
+      "text": "This was something that we simulated.",
+      "start": 634.0,
+      "duration": 2.0
+    },
+    {
+      "text": "We kept the same model with the same context window.",
+      "start": 636.0,
+      "duration": 2.0
+    },
+    {
+      "text": "We just ended up doing more compaction on it and filling it at a rate.",
+      "start": 638.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Now, the key thing over here, if you remember the math of how many input and output tokens,",
+      "start": 643.0,
+      "duration": 5.0
+    },
+    {
+      "text": "and sub-happening is, is 5x, right?",
+      "start": 648.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So for ops, it would be $5.25 as an example.",
+      "start": 651.0,
+      "duration": 4.0
+    },
+    {
+      "text": "In that case, whenever you do compaction, you get 4,000 tokens of output.",
+      "start": 655.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And then you have, because you have to summarize the message, etc.",
+      "start": 660.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So whenever that happens, then you end up usually paying more,",
+      "start": 663.0,
+      "duration": 5.0
+    },
+    {
+      "text": "because you end up doing a lot more compaction, which means that your output tokens go through the roof,",
+      "start": 668.0,
+      "duration": 5.0
+    },
+    {
+      "text": "and then your cache rate also gets a little bit more invalidated because of that, too.",
+      "start": 673.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Well, significantly invalidated because of that, too.",
+      "start": 677.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So longer context windows is not being your spending more.",
+      "start": 680.0,
+      "duration": 3.0
+    },
+    {
+      "text": "In fact, what you have to understand is how compaction is being done.",
+      "start": 683.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And depending on the scenario, you want to manage that for the user appropriately.",
+      "start": 687.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So, at a high level, then, instrument your cache rate,",
+      "start": 693.0,
+      "duration": 7.0
+    },
+    {
+      "text": "have a dashboard that actually shows it to you.",
+      "start": 700.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Invest the time to do it.",
+      "start": 703.0,
+      "duration": 2.0
+    },
+    {
+      "text": "They're already shipping one for you.",
+      "start": 705.0,
+      "duration": 2.0
+    },
+    {
+      "text": "The very least used that one, but go and invest in delta,",
+      "start": 707.0,
+      "duration": 3.0
+    },
+    {
+      "text": "go and invest in pre-the-modal launch, and then post-the-modal launch as well.",
+      "start": 710.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Now, no other efficiency matters until you see that one again.",
+      "start": 716.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Like you want to be driving that from 50, 70, 90s overall,",
+      "start": 719.0,
+      "duration": 4.0
+    },
+    {
+      "text": "and it will take a lot of hard work, a lot of engineering time.",
+      "start": 723.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And then you want to measure per surface.",
+      "start": 727.0,
+      "duration": 2.0
+    },
+    {
+      "text": "We have VS Code, which is one of the dashboards that we show you there.",
+      "start": 729.0,
+      "duration": 4.0
+    },
+    {
+      "text": "But we also have the Kobaylo CLI.",
+      "start": 733.0,
+      "duration": 2.0
+    },
+    {
+      "text": "We also have our coding agent in the cloud.",
+      "start": 735.0,
+      "duration": 3.0
+    },
+    {
+      "text": "We also have IntelliJ, and we have mobile too.",
+      "start": 738.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So, it's a lot of surfaces that you're going to have to go and understand,",
+      "start": 741.0,
+      "duration": 3.0
+    },
+    {
+      "text": "either share the hardness across them, or then tweak individually.",
+      "start": 744.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So, you want to have a very good sense of, we ship something,",
+      "start": 748.0,
+      "duration": 4.0
+    },
+    {
+      "text": "we regress or not, we ship something we improved or not.",
+      "start": 752.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Now, another thing that I was telling you about is,",
+      "start": 756.0,
+      "duration": 3.0
+    },
+    {
+      "text": "okay, if you've got prompt cache already done,",
+      "start": 759.0,
+      "duration": 3.0
+    },
+    {
+      "text": "you're right about making sure that the writing intelligence is used",
+      "start": 762.0,
+      "duration": 3.0
+    },
+    {
+      "text": "at the right time.",
+      "start": 765.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And for that, I'm probably going to, I'm probably going to ask,",
+      "start": 767.0,
+      "duration": 3.0
+    },
+    {
+      "text": "have been partnering on this advisor model.",
+      "start": 770.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And what I want to do is bring Brad Adams from the Anthropic Train",
+      "start": 773.0,
+      "duration": 3.0
+    },
+    {
+      "text": "to talk more about it.",
+      "start": 776.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Go ahead.",
+      "start": 778.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Right.",
+      "start": 779.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you, Mario.",
+      "start": 780.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Oh.",
+      "start": 783.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Thank you, Mario, for being here.",
+      "start": 786.0,
+      "duration": 3.0
+    },
+    {
+      "text": "I'm so grateful to have a partner like GitHub Copilot.",
+      "start": 789.0,
+      "duration": 3.0
+    },
+    {
+      "text": "We get the Copilot team get such great feedback.",
+      "start": 792.0,
+      "duration": 4.0
+    },
+    {
+      "text": "We give them very little time to evaluate models before we launch,",
+      "start": 796.0,
+      "duration": 4.0
+    },
+    {
+      "text": "and they give great and insightful feedback.",
+      "start": 800.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And it's true on our API features as well.",
+      "start": 803.0,
+      "duration": 3.0
+    },
+    {
+      "text": "In fact, if you're using the Cloud Platform,",
+      "start": 806.0,
+      "duration": 3.0
+    },
+    {
+      "text": "a lot of what you're seeing is thanks to the things Mario and his team",
+      "start": 809.0,
+      "duration": 5.0
+    },
+    {
+      "text": "are doing on Copilot.",
+      "start": 814.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And one of those pieces of feedback that I want to talk about today,",
+      "start": 816.0,
+      "duration": 3.0
+    },
+    {
+      "text": "one of the pieces of feedback we got from the Copilot team,",
+      "start": 819.0,
+      "duration": 3.0
+    },
+    {
+      "text": "is they really wanted Opus level intelligence,",
+      "start": 822.0,
+      "duration": 3.0
+    },
+    {
+      "text": "but it's at high-coup level prices.",
+      "start": 825.0,
+      "duration": 3.0
+    },
+    {
+      "text": "That sounds like a good deal, right? Opus intelligence.",
+      "start": 828.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So I don't get to write the deals,",
+      "start": 831.0,
+      "duration": 2.0
+    },
+    {
+      "text": "but what I do get to do is build fun API features.",
+      "start": 833.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So I want to talk about the advisor strategy.",
+      "start": 837.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And really the insight on the advisor strategy comes from software development teams.",
+      "start": 842.0,
+      "duration": 6.0
+    },
+    {
+      "text": "We all know if you take a junior engineer and you give them a mentor",
+      "start": 848.0,
+      "duration": 5.0
+    },
+    {
+      "text": "who's a senior engineer, that junior engineer gets a lot better.",
+      "start": 853.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Because the senior engineer looks over their shoulders,",
+      "start": 857.0,
+      "duration": 3.0
+    },
+    {
+      "text": "they review code, they review code, they look at design docs together.",
+      "start": 860.0,
+      "duration": 5.0
+    },
+    {
+      "text": "The senior engineer can make the junior engineer a lot more productive",
+      "start": 865.0,
+      "duration": 3.0
+    },
+    {
+      "text": "without taking too much time from the senior engineer.",
+      "start": 868.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And it turns out the same thing is true for models.",
+      "start": 871.0,
+      "duration": 3.0
+    },
+    {
+      "text": "You can take a junior model like Haiku,",
+      "start": 874.0,
+      "duration": 3.0
+    },
+    {
+      "text": "who we're listing here is the executor,",
+      "start": 877.0,
+      "duration": 2.0
+    },
+    {
+      "text": "and give it access to Opus,",
+      "start": 879.0,
+      "duration": 3.0
+    },
+    {
+      "text": "and you can very conservatively use those Opus tokens.",
+      "start": 882.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So in this beautiful diagram that Claude created for me,",
+      "start": 886.0,
+      "duration": 4.0
+    },
+    {
+      "text": "what you see is the executor, Haiku,",
+      "start": 890.0,
+      "duration": 4.0
+    },
+    {
+      "text": "is able to identify every shape as it comes in, no problem,",
+      "start": 894.0,
+      "duration": 4.0
+    },
+    {
+      "text": "except for one little weird shape.",
+      "start": 898.0,
+      "duration": 2.0
+    },
+    {
+      "text": "That weird shape, it's beyond what Haiku can do.",
+      "start": 900.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So Haiku has a tool, it calls the advisor.",
+      "start": 903.0,
+      "duration": 4.0
+    },
+    {
+      "text": "It calls Opus, Opus, then because it's a bigger model,",
+      "start": 907.0,
+      "duration": 4.0
+    },
+    {
+      "text": "it does more reasoning and it knows that.",
+      "start": 911.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And what we see from this in our eVals is that we get close to Opus level intelligence",
+      "start": 913.0,
+      "duration": 9.0
+    },
+    {
+      "text": "at much lower prices, because we're being very conservative about the tokens",
+      "start": 922.0,
+      "duration": 5.0
+    },
+    {
+      "text": "that advisor actually sends.",
+      "start": 927.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And because of the price difference between the two,",
+      "start": 930.0,
+      "duration": 2.0
+    },
+    {
+      "text": "it works out really well.",
+      "start": 932.0,
+      "duration": 1.0
+    },
+    {
+      "text": "And what I'm excited about is an integration that we work with",
+      "start": 933.0,
+      "duration": 5.0
+    },
+    {
+      "text": "with the co-pilot team.",
+      "start": 938.0,
+      "duration": 1.0
+    },
+    {
+      "text": "So let's switch over to the demo machine.",
+      "start": 939.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Yeah, let's switch over to the demo machine.",
+      "start": 943.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And what you're seeing is GitHub co-pilot.",
+      "start": 947.0,
+      "duration": 5.0
+    },
+    {
+      "text": "On the left hand side, it's just GitHub co-pilot with Haiku.",
+      "start": 952.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And on the right hand side, you're seeing GitHub co-pilot with Haiku plus",
+      "start": 956.0,
+      "duration": 5.0
+    },
+    {
+      "text": "the new advisor tool hooked up.",
+      "start": 961.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So I'm going to hit Enter here to give this time to run.",
+      "start": 964.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And there's a little kind of brain-teasery problem here that it has to solve.",
+      "start": 967.0,
+      "duration": 5.0
+    },
+    {
+      "text": "It has to give the exact same problem.",
+      "start": 972.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And we see Haiku is taken off, whereas on the right hand side is consulting advisor.",
+      "start": 975.0,
+      "duration": 5.0
+    },
+    {
+      "text": "So it's going a little bit slowly.",
+      "start": 980.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So keeping my fingers crossed here, that Haiku will, I mean, Opus will come back.",
+      "start": 982.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And so on the left hand side, Haiku is just spinning away, trying a bunch of things.",
+      "start": 987.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Just like you would see a junior engineer who's very eager, trying the lots of things,",
+      "start": 994.0,
+      "duration": 4.0
+    },
+    {
+      "text": "but hasn't found it yet.",
+      "start": 998.0,
+      "duration": 2.0
+    },
+    {
+      "text": "On the right side, the Opus advisor just returned.",
+      "start": 1000.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And because it's Opus, it actually knows this bit of data.",
+      "start": 1004.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And so it's able to bring that back into context.",
+      "start": 1009.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And now we're done with Opus.",
+      "start": 1012.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And everything's still in Haiku.",
+      "start": 1015.0,
+      "duration": 2.0
+    },
+    {
+      "text": "But because it got that little bit of hint, the right hand side has finished here.",
+      "start": 1017.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So we see the right hand side finished.",
+      "start": 1023.0,
+      "duration": 5.0
+    },
+    {
+      "text": "The left is still trying to figure out which way is up here.",
+      "start": 1028.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So just that little bit of hint from Opus, very small cost, very small latency.",
+      "start": 1032.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And the hint makes Haiku so much more powerful.",
+      "start": 1037.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So this is an experiment we're doing in the GitHub Copilot CLI that we'll release soon.",
+      "start": 1041.0,
+      "duration": 7.0
+    },
+    {
+      "text": "And looking forward to you playing with it.",
+      "start": 1048.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1051.0,
+      "duration": 1.0
+    },
+    {
+      "text": "And welcome back, Mario.",
+      "start": 1052.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Thank you, thank you.",
+      "start": 1054.0,
+      "duration": 4.0
+    },
+    {
+      "text": "I love some Opus intelligence, a Haiku crisis.",
+      "start": 1058.0,
+      "duration": 3.0
+    },
+    {
+      "text": "That's kind of what we've got to do.",
+      "start": 1061.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So we'll show you some advice from Opus.",
+      "start": 1064.0,
+      "duration": 3.0
+    },
+    {
+      "text": "There's another algorithm that you could actually employ as well as your team carrying more",
+      "start": 1067.0,
+      "duration": 5.0
+    },
+    {
+      "text": "how to get the right call to the right intelligence.",
+      "start": 1072.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And we call, you know, we're GitHub, we're a little bit weird on some of the things.",
+      "start": 1075.0,
+      "duration": 3.0
+    },
+    {
+      "text": "We'll call it Robert Duck.",
+      "start": 1078.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And what Robert Duck is really all about.",
+      "start": 1080.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And here's a demo I'm going to show you in a second.",
+      "start": 1082.0,
+      "duration": 3.0
+    },
+    {
+      "text": "It's really about inserting a critique at the right moments in time.",
+      "start": 1085.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I have a feature that feature, you know, it had an issue and over here I'm implemented at the moment.",
+      "start": 1090.0,
+      "duration": 6.0
+    },
+    {
+      "text": "And when I want to highlight and it's going to come really soon,",
+      "start": 1096.0,
+      "duration": 3.0
+    },
+    {
+      "text": "it's the model now is asking for a critique.",
+      "start": 1099.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And you can see how it's asking for a critique from 4.6 and 4.5 Opus.",
+      "start": 1102.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Then it receives that critique and then is able to actually change the plan prior to implementation",
+      "start": 1107.0,
+      "duration": 6.0
+    },
+    {
+      "text": "and then continue with that implementation the right way.",
+      "start": 1113.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And then we get that feature and we deploy it.",
+      "start": 1117.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So that's very, very quick.",
+      "start": 1120.0,
+      "duration": 2.0
+    },
+    {
+      "text": "But really what I wanted to highlight is a different model.",
+      "start": 1122.0,
+      "duration": 3.0
+    },
+    {
+      "text": "It's a different model that acts more, less as an advice for a more such a critique on,",
+      "start": 1125.0,
+      "duration": 6.0
+    },
+    {
+      "text": "hey, here's what I think you should do.",
+      "start": 1131.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And we insert this in three core places.",
+      "start": 1133.0,
+      "duration": 3.0
+    },
+    {
+      "text": "One of them is after drafting a plan.",
+      "start": 1136.0,
+      "duration": 2.0
+    },
+    {
+      "text": "We have a lot of our users that do a plan first.",
+      "start": 1138.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And then after drafting the plan, they go in through execution.",
+      "start": 1141.0,
+      "duration": 3.0
+    },
+    {
+      "text": "We have another one after a complex implementation.",
+      "start": 1144.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So think about it.",
+      "start": 1148.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I just finished all of this.",
+      "start": 1149.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Go on critique.",
+      "start": 1151.0,
+      "duration": 1.0
+    },
+    {
+      "text": "It's kind of like a pre-code review to a degree.",
+      "start": 1152.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And we do it sometimes there because it ends up saving tokens then to wait all the way",
+      "start": 1155.0,
+      "duration": 5.0
+    },
+    {
+      "text": "into an official code review as well.",
+      "start": 1160.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And then the other one is after writing tests, but we four run in them.",
+      "start": 1162.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And in certain places where your CI suite with tests takes a significant amount of time,",
+      "start": 1167.0,
+      "duration": 5.0
+    },
+    {
+      "text": "then you can see how that at the end gets you to that flow faster.",
+      "start": 1172.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And it keeps that developer in flow.",
+      "start": 1177.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So those are the three places that we're doing it right now.",
+      "start": 1179.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And from my end, what I really have seen work well is kind of at the plan phase.",
+      "start": 1182.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Like a lot of these systems are getting really, really good at planning.",
+      "start": 1188.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And then if you catch it there, then you end up with the most gains post as well.",
+      "start": 1192.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Now Robert Dog is already an experimental.",
+      "start": 1197.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So if you download the compiler CLI and you enable that experiment,",
+      "start": 1200.0,
+      "duration": 4.0
+    },
+    {
+      "text": "you're going to see it there.",
+      "start": 1204.0,
+      "duration": 1.0
+    },
+    {
+      "text": "And you could invoke it whenever you want.",
+      "start": 1205.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So you could just say, hey, create a plan on this and consult with Robert Dog.",
+      "start": 1207.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And then you get a quick critique across model families as well.",
+      "start": 1211.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Now, let's continue moving.",
+      "start": 1216.0,
+      "duration": 3.0
+    },
+    {
+      "text": "The third thing that we wanted to talk about is, okay, how do we at scale take new models?",
+      "start": 1219.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Like, what is the process that we do?",
+      "start": 1225.0,
+      "duration": 3.0
+    },
+    {
+      "text": "You know, at the very beginning, it was messy for us.",
+      "start": 1228.0,
+      "duration": 3.0
+    },
+    {
+      "text": "But since over the last kind of two and a half years,",
+      "start": 1231.0,
+      "duration": 3.0
+    },
+    {
+      "text": "we've done a lot of work to make sure we're very methodical about how we take this model.",
+      "start": 1234.0,
+      "duration": 5.0
+    },
+    {
+      "text": "So you can see, and Robert has a model to try.",
+      "start": 1239.0,
+      "duration": 2.0
+    },
+    {
+      "text": "We onboard that model into what we call capy, which is our copilot API.",
+      "start": 1241.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And then we have an endpoint.",
+      "start": 1246.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And then from that endpoint, three things really need to happen.",
+      "start": 1248.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Number one, as you all know, you have to go ahead and work in the harness and work in your prompt.",
+      "start": 1252.0,
+      "duration": 5.0
+    },
+    {
+      "text": "We have a multi-modal harness, right?",
+      "start": 1257.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So it's not just one model family.",
+      "start": 1259.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So we have to go over there and make sure that we update the system prompts.",
+      "start": 1261.0,
+      "duration": 4.0
+    },
+    {
+      "text": "We partnered very, very closely with Anthropic on that.",
+      "start": 1265.0,
+      "duration": 3.0
+    },
+    {
+      "text": "We have to then make sure the two interfaces are right and optimized.",
+      "start": 1268.0,
+      "duration": 4.0
+    },
+    {
+      "text": "We then have to, and we don't do this anymore as much.",
+      "start": 1272.0,
+      "duration": 3.0
+    },
+    {
+      "text": "But we have to tweak the agent loop a little bit.",
+      "start": 1275.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And then a lot more work goes into context management, into compaction,",
+      "start": 1278.0,
+      "duration": 4.0
+    },
+    {
+      "text": "and to making sure that we're heading the right cache hit rates overall.",
+      "start": 1282.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Then from there, we do two things.",
+      "start": 1287.0,
+      "duration": 2.0
+    },
+    {
+      "text": "We run offline benchmarks.",
+      "start": 1289.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And then we also do internal dogfruiting.",
+      "start": 1291.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Think of that as online benchmarks overall.",
+      "start": 1294.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So a lot of the Microsoft developers.",
+      "start": 1297.0,
+      "duration": 2.0
+    },
+    {
+      "text": "You said a lot of GitHub developers.",
+      "start": 1299.0,
+      "duration": 2.0
+    },
+    {
+      "text": "You see, and we have a set of other users that we kind of partner very closely with as well to give us feedback.",
+      "start": 1301.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So we have that offline.",
+      "start": 1307.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And then we have that internal dogfruiting.",
+      "start": 1309.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Then from there, we sure find this for Anthropic.",
+      "start": 1311.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And this is a presentation, you know, before we used to write a document,",
+      "start": 1314.0,
+      "duration": 3.0
+    },
+    {
+      "text": "now we write a document and kind of expand it in detail.",
+      "start": 1317.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Where we're like, this is everything that we're seeing.",
+      "start": 1321.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And then we go on a loop with them on changes that we need either at the API,",
+      "start": 1323.0,
+      "duration": 5.0
+    },
+    {
+      "text": "or even changes on some of those models as well on the checkpoints that we end up getting.",
+      "start": 1328.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And then from there, we kind of do another loop all the way onto the release of the model.",
+      "start": 1333.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Now, it's very important to things like, yes, we do offline.",
+      "start": 1339.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And offline gives you an indication, but I would say it's not going to be a time's reality.",
+      "start": 1344.0,
+      "duration": 6.0
+    },
+    {
+      "text": "You learn a lot more from your online evals overall,",
+      "start": 1350.0,
+      "duration": 4.0
+    },
+    {
+      "text": "and the online experiments after launch, then really the offline offline just kind of sets a base.",
+      "start": 1354.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And if that base is consistent, you kind of know what to expect out there.",
+      "start": 1359.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And it gives you a pretty good indication on that of what to expect.",
+      "start": 1363.0,
+      "duration": 3.0
+    },
+    {
+      "text": "But all of the details do not get done through offline.",
+      "start": 1366.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So it takes us usually days, sometimes even weeks, to tune everything of that model out through those online experiments.",
+      "start": 1370.0,
+      "duration": 7.0
+    },
+    {
+      "text": "We do a lot of A, B testing, and we're very methodical about that.",
+      "start": 1377.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And we do weekly reporting that we report up to and tropic and also across the entire of the teams that we have,",
+      "start": 1382.0,
+      "duration": 6.0
+    },
+    {
+      "text": "to make sure that we're tuning up the right model at the right time.",
+      "start": 1388.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So when it comes to optimizing the hardness for us, there are kind of four things.",
+      "start": 1393.0,
+      "duration": 5.0
+    },
+    {
+      "text": "One is there's the build prompt and context.",
+      "start": 1398.0,
+      "duration": 3.0
+    },
+    {
+      "text": "There's calling the model, it's their execute in the tool, and then depending on the results and pull back and look back.",
+      "start": 1401.0,
+      "duration": 6.0
+    },
+    {
+      "text": "And what I was saying here, the places where I spend the most time with the team is usually in the execute tool and that build prompt and context.",
+      "start": 1407.0,
+      "duration": 8.0
+    },
+    {
+      "text": "Tools are very important to us.",
+      "start": 1415.0,
+      "duration": 2.0
+    },
+    {
+      "text": "The more tools you have, the more confusion.",
+      "start": 1418.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And so, happening, the more you have to turn.",
+      "start": 1420.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So hundreds and hundreds of tools is not a good thing.",
+      "start": 1422.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So you want to make sure you're tuning by surface and you're tuning for the exact scenarios with the right tools in that package.",
+      "start": 1425.0,
+      "duration": 7.0
+    },
+    {
+      "text": "So we spend a lot of time in there, and optimizing that model.",
+      "start": 1432.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And then the check permissions and then run.",
+      "start": 1436.0,
+      "duration": 3.0
+    },
+    {
+      "text": "We end up, again, in that execution of the tool, you have to do the right things to pass the right context on it,",
+      "start": 1439.0,
+      "duration": 6.0
+    },
+    {
+      "text": "and then to read the right results overall.",
+      "start": 1445.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So whenever we want to introduce a new tool as an example, we spend a lot of time making sure that we optimize in the hardness both at the model level and at the tool execution level.",
+      "start": 1447.0,
+      "duration": 9.0
+    },
+    {
+      "text": "Okay, so what does this mean at high level?",
+      "start": 1456.0,
+      "duration": 3.0
+    },
+    {
+      "text": "There's two things.",
+      "start": 1459.0,
+      "duration": 2.0
+    },
+    {
+      "text": "You have to go in and have both published benchmark and turn of benchmark, but more importantly, dog food with A and B and make sure that you have online evil setup and make sure you have to, you could trust them with stats as well.",
+      "start": 1461.0,
+      "duration": 13.0
+    },
+    {
+      "text": "Then the second thing is you want to measure outcomes, not activity.",
+      "start": 1474.0,
+      "duration": 5.0
+    },
+    {
+      "text": "When I talked about the tools like, you know, as an example, acceptance rate on a code line, that's okay.",
+      "start": 1479.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Survival rate is actually an even better metric overall because if you ended up accepting it and then you ended up deleting it after, well, that actually not accomplished the outcome overall.",
+      "start": 1485.0,
+      "duration": 11.0
+    },
+    {
+      "text": "Even though I could have an amazing acceptance rate, if the survival rate and so being very low, that means that we did not do the right work.",
+      "start": 1496.0,
+      "duration": 7.0
+    },
+    {
+      "text": "So it's very important if you're in product and product really changes in the era of AI that you're optimizing for the outcomes and not just the individual rows.",
+      "start": 1503.0,
+      "duration": 9.0
+    },
+    {
+      "text": "Like I said, you end up then optimizing for metric that then tax tanks the measurement of your entire product.",
+      "start": 1512.0,
+      "duration": 8.0
+    },
+    {
+      "text": "So then with that, again, we walked through prompt caching, the advice of strategy, and then we talked a little bit about measurement and how we improved our harness.",
+      "start": 1520.0,
+      "duration": 9.0
+    },
+    {
+      "text": "And then for us, you just want to leave you and say, thank you, really excited again to be with you.",
+      "start": 1529.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Hopefully you learn a couple of things today.",
+      "start": 1534.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1536.0,
+      "duration": 2.0
+    },
+    {
+      "text": "You",
+      "start": 1566.0,
+      "duration": 3.0
+    }
+  ]
+}

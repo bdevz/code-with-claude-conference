@@ -1,0 +1,2201 @@
+{
+  "session": {
+    "id": "09-managed-agents-asana-ai",
+    "title": "Building with Claude Managed Agents and Asana AI Teammates",
+    "speakers": "Arnab Bose",
+    "video_id": "EdmuYPBt_EM"
+  },
+  "method": "whisper-base",
+  "transcript": [
+    {
+      "text": "I'm going to make a little bit of the same.",
+      "start": 0.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I'm going to make a little bit of the same.",
+      "start": 7.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I'm going to make a little bit of the same.",
+      "start": 12.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I'm going to make a little bit of the same.",
+      "start": 19.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I'm going to make a little bit of the same.",
+      "start": 24.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I'm going to make a little bit of the same.",
+      "start": 31.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I'm going to make a little bit of the same.",
+      "start": 36.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I'm going to make a little bit of the same.",
+      "start": 43.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Please welcome to the stage VP of Engineering of DataDog.",
+      "start": 51.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Sesh Malah.",
+      "start": 57.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I noticed 4pm.",
+      "start": 64.0,
+      "duration": 3.0
+    },
+    {
+      "text": "How's the energy going right now?",
+      "start": 67.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So far.",
+      "start": 69.0,
+      "duration": 1.0
+    },
+    {
+      "text": "How are you liking the conference?",
+      "start": 70.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Great.",
+      "start": 72.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Alright.",
+      "start": 73.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Let's see some blood flowing.",
+      "start": 74.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I'll just leave it here.",
+      "start": 75.0,
+      "duration": 6.0
+    },
+    {
+      "text": "What's on the slide?",
+      "start": 81.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Have you used any?",
+      "start": 83.0,
+      "duration": 6.0
+    },
+    {
+      "text": "I was expecting zero hands anyways.",
+      "start": 89.0,
+      "duration": 3.0
+    },
+    {
+      "text": "These are tools like Jigs, fixtures, gauges, and melts that you see",
+      "start": 92.0,
+      "duration": 5.0
+    },
+    {
+      "text": "in manufacturing to produce precise and repeatable machine pods.",
+      "start": 97.0,
+      "duration": 5.0
+    },
+    {
+      "text": "nuclear reactors, lunar landing modules that we saw this morning.",
+      "start": 102.0,
+      "duration": 4.319999999999993
+    },
+    {
+      "text": "So machine tools for a breakthrough",
+      "start": 106.32,
+      "duration": 2.0
+    },
+    {
+      "text": "during the industrialization period",
+      "start": 108.32,
+      "duration": 1.960000000000008
+    },
+    {
+      "text": "that enable the scale due to the interchangeability",
+      "start": 110.28,
+      "duration": 3.239999999999995
+    },
+    {
+      "text": "with standardization and precision.",
+      "start": 113.52,
+      "duration": 2.5200000000000102
+    },
+    {
+      "text": "So that was the inspiration for my talk",
+      "start": 116.04,
+      "duration": 2.559999999999988
+    },
+    {
+      "text": "and what we built at Data Dog, and I will share with you",
+      "start": 118.6,
+      "duration": 2.4000000000000057
+    },
+    {
+      "text": "how all this fits into building software with Cloud Code.",
+      "start": 121.0,
+      "duration": 4.480000000000004
+    },
+    {
+      "text": "So what you're seeing on the slide there",
+      "start": 125.48,
+      "duration": 2.039999999999992
+    },
+    {
+      "text": "is my view of the last 18 months,",
+      "start": 127.52,
+      "duration": 3.0799999999999983
+    },
+    {
+      "text": "I think there is a different view of this graph",
+      "start": 130.6,
+      "duration": 2.4000000000000057
+    },
+    {
+      "text": "at multiple sessions today.",
+      "start": 133.0,
+      "duration": 1.6800000000000068
+    },
+    {
+      "text": "These non-scientifics, so don't please consider that my e-vowl,",
+      "start": 134.68,
+      "duration": 3.6799999999999784
+    },
+    {
+      "text": "is purely personal, but is the case of ambition with the models.",
+      "start": 138.35999999999999,
+      "duration": 4.360000000000014
+    },
+    {
+      "text": "For most of 2025, the models were useful to me,",
+      "start": 142.72,
+      "duration": 3.4799999999999898
+    },
+    {
+      "text": "but within very narrow boundaries,",
+      "start": 146.2,
+      "duration": 2.0400000000000205
+    },
+    {
+      "text": "like local changes, small functions, tests,",
+      "start": 148.24,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "glue code, throw away prototypes for me to learn a lot,",
+      "start": 151.76,
+      "duration": 3.4000000000000057
+    },
+    {
+      "text": "kind of learn a lot through them.",
+      "start": 155.16,
+      "duration": 2.240000000000009
+    },
+    {
+      "text": "And then around late 2025, I think you all",
+      "start": 157.4,
+      "duration": 2.559999999999974
+    },
+    {
+      "text": "have seen this in no-dested when the slope started to change,",
+      "start": 159.96,
+      "duration": 3.1999999999999886
+    },
+    {
+      "text": "like this exponential.",
+      "start": 163.16,
+      "duration": 2.0
+    },
+    {
+      "text": "I started trusting Cloud with larger and more ambiguous",
+      "start": 165.16,
+      "duration": 3.880000000000024
+    },
+    {
+      "text": "systems' scope work.",
+      "start": 169.04000000000002,
+      "duration": 3.039999999999992
+    },
+    {
+      "text": "Before I talk about machine tools, I",
+      "start": 172.08,
+      "duration": 5.52000000000001
+    },
+    {
+      "text": "want to go through the lineage of some ideas that let me here.",
+      "start": 177.60000000000002,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "So this is 2024.",
+      "start": 183.36,
+      "duration": 1.4399999999999977
+    },
+    {
+      "text": "It's a write-up.",
+      "start": 184.8,
+      "duration": 1.7199999999999989
+    },
+    {
+      "text": "We were building a distributed queuing system called",
+      "start": 186.52,
+      "duration": 2.6399999999999864
+    },
+    {
+      "text": "Courier from scratch.",
+      "start": 189.16,
+      "duration": 2.319999999999993
+    },
+    {
+      "text": "All of this was before agents, all by hand.",
+      "start": 191.48,
+      "duration": 2.280000000000001
+    },
+    {
+      "text": "Can we believe it?",
+      "start": 193.76,
+      "duration": 1.3199999999999932
+    },
+    {
+      "text": "Like still software was built by hand then.",
+      "start": 195.07999999999998,
+      "duration": 3.680000000000007
+    },
+    {
+      "text": "The hard part was, for any distributed system",
+      "start": 198.76,
+      "duration": 2.8799999999999955
+    },
+    {
+      "text": "that is human built or agent built,",
+      "start": 201.64,
+      "duration": 2.680000000000007
+    },
+    {
+      "text": "it's not just building the parts, but it's building the pieces",
+      "start": 204.32,
+      "duration": 3.240000000000009
+    },
+    {
+      "text": "and making the interaction between them",
+      "start": 207.56,
+      "duration": 1.9599999999999795
+    },
+    {
+      "text": "observable, testable, and verifiable.",
+      "start": 209.51999999999998,
+      "duration": 3.880000000000024
+    },
+    {
+      "text": "So we were rigorous with formal modeling and simulations,",
+      "start": 213.4,
+      "duration": 2.5999999999999943
+    },
+    {
+      "text": "so you see various techniques in this post.",
+      "start": 216.0,
+      "duration": 3.039999999999992
+    },
+    {
+      "text": "All of this is classical systems work,",
+      "start": 219.04,
+      "duration": 2.1599999999999966
+    },
+    {
+      "text": "where you identify the parts, where mistakes",
+      "start": 221.2,
+      "duration": 2.920000000000016
+    },
+    {
+      "text": "would be expensive or hard to reverse,",
+      "start": 224.12,
+      "duration": 2.280000000000001
+    },
+    {
+      "text": "and you raise the rigor for those parts",
+      "start": 226.4,
+      "duration": 1.6399999999999864
+    },
+    {
+      "text": "that you don't want them to slip to production.",
+      "start": 228.04,
+      "duration": 4.640000000000015
+    },
+    {
+      "text": "The next idea was around September 2025,",
+      "start": 232.68,
+      "duration": 3.5999999999999943
+    },
+    {
+      "text": "we called it BITS Evolve.",
+      "start": 236.28,
+      "duration": 2.319999999999993
+    },
+    {
+      "text": "It's a closed loop evolutionary optimization",
+      "start": 238.6,
+      "duration": 2.1999999999999886
+    },
+    {
+      "text": "harness inspired by AlphaEvolve from DeepMind.",
+      "start": 240.79999999999998,
+      "duration": 4.360000000000014
+    },
+    {
+      "text": "The idea is that you let parts of code",
+      "start": 245.16,
+      "duration": 2.8799999999999955
+    },
+    {
+      "text": "improve themselves on a narrow controlled hardness.",
+      "start": 248.04,
+      "duration": 3.5999999999999943
+    },
+    {
+      "text": "I think we've seen some announcements today",
+      "start": 251.64,
+      "duration": 1.6400000000000148
+    },
+    {
+      "text": "at the keynote about dreaming and various loops.",
+      "start": 253.28,
+      "duration": 3.4399999999999693
+    },
+    {
+      "text": "So this was us trying in September 2025.",
+      "start": 256.71999999999997,
+      "duration": 3.9600000000000364
+    },
+    {
+      "text": "It's an ensemble or a council of models, big and small,",
+      "start": 260.68,
+      "duration": 4.079999999999984
+    },
+    {
+      "text": "and they generate variants of code, whatever you designate,",
+      "start": 264.76,
+      "duration": 3.2799999999999727
+    },
+    {
+      "text": "you want them to improve.",
+      "start": 268.03999999999996,
+      "duration": 1.240000000000009
+    },
+    {
+      "text": "In our case, it's heart functions blocks of code.",
+      "start": 269.28,
+      "duration": 3.5600000000000023
+    },
+    {
+      "text": "And then you have a cascade that you see",
+      "start": 272.84,
+      "duration": 1.8000000000000114
+    },
+    {
+      "text": "on the right-hand side of the screen",
+      "start": 274.64,
+      "duration": 1.6399999999999864
+    },
+    {
+      "text": "with benchmarks, tests, and production observability",
+      "start": 276.28,
+      "duration": 4.079999999999984
+    },
+    {
+      "text": "decide what survives.",
+      "start": 280.35999999999996,
+      "duration": 1.3600000000000136
+    },
+    {
+      "text": "It's like natural selection.",
+      "start": 281.71999999999997,
+      "duration": 2.7200000000000273
+    },
+    {
+      "text": "So this was the first glimpse for me",
+      "start": 284.44,
+      "duration": 2.67999999999995
+    },
+    {
+      "text": "that parts of software, maybe, could be cultivated,",
+      "start": 287.11999999999995,
+      "duration": 3.7600000000000477
+    },
+    {
+      "text": "like living organisms, like plants, or microbes,",
+      "start": 290.88,
+      "duration": 4.67999999999995
+    },
+    {
+      "text": "and growing through variation with feedback and adaptation.",
+      "start": 295.55999999999995,
+      "duration": 4.28000000000003
+    },
+    {
+      "text": "However, the insight was that this kind of evolution",
+      "start": 299.84,
+      "duration": 3.5600000000000023
+    },
+    {
+      "text": "is only as good as the environment it adapts within.",
+      "start": 303.4,
+      "duration": 4.639999999999986
+    },
+    {
+      "text": "If you have bad benchmarks, they produce bad evolutions.",
+      "start": 308.03999999999996,
+      "duration": 3.6000000000000227
+    },
+    {
+      "text": "Weak observability, your optimizations are shallow.",
+      "start": 311.64,
+      "duration": 5.1200000000000045
+    },
+    {
+      "text": "So then, during this period of leap",
+      "start": 316.76,
+      "duration": 2.079999999999984
+    },
+    {
+      "text": "or the exponential that started, we were building",
+      "start": 318.84,
+      "duration": 2.920000000000016
+    },
+    {
+      "text": "whole distributed systems with CloudCode.",
+      "start": 321.76,
+      "duration": 3.1200000000000045
+    },
+    {
+      "text": "I mentioned the Opus 45 inflection point, where",
+      "start": 324.88,
+      "duration": 2.599999999999966
+    },
+    {
+      "text": "I raised my ambition.",
+      "start": 327.47999999999996,
+      "duration": 2.1200000000000045
+    },
+    {
+      "text": "It wasn't like certain.",
+      "start": 329.59999999999997,
+      "duration": 1.1200000000000045
+    },
+    {
+      "text": "I didn't wake up one day and then started",
+      "start": 330.71999999999997,
+      "duration": 2.2800000000000296
+    },
+    {
+      "text": "trusting Cloud with whole systems or even my databases.",
+      "start": 333.0,
+      "duration": 3.160000000000025
+    },
+    {
+      "text": "We have a lot of them.",
+      "start": 336.16,
+      "duration": 2.4399999999999977
+    },
+    {
+      "text": "It happened progressively.",
+      "start": 338.6,
+      "duration": 1.6399999999999864
+    },
+    {
+      "text": "Like I tried harder tasks than larger subsystems,",
+      "start": 340.24,
+      "duration": 3.0399999999999636
+    },
+    {
+      "text": "failed a lot, learned a lot through a lot of experiments,",
+      "start": 343.28,
+      "duration": 3.0400000000000205
+    },
+    {
+      "text": "and then started seeing successes around this period.",
+      "start": 346.32,
+      "duration": 3.840000000000032
+    },
+    {
+      "text": "So what we decided to be more ambitious,",
+      "start": 350.16,
+      "duration": 3.599999999999966
+    },
+    {
+      "text": "could we build something as big as Kafka?",
+      "start": 353.76,
+      "duration": 3.5600000000000023
+    },
+    {
+      "text": "Sure of hands, if you've heard of Kafka.",
+      "start": 357.32,
+      "duration": 2.6399999999999864
+    },
+    {
+      "text": "OK, more hands now.",
+      "start": 359.96,
+      "duration": 2.0
+    },
+    {
+      "text": "So Kafka is a streaming service.",
+      "start": 361.96,
+      "duration": 2.0400000000000205
+    },
+    {
+      "text": "So we kind of attempted, OK, can we build this from scratch?",
+      "start": 364.0,
+      "duration": 3.159999999999968
+    },
+    {
+      "text": "It's like repeating the same playbook",
+      "start": 367.15999999999997,
+      "duration": 2.3600000000000136
+    },
+    {
+      "text": "that we had for courier.",
+      "start": 369.52,
+      "duration": 1.079999999999984
+    },
+    {
+      "text": "It's a queuing system, pretty close, same rigor.",
+      "start": 370.59999999999997,
+      "duration": 3.0
+    },
+    {
+      "text": "So you will see the cascade on the right-hand side of this slide.",
+      "start": 373.59999999999997,
+      "duration": 5.720000000000027
+    },
+    {
+      "text": "But CloudCode doing most of the construction",
+      "start": 379.32,
+      "duration": 2.680000000000007
+    },
+    {
+      "text": "with one human building it.",
+      "start": 382.0,
+      "duration": 3.8799999999999955
+    },
+    {
+      "text": "In a few days, toward this belief,",
+      "start": 385.88,
+      "duration": 2.4399999999999977
+    },
+    {
+      "text": "we had a full functional Kafka comparable system working.",
+      "start": 388.32,
+      "duration": 5.160000000000025
+    },
+    {
+      "text": "And we called it Helix.",
+      "start": 393.48,
+      "duration": 1.6399999999999864
+    },
+    {
+      "text": "So the source code methodology and the details are all linked",
+      "start": 395.12,
+      "duration": 3.0399999999999636
+    },
+    {
+      "text": "in this post.",
+      "start": 398.15999999999997,
+      "duration": 0.8000000000000114
+    },
+    {
+      "text": "Feel free to check them out later.",
+      "start": 398.96,
+      "duration": 3.0400000000000205
+    },
+    {
+      "text": "But taking Helix to production now",
+      "start": 402.0,
+      "duration": 1.5199999999999818
+    },
+    {
+      "text": "requires building mileage and that has been challenging for us.",
+      "start": 403.52,
+      "duration": 5.800000000000011
+    },
+    {
+      "text": "So the next natural move for us was,",
+      "start": 409.32,
+      "duration": 2.920000000000016
+    },
+    {
+      "text": "I spoke about bits evolve earlier, could bits evolve",
+      "start": 412.24,
+      "duration": 3.759999999999991
+    },
+    {
+      "text": "parts of Helix the same way it evolved hot functions.",
+      "start": 416.44,
+      "duration": 3.3600000000000136
+    },
+    {
+      "text": "The ambition was like two big bricks from small functions",
+      "start": 419.8,
+      "duration": 2.1200000000000045
+    },
+    {
+      "text": "to like, can the whole component evolve?",
+      "start": 421.92,
+      "duration": 3.240000000000009
+    },
+    {
+      "text": "Can it provide the mileage we needed so we could get to production?",
+      "start": 425.16,
+      "duration": 3.4399999999999977
+    },
+    {
+      "text": "The answer was not quite.",
+      "start": 428.6,
+      "duration": 2.759999999999991
+    },
+    {
+      "text": "The surface area was too large.",
+      "start": 431.36,
+      "duration": 2.2799999999999727
+    },
+    {
+      "text": "Even with the verification cascade that I showed you",
+      "start": 433.64,
+      "duration": 2.1999999999999886
+    },
+    {
+      "text": "in the previous slide, quite rigorous,",
+      "start": 435.84,
+      "duration": 2.5200000000000387
+    },
+    {
+      "text": "there were too many places where the human had to interpret",
+      "start": 438.36,
+      "duration": 3.2799999999999727
+    },
+    {
+      "text": "and correct.",
+      "start": 441.64,
+      "duration": 1.0
+    },
+    {
+      "text": "It's too multi-turned, too interactive.",
+      "start": 442.64,
+      "duration": 3.0400000000000205
+    },
+    {
+      "text": "So you're like, okay, can we look for a narrower surface?",
+      "start": 445.68,
+      "duration": 3.6000000000000227
+    },
+    {
+      "text": "Can we dial back the ambition a little bit?",
+      "start": 449.28000000000003,
+      "duration": 2.839999999999975
+    },
+    {
+      "text": "So this post was about that.",
+      "start": 452.12,
+      "duration": 2.1200000000000045
+    },
+    {
+      "text": "So we chose our metrics aggregation server.",
+      "start": 454.24,
+      "duration": 3.1200000000000045
+    },
+    {
+      "text": "We are data docs, we have lots of metrics.",
+      "start": 458.56,
+      "duration": 2.6399999999999864
+    },
+    {
+      "text": "Could we improve the materialization logic life?",
+      "start": 461.2,
+      "duration": 3.6000000000000227
+    },
+    {
+      "text": "Not offline, like what we did with bits evolve before?",
+      "start": 464.8,
+      "duration": 2.920000000000016
+    },
+    {
+      "text": "Can we optimize them for customer",
+      "start": 467.72,
+      "duration": 2.599999999999966
+    },
+    {
+      "text": "with a proof carrying path around the change?",
+      "start": 470.32,
+      "duration": 3.160000000000025
+    },
+    {
+      "text": "So a human doesn't have to review every candidate",
+      "start": 473.48,
+      "duration": 3.6000000000000227
+    },
+    {
+      "text": "that is being generated.",
+      "start": 477.08000000000004,
+      "duration": 1.759999999999991
+    },
+    {
+      "text": "So if you look at the flow across these four projects,",
+      "start": 482.08000000000004,
+      "duration": 3.319999999999993
+    },
+    {
+      "text": "if you observe the pattern,",
+      "start": 485.40000000000003,
+      "duration": 1.919999999999959
+    },
+    {
+      "text": "each project exposed the bottleneck for the next.",
+      "start": 487.32,
+      "duration": 3.0
+    },
+    {
+      "text": "There were many talks and comments today",
+      "start": 490.32,
+      "duration": 2.680000000000007
+    },
+    {
+      "text": "about the bottleneck being moved.",
+      "start": 493.0,
+      "duration": 1.759999999999991
+    },
+    {
+      "text": "So with Corrier, the bottleneck was construction",
+      "start": 496.08000000000004,
+      "duration": 2.7199999999999704
+    },
+    {
+      "text": "with humans building systems through careful design,",
+      "start": 498.8,
+      "duration": 2.480000000000018
+    },
+    {
+      "text": "modeling and verification.",
+      "start": 501.28000000000003,
+      "duration": 1.9599999999999795
+    },
+    {
+      "text": "It took us one year to build Corrier.",
+      "start": 503.24,
+      "duration": 2.680000000000007
+    },
+    {
+      "text": "And then if you compare it, it took like three days",
+      "start": 505.92,
+      "duration": 2.759999999999991
+    },
+    {
+      "text": "to build Kafka, in like what, 12 months.",
+      "start": 508.68,
+      "duration": 3.400000000000034
+    },
+    {
+      "text": "So with bits evolve, the bottleneck moved to the feedback loop.",
+      "start": 513.08,
+      "duration": 3.8799999999999955
+    },
+    {
+      "text": "Like the model produces variation,",
+      "start": 516.96,
+      "duration": 2.159999999999968
+    },
+    {
+      "text": "but the harness decides what survives.",
+      "start": 519.12,
+      "duration": 2.3600000000000136
+    },
+    {
+      "text": "And with Helix, the Kafka system that we built,",
+      "start": 521.48,
+      "duration": 2.3999999999999773
+    },
+    {
+      "text": "the bottleneck moved again,",
+      "start": 523.88,
+      "duration": 2.159999999999968
+    },
+    {
+      "text": "where agents could build large parts of the system.",
+      "start": 526.04,
+      "duration": 2.840000000000032
+    },
+    {
+      "text": "So we have seen it.",
+      "start": 528.88,
+      "duration": 0.9600000000000364
+    },
+    {
+      "text": "But then the human have to coordinate,",
+      "start": 530.84,
+      "duration": 2.6000000000000227
+    },
+    {
+      "text": "to ship the work to production through tools",
+      "start": 533.44,
+      "duration": 3.0399999999999636
+    },
+    {
+      "text": "and mechanisms built for humans.",
+      "start": 536.48,
+      "duration": 2.8799999999999955
+    },
+    {
+      "text": "So that's the Amdus law that Dario was talking about",
+      "start": 539.36,
+      "duration": 3.9600000000000364
+    },
+    {
+      "text": "earlier today.",
+      "start": 543.32,
+      "duration": 0.8400000000000318
+    },
+    {
+      "text": "So that's the jump we are making,",
+      "start": 545.4,
+      "duration": 1.7200000000000273
+    },
+    {
+      "text": "if you look at this slide at the center,",
+      "start": 547.12,
+      "duration": 2.0400000000000773
+    },
+    {
+      "text": "from mechanization to industrialization.",
+      "start": 549.1600000000001,
+      "duration": 3.1200000000000045
+    },
+    {
+      "text": "So mechanization means agents are doing more of the work now.",
+      "start": 552.2800000000001,
+      "duration": 3.759999999999991
+    },
+    {
+      "text": "An industrialization, if you were to borrow the metaphor,",
+      "start": 556.0400000000001,
+      "duration": 3.1200000000000045
+    },
+    {
+      "text": "and that's why I kind of introduced machine tools,",
+      "start": 559.16,
+      "duration": 2.32000000000005
+    },
+    {
+      "text": "means work becomes repeatable,",
+      "start": 561.48,
+      "duration": 2.67999999999995
+    },
+    {
+      "text": "verifiable, controllable, and scalable.",
+      "start": 564.16,
+      "duration": 3.3600000000000136
+    },
+    {
+      "text": "So the idea of a machine tool is,",
+      "start": 568.88,
+      "duration": 2.7999999999999545
+    },
+    {
+      "text": "I know it sounds cool,",
+      "start": 571.68,
+      "duration": 1.6399999999999864
+    },
+    {
+      "text": "but why do we need them now for agent build software?",
+      "start": 573.3199999999999,
+      "duration": 4.080000000000041
+    },
+    {
+      "text": "Or in these for just lunar modules to land?",
+      "start": 577.4,
+      "duration": 3.240000000000009
+    },
+    {
+      "text": "Because of the complexity and the ambiguity growing, right?",
+      "start": 582.24,
+      "duration": 5.0
+    },
+    {
+      "text": "So each time we are trying to increase our ambition levels,",
+      "start": 588.08,
+      "duration": 5.0
+    },
+    {
+      "text": "started from targeted changes on existing systems.",
+      "start": 593.08,
+      "duration": 3.3999999999999773
+    },
+    {
+      "text": "In the last four months, about 90% of data",
+      "start": 596.48,
+      "duration": 2.840000000000032
+    },
+    {
+      "text": "dog used AI coding tools for production code.",
+      "start": 599.32,
+      "duration": 2.919999999999959
+    },
+    {
+      "text": "That's roughly 3000 engineers.",
+      "start": 602.24,
+      "duration": 1.7200000000000273
+    },
+    {
+      "text": "And cloud code drove at least two thirds of that.",
+      "start": 604.92,
+      "duration": 2.7200000000000273
+    },
+    {
+      "text": "And most of the work as I described about Helix",
+      "start": 608.8,
+      "duration": 2.4400000000000546
+    },
+    {
+      "text": "was still single human driving,",
+      "start": 611.24,
+      "duration": 1.67999999999995
+    },
+    {
+      "text": "like one engineer steering one or more agent sessions.",
+      "start": 612.92,
+      "duration": 3.1200000000000045
+    },
+    {
+      "text": "And the work was moving across this map,",
+      "start": 617.24,
+      "duration": 2.2000000000000455
+    },
+    {
+      "text": "more complex to generate on one axis,",
+      "start": 620.44,
+      "duration": 2.3599999999999
+    },
+    {
+      "text": "and more ambiguous to verify on the other axis.",
+      "start": 622.8,
+      "duration": 2.800000000000068
+    },
+    {
+      "text": "Here are a few concrete examples.",
+      "start": 627.64,
+      "duration": 2.32000000000005
+    },
+    {
+      "text": "I'm not going to enumerate all of these,",
+      "start": 629.96,
+      "duration": 1.9599999999999227
+    },
+    {
+      "text": "but feel free to take a picture if useful.",
+      "start": 631.92,
+      "duration": 2.400000000000091
+    },
+    {
+      "text": "And if any of these resonate with you,",
+      "start": 634.32,
+      "duration": 2.439999999999941
+    },
+    {
+      "text": "I'm happy to chat about more afterward a later on.",
+      "start": 636.76,
+      "duration": 3.32000000000005
+    },
+    {
+      "text": "But the main point I want to underline here is that",
+      "start": 640.08,
+      "duration": 2.3600000000000136
+    },
+    {
+      "text": "these are generating personalized flows",
+      "start": 643.4,
+      "duration": 2.480000000000018
+    },
+    {
+      "text": "in our software development lifecycle,",
+      "start": 645.88,
+      "duration": 2.5599999999999454
+    },
+    {
+      "text": "because one human could do a lot more than what they were used",
+      "start": 648.4399999999999,
+      "duration": 4.080000000000041
+    },
+    {
+      "text": "to do before.",
+      "start": 652.52,
+      "duration": 0.8400000000000318
+    },
+    {
+      "text": "So for engineers in the software delivery",
+      "start": 655.28,
+      "duration": 3.2000000000000455
+    },
+    {
+      "text": "world, a lifecycle I was talking about,",
+      "start": 658.48,
+      "duration": 2.6000000000000227
+    },
+    {
+      "text": "if I were to use the word flow,",
+      "start": 661.08,
+      "duration": 1.599999999999909
+    },
+    {
+      "text": "it used to mean direct relationship",
+      "start": 663.56,
+      "duration": 1.9200000000000728
+    },
+    {
+      "text": "between intent and code.",
+      "start": 665.48,
+      "duration": 1.4800000000000182
+    },
+    {
+      "text": "You understood the problem, you wrote the code,",
+      "start": 668.16,
+      "duration": 2.6000000000000227
+    },
+    {
+      "text": "you tested it, you reviewed it, you shipped it,",
+      "start": 670.76,
+      "duration": 2.759999999999991
+    },
+    {
+      "text": "you operated it, you repeated again",
+      "start": 673.52,
+      "duration": 1.6800000000000637
+    },
+    {
+      "text": "over and over again, but with agents,",
+      "start": 675.2,
+      "duration": 3.2000000000000455
+    },
+    {
+      "text": "that abstraction level is changing rapidly.",
+      "start": 678.4000000000001,
+      "duration": 2.4799999999999045
+    },
+    {
+      "text": "I haven't seen code, I mean, I haven't seen code in a while,",
+      "start": 680.88,
+      "duration": 3.6800000000000637
+    },
+    {
+      "text": "I've made my piece with it because I've been a manager for a while,",
+      "start": 684.5600000000001,
+      "duration": 3.240000000000009
+    },
+    {
+      "text": "but many people, like they're still trying to go through",
+      "start": 687.8000000000001,
+      "duration": 2.5599999999999454
+    },
+    {
+      "text": "their seven stages of grief of not seeing code",
+      "start": 690.36,
+      "duration": 2.9600000000000364
+    },
+    {
+      "text": "on a day-to-day basis.",
+      "start": 693.32,
+      "duration": 2.0
+    },
+    {
+      "text": "So you're no longer writing the code,",
+      "start": 695.32,
+      "duration": 1.4399999999999409
+    },
+    {
+      "text": "you're shaping the work, you're deciding what the agent should see.",
+      "start": 696.76,
+      "duration": 3.2000000000000455
+    },
+    {
+      "text": "We saw the key notes today, like outcomes, right?",
+      "start": 699.96,
+      "duration": 2.6800000000000637
+    },
+    {
+      "text": "What tools should it have?",
+      "start": 702.6400000000001,
+      "duration": 1.3199999999999363
+    },
+    {
+      "text": "What success means?",
+      "start": 704.0400000000001,
+      "duration": 1.3999999999999773
+    },
+    {
+      "text": "How failure should be detected?",
+      "start": 705.44,
+      "duration": 2.0
+    },
+    {
+      "text": "All of this is powerful, it's like everyone's promoted three levels up",
+      "start": 707.44,
+      "duration": 3.840000000000032
+    },
+    {
+      "text": "into management chain, which they weren't signed up for,",
+      "start": 711.2800000000001,
+      "duration": 3.3199999999999363
+    },
+    {
+      "text": "engineers, right?",
+      "start": 714.6,
+      "duration": 1.8400000000000318
+    },
+    {
+      "text": "Because it's a huge leap, and it's also disorienting,",
+      "start": 716.44,
+      "duration": 3.1200000000000045
+    },
+    {
+      "text": "it's like you pushed against gravity very fast,",
+      "start": 719.5600000000001,
+      "duration": 3.7999999999999545
+    },
+    {
+      "text": "it can feel sickening, right?",
+      "start": 723.36,
+      "duration": 1.4400000000000546
+    },
+    {
+      "text": "We haven't acclimated to this altitude of working,",
+      "start": 725.9200000000001,
+      "duration": 3.1200000000000045
+    },
+    {
+      "text": "specifically engineers who love looking at code.",
+      "start": 729.0400000000001,
+      "duration": 2.7999999999999545
+    },
+    {
+      "text": "So before this jump in moral capabilities,",
+      "start": 732.84,
+      "duration": 3.3600000000000136
+    },
+    {
+      "text": "the human team was the factory.",
+      "start": 736.2,
+      "duration": 2.519999999999982
+    },
+    {
+      "text": "Tools were designed around human attention, our judgment,",
+      "start": 739.72,
+      "duration": 3.480000000000018
+    },
+    {
+      "text": "and the operational memory of what's actually happening in production",
+      "start": 743.2,
+      "duration": 4.199999999999932
+    },
+    {
+      "text": "is in this human organization, our collective brains, our minds.",
+      "start": 747.4,
+      "duration": 5.800000000000068
+    },
+    {
+      "text": "Connecting back to career, like I said, only 12 months ago,",
+      "start": 754.6800000000001,
+      "duration": 3.6000000000000227
+    },
+    {
+      "text": "this was the world we were in, and only four months ago,",
+      "start": 758.2800000000001,
+      "duration": 3.3599999999999
+    },
+    {
+      "text": "it continued and started to change.",
+      "start": 762.3199999999999,
+      "duration": 2.0
+    },
+    {
+      "text": "And that's the inflection point with Cloud Code on Opus 45.",
+      "start": 765.52,
+      "duration": 3.4400000000000546
+    },
+    {
+      "text": "We are starting to see one lead human coordinate multiple interactive",
+      "start": 770.56,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "sessions, I've seen like many screenshots of like parallel sessions,",
+      "start": 775.04,
+      "duration": 4.2000000000000455
+    },
+    {
+      "text": "like cranking out stuff, it's disorienting for me to personally watch.",
+      "start": 779.24,
+      "duration": 3.8799999999999955
+    },
+    {
+      "text": "Three, four, five agents working on different parts.",
+      "start": 784.4399999999999,
+      "duration": 2.6000000000000227
+    },
+    {
+      "text": "I heard Jared today saying he's doing 10 things at a time,",
+      "start": 787.04,
+      "duration": 2.800000000000068
+    },
+    {
+      "text": "like the stuff she was showing was only 10% of his whatever time being spent.",
+      "start": 789.84,
+      "duration": 3.9600000000000364
+    },
+    {
+      "text": "So these tools were still human shaped.",
+      "start": 795.32,
+      "duration": 1.6399999999999864
+    },
+    {
+      "text": "The agents for two orders of magnitude faster,",
+      "start": 798.0,
+      "duration": 2.6000000000000227
+    },
+    {
+      "text": "and this tool chain is in belt for their speed.",
+      "start": 800.6,
+      "duration": 3.32000000000005
+    },
+    {
+      "text": "So what happened is the human became the bridge between agent execution",
+      "start": 804.76,
+      "duration": 3.8799999999999955
+    },
+    {
+      "text": "and the human shaped systems.",
+      "start": 808.64,
+      "duration": 1.4800000000000182
+    },
+    {
+      "text": "And now all these operational knowledge,",
+      "start": 811.1600000000001,
+      "duration": 2.1200000000000045
+    },
+    {
+      "text": "like you wake up at night, something broken, it's just in that person's head.",
+      "start": 814.36,
+      "duration": 4.360000000000014
+    },
+    {
+      "text": "And probably in some markdown files that agents work down and in between them.",
+      "start": 819.72,
+      "duration": 4.360000000000014
+    },
+    {
+      "text": "So that for the amplified with cloud managed agents, right?",
+      "start": 826.84,
+      "duration": 3.6000000000000227
+    },
+    {
+      "text": "So agents are doing a lot more background work.",
+      "start": 830.8000000000001,
+      "duration": 2.199999999999932
+    },
+    {
+      "text": "Right, it's compute.",
+      "start": 834.48,
+      "duration": 0.8400000000000318
+    },
+    {
+      "text": "And they start taking judgment bearing roles.",
+      "start": 837.08,
+      "duration": 2.0399999999999636
+    },
+    {
+      "text": "Meaning they are not just following your instructions anymore,",
+      "start": 840.5600000000001,
+      "duration": 1.8399999999999181
+    },
+    {
+      "text": "they're making their own decisions.",
+      "start": 842.4,
+      "duration": 1.4400000000000546
+    },
+    {
+      "text": "And they're running longer for hours, sometimes overnight,",
+      "start": 844.6,
+      "duration": 3.4400000000000546
+    },
+    {
+      "text": "sometimes for days.",
+      "start": 848.1999999999999,
+      "duration": 0.8400000000000318
+    },
+    {
+      "text": "I don't know the longest task, someone like benchmark 20 hours, 28 hours.",
+      "start": 849.92,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "So they construct their own tools in these sessions, the right drone code.",
+      "start": 855.8,
+      "duration": 3.4400000000000546
+    },
+    {
+      "text": "And the mismatch is still there, like each agent invents its own tools,",
+      "start": 860.68,
+      "duration": 3.560000000000059
+    },
+    {
+      "text": "its own glue, its own conventions.",
+      "start": 864.56,
+      "duration": 2.32000000000005
+    },
+    {
+      "text": "And that system becomes really hard to share an operate.",
+      "start": 867.9599999999999,
+      "duration": 3.32000000000005
+    },
+    {
+      "text": "You can see the blur between what the agent sessions produced as like intermediate tools",
+      "start": 871.28,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "and what is your product doing like your code.",
+      "start": 877.76,
+      "duration": 1.9600000000000364
+    },
+    {
+      "text": "You get a lot of output fast.",
+      "start": 881.88,
+      "duration": 1.3999999999999773
+    },
+    {
+      "text": "A lot of it is useful, but some of it can look like false progress.",
+      "start": 884.24,
+      "duration": 3.5599999999999454
+    },
+    {
+      "text": "And most of the tool construction that only makes sense in that local session.",
+      "start": 888.3199999999999,
+      "duration": 3.160000000000082
+    },
+    {
+      "text": "And you start to see that blur.",
+      "start": 892.88,
+      "duration": 1.2000000000000455
+    },
+    {
+      "text": "So this is where I felt we need something more structural.",
+      "start": 895.6,
+      "duration": 3.67999999999995
+    },
+    {
+      "text": "If agents are going to build and operate large parts of our systems of a databases,",
+      "start": 900.04,
+      "duration": 4.8799999999999955
+    },
+    {
+      "text": "which are mission critical, they need the equivalent of this machine tool concept",
+      "start": 905.4399999999999,
+      "duration": 3.6399999999999864
+    },
+    {
+      "text": "that I'm trying to introduce.",
+      "start": 909.52,
+      "duration": 1.5599999999999454
+    },
+    {
+      "text": "So temper is a machine tool.",
+      "start": 912.04,
+      "duration": 2.3600000000000136
+    },
+    {
+      "text": "The idea is instead of agent inventing disconnect tools for every local need,",
+      "start": 915.8,
+      "duration": 4.919999999999959
+    },
+    {
+      "text": "it produces precise specifications of the intent on problem domain.",
+      "start": 921.1999999999999,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "It is a machine tool in the same sense that a jig or a CNC machine,",
+      "start": 927.4799999999999,
+      "duration": 4.000000000000114
+    },
+    {
+      "text": "have you seen some of those computer aided hot machines where you give them specifications",
+      "start": 931.48,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "of what your screw threading needs to be, what this needs to be,",
+      "start": 936.2,
+      "duration": 3.3999999999999773
+    },
+    {
+      "text": "this is extremely repeatable.",
+      "start": 939.6,
+      "duration": 1.1200000000000045
+    },
+    {
+      "text": "You can run them and you can build aircrafts and things like that with them.",
+      "start": 940.72,
+      "duration": 2.6000000000000227
+    },
+    {
+      "text": "So in this case, the agent does not improvise the final mechanism each time.",
+      "start": 944.72,
+      "duration": 3.6399999999999864
+    },
+    {
+      "text": "It produces the precise description and it rates with temper or a temper like mechanism",
+      "start": 948.48,
+      "duration": 6.720000000000027
+    },
+    {
+      "text": "to make something work first.",
+      "start": 955.6800000000001,
+      "duration": 1.5199999999999818
+    },
+    {
+      "text": "And then later turn that into something repeatable, checkable and reusable.",
+      "start": 957.52,
+      "duration": 3.6000000000000227
+    },
+    {
+      "text": "So you could actually build a software factory around your code base.",
+      "start": 961.64,
+      "duration": 3.560000000000059
+    },
+    {
+      "text": "So that's the concept of a dark factory.",
+      "start": 970.6,
+      "duration": 3.2799999999999727
+    },
+    {
+      "text": "Simon Wilson of Simon Wilson dot net.",
+      "start": 975.28,
+      "duration": 2.759999999999991
+    },
+    {
+      "text": "Pretty amazing blog.",
+      "start": 979.4,
+      "duration": 0.9600000000000364
+    },
+    {
+      "text": "I think he is one of the most influential AI voices right now in teaching how to work",
+      "start": 980.36,
+      "duration": 4.1200000000000045
+    },
+    {
+      "text": "with agents and build software has been popularizing this phrase called dark factory.",
+      "start": 984.48,
+      "duration": 5.32000000000005
+    },
+    {
+      "text": "I think it's a pretty good encapsulation of a software process where the agents keep working",
+      "start": 990.68,
+      "duration": 5.560000000000059
+    },
+    {
+      "text": "without the humans on the virtual factory floor.",
+      "start": 996.24,
+      "duration": 2.3199999999999363
+    },
+    {
+      "text": "You can turn off the lights.",
+      "start": 999.24,
+      "duration": 1.0799999999999272
+    },
+    {
+      "text": "So the human role now becomes like designing the factory and the constraints and the outcomes",
+      "start": 1002.24,
+      "duration": 4.079999999999927
+    },
+    {
+      "text": "and the verification loop.",
+      "start": 1006.4799999999999,
+      "duration": 1.1600000000000819
+    },
+    {
+      "text": "So this thing can run for hours and days and weeks, producing what you wanted to produce.",
+      "start": 1007.8,
+      "duration": 5.600000000000023
+    },
+    {
+      "text": "So something like temper can fill in this role of a machine tool to build such factories.",
+      "start": 1014.52,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "Let's look at a dark factory concretely with helix as a target.",
+      "start": 1020.76,
+      "duration": 5.559999999999945
+    },
+    {
+      "text": "What I shared about helix.",
+      "start": 1027.0,
+      "duration": 1.3199999999999363
+    },
+    {
+      "text": "It's a Kafka like streaming service.",
+      "start": 1029.2,
+      "duration": 2.0
+    },
+    {
+      "text": "It is probably one of the five expensive services we are running at data.",
+      "start": 1032.8,
+      "duration": 4.0
+    },
+    {
+      "text": "Like Kafka.",
+      "start": 1036.8,
+      "duration": 1.0
+    },
+    {
+      "text": "So we have been shadowing our production workloads with helix.",
+      "start": 1037.8,
+      "duration": 2.7999999999999545
+    },
+    {
+      "text": "In some cases, we actually believe it can be materially cheaper than our current production solution.",
+      "start": 1040.6,
+      "duration": 5.2000000000000455
+    },
+    {
+      "text": "Can you believe it?",
+      "start": 1046.2,
+      "duration": 0.599999999999909
+    },
+    {
+      "text": "We took, it took like a week to build it and we started shadowing it and we saw like two to five",
+      "start": 1046.8,
+      "duration": 5.559999999999945
+    },
+    {
+      "text": "X opportunities that it can be cheaper.",
+      "start": 1052.36,
+      "duration": 1.759999999999991
+    },
+    {
+      "text": "But getting from this promising state to production still takes to work on the mileage.",
+      "start": 1055.08,
+      "duration": 7.519999999999982
+    },
+    {
+      "text": "This system needs to earn that it can run and multiple people can operate it, not just",
+      "start": 1062.6,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "the person who built it.",
+      "start": 1067.56,
+      "duration": 0.8399999999999181
+    },
+    {
+      "text": "So we created a bunch of synthetic workloads that models our production shapes.",
+      "start": 1070.0,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "And we constructed a factory.",
+      "start": 1076.6,
+      "duration": 2.160000000000082
+    },
+    {
+      "text": "So software factory for helix uses temper in three distinct ways.",
+      "start": 1079.8799999999999,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "First, as an agent control plan to cloud managed agents,",
+      "start": 1084.52,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "where the sessions, roles, work use and operational life cycle are more precisely managed.",
+      "start": 1090.12,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "Second, as a way for agents to build their own tools with small temper apps,",
+      "start": 1096.44,
+      "duration": 4.879999999999882
+    },
+    {
+      "text": "bridging the STLC tooling, like get CI deployment.",
+      "start": 1102.12,
+      "duration": 3.6800000000000637
+    },
+    {
+      "text": "And third, as a helix control API, the interface that and the life cycle surface around the helix data",
+      "start": 1107.08,
+      "duration": 7.2000000000000455
+    },
+    {
+      "text": "plan to exercise this workload. So that was a surprise to me.",
+      "start": 1114.28,
+      "duration": 5.680000000000064
+    },
+    {
+      "text": "The surprise was it started to feel more general than agent infrastructure.",
+      "start": 1122.28,
+      "duration": 5.119999999999891
+    },
+    {
+      "text": "A lot of software, if you squint closely, is just control logic around database,",
+      "start": 1127.64,
+      "duration": 7.119999999999891
+    },
+    {
+      "text": "APIs around state, policies around mutation, life cycle transitions,",
+      "start": 1134.76,
+      "duration": 5.440000000000055
+    },
+    {
+      "text": "integrations with external systems.",
+      "start": 1141.48,
+      "duration": 1.5199999999999818
+    },
+    {
+      "text": "So temper could be this universal in a sense that it can be applied to any software that has",
+      "start": 1144.0400000000002,
+      "duration": 6.0
+    },
+    {
+      "text": "this shape I described. Before I go deeper into how temper works, you might be wondering at this",
+      "start": 1150.0400000000002,
+      "duration": 6.399999999999864
+    },
+    {
+      "text": "point, why is this different from asking cloud code to build a crud app like in TypeScript or Python?",
+      "start": 1156.44,
+      "duration": 6.160000000000082
+    },
+    {
+      "text": "Cloud can do that very well. We have seen like lots of PRs and lots of code going.",
+      "start": 1163.64,
+      "duration": 3.9199999999998454
+    },
+    {
+      "text": "However, in normal crud apps, the control logic is spread across routes, database constraints,",
+      "start": 1168.2,
+      "duration": 6.160000000000082
+    },
+    {
+      "text": "service code, background jobs and documentation. It may all have good tests and coverage,",
+      "start": 1174.3600000000001,
+      "duration": 6.0
+    },
+    {
+      "text": "but the operational model, which is generally a state machine shaped, is mostly implicit in the",
+      "start": 1180.3600000000001,
+      "duration": 5.919999999999845
+    },
+    {
+      "text": "code base. So the idea is temper makes that state machine explicit. This isn't particularly novel.",
+      "start": 1186.28,
+      "duration": 7.519999999999982
+    },
+    {
+      "text": "We had this with runtimes like Erlang, Erlang OTP for decades, actor runtimes, and more recently with",
+      "start": 1194.76,
+      "duration": 7.2000000000000455
+    },
+    {
+      "text": "workflow engines and durable execution runtimes like temporal. They all have like popularized this",
+      "start": 1201.96,
+      "duration": 5.3599999999999
+    },
+    {
+      "text": "precise runtimes so you can like run in municipal applications. So let's look at some temper",
+      "start": 1207.32,
+      "duration": 6.6400000000001
+    },
+    {
+      "text": "internals to understand. On the build path for temper, it asks for this operational domain I'm",
+      "start": 1213.96,
+      "duration": 9.599999999999909
+    },
+    {
+      "text": "describing about the model, what you want in the form of a blueprint. Like what are the states",
+      "start": 1223.56,
+      "duration": 4.880000000000109
+    },
+    {
+      "text": "which transitions are legal? Who can request them? What effects are allowed? What invariance must hold?",
+      "start": 1229.16,
+      "duration": 8.240000000000009
+    },
+    {
+      "text": "What happens if a tool call fails? So the agent will often iterate and arrive at this blueprint",
+      "start": 1238.2800000000002,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "or multiple turns. Think of it like it's its own plan mode to arrive instead of arriving at a",
+      "start": 1245.16,
+      "duration": 6.0
+    },
+    {
+      "text": "markdown file of some description. It could arrive at this precise declarative artifacts.",
+      "start": 1251.16,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "And then you have a compiler equivalent like temper, verify it, and it can hard deploy into a runtime.",
+      "start": 1258.2,
+      "duration": 7.039999999999964
+    },
+    {
+      "text": "There are other runtimes who does this like Erlang Beam does that if you have heard of it. Anybody heard of",
+      "start": 1265.4,
+      "duration": 6.639999999999873
+    },
+    {
+      "text": "Erlang Beam? There you go. So the runt path feels the same as any other crud shaped API. You wouldn't",
+      "start": 1272.04,
+      "duration": 7.2000000000000455
+    },
+    {
+      "text": "notice the difference. It's important to note that the agent is not generating arbitrary application",
+      "start": 1279.24,
+      "duration": 6.160000000000082
+    },
+    {
+      "text": "code directly. We have raised the abstraction. It's generating a structured description that",
+      "start": 1285.4,
+      "duration": 6.959999999999809
+    },
+    {
+      "text": "compiles into our entimation. The compilation step is outside the Erlang. It's same like you write",
+      "start": 1292.36,
+      "duration": 6.0
+    },
+    {
+      "text": "Rust code and you give it to Rust compiler. So temper turns this blueprint into something called",
+      "start": 1298.36,
+      "duration": 7.519999999999982
+    },
+    {
+      "text": "formal state transitions. It's very common in functional programming and actor runtimes if you",
+      "start": 1305.8799999999999,
+      "duration": 7.360000000000127
+    },
+    {
+      "text": "have used them. This is the most important technical detail. Formal here doesn't mean every possible",
+      "start": 1313.24,
+      "duration": 6.879999999999882
+    },
+    {
+      "text": "property is proved. It isn't theoretical. It means the basic shape of the application is",
+      "start": 1320.12,
+      "duration": 6.0
+    },
+    {
+      "text": "represented as a precise transition system. And when you have that, it is a much better reasoning",
+      "start": 1326.12,
+      "duration": 6.160000000000082
+    },
+    {
+      "text": "for both humans and agents than arbitrary code.",
+      "start": 1333.08,
+      "duration": 3.839999999999918
+    },
+    {
+      "text": "Pardon my completely brutalist design of this slide with no syntax highlighting. But that's",
+      "start": 1340.9199999999998,
+      "duration": 7.039999999999964
+    },
+    {
+      "text": "agent-red in spec. For a helix rollout, that spec looks like this.",
+      "start": 1348.44,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "State's actions and triggers. I actually got an idea this morning when I saw the announcement on",
+      "start": 1354.04,
+      "duration": 5.920000000000073
+    },
+    {
+      "text": "cloud-managed triggers. Maybe this could be just a pass-through. You could declare a trigger here",
+      "start": 1361.72,
+      "duration": 6.160000000000082
+    },
+    {
+      "text": "and then have cloud run them. But the idea is you define your state's actions and triggers,",
+      "start": 1367.88,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "or the agent does it, cloud does it. And in this case, like, at the deployment description,",
+      "start": 1373.72,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "start rolling is only valid when planned or entity moves to rolling and that triggers a side effect",
+      "start": 1379.24,
+      "duration": 5.920000000000073
+    },
+    {
+      "text": "like going and patching the Kubernetes stateful set, which is not important. And then call back",
+      "start": 1385.16,
+      "duration": 6.0
+    },
+    {
+      "text": "that comes back whether to mark the progress or fail. What temper does, so that artifact is",
+      "start": 1391.16,
+      "duration": 7.920000000000073
+    },
+    {
+      "text": "declarative. So what temper does, it takes this and generates that spec into this transition table,",
+      "start": 1399.08,
+      "duration": 5.119999999999891
+    },
+    {
+      "text": "a concept where the critical control logic is data-like. It is not just spaghetti,",
+      "start": 1404.9199999999998,
+      "duration": 7.040000000000191
+    },
+    {
+      "text": "imperatively encoded in code. It's just data-like that's interchangeable, uncheckable,",
+      "start": 1413.72,
+      "duration": 5.3599999999999
+    },
+    {
+      "text": "and it is not hidden in any improvised chain of service methods. This is easier for agents to work",
+      "start": 1420.12,
+      "duration": 5.920000000000073
+    },
+    {
+      "text": "with. And they can change this dynamically with safety. That's the promise, right? I have seen",
+      "start": 1426.04,
+      "duration": 7.599999999999909
+    },
+    {
+      "text": "people like writing, oraling scripts and hard deploying into beam. I think that's a pretty creative",
+      "start": 1433.6399999999999,
+      "duration": 7.040000000000191
+    },
+    {
+      "text": "way of using run times that are extremely hardened over higher-surance systems for agents to work with.",
+      "start": 1440.68,
+      "duration": 7.599999999999909
+    },
+    {
+      "text": "So in this case, if a rollout needs a new state or a rollback path, the agent can make a targeted",
+      "start": 1449.72,
+      "duration": 5.3599999999999
+    },
+    {
+      "text": "spec change and it can heart-reload it. So the iteration speed is even fast. You don't have to go",
+      "start": 1455.08,
+      "duration": 4.6400000000001
+    },
+    {
+      "text": "through C.I. and deploy and everything. When you're leaving agents overnight, I think they can come",
+      "start": 1459.72,
+      "duration": 4.7199999999998
+    },
+    {
+      "text": "up with some pretty good progress overnight without compromising on CFTPR reviews and code reviews,",
+      "start": 1464.4399999999998,
+      "duration": 7.120000000000118
+    },
+    {
+      "text": "and things like that. And we have policy gates. Because the transition table is data-like,",
+      "start": 1471.56,
+      "duration": 6.319999999999936
+    },
+    {
+      "text": "temporary evaluates the state transitions and the policy decisions together,",
+      "start": 1477.88,
+      "duration": 6.559999999999945
+    },
+    {
+      "text": "such as who can mutate a deployment rollout, which actions can an operator agent,",
+      "start": 1485.8000000000002,
+      "duration": 5.679999999999836
+    },
+    {
+      "text": "like the team of agents that are working on the dark factory, you can say this operator agents",
+      "start": 1491.48,
+      "duration": 5.2800000000002
+    },
+    {
+      "text": "can only do so much, or these actions are forbidden for a builder agent. And you can ask,",
+      "start": 1496.7600000000002,
+      "duration": 7.759999999999991
+    },
+    {
+      "text": "or you can specify independently as a human, can a completed rollout be rolled again,",
+      "start": 1504.6,
+      "duration": 5.600000000000136
+    },
+    {
+      "text": "or can fail tool result, continue on its rollout path, etc.",
+      "start": 1510.2,
+      "duration": 2.9600000000000364
+    },
+    {
+      "text": "And then we have the side effects, an effect system, also very popular in typed run times,",
+      "start": 1515.8799999999999,
+      "duration": 5.680000000000064
+    },
+    {
+      "text": "like TypeScript. Effects are deliberately small typed operations here in temple. Keeping",
+      "start": 1521.56,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "them small prevents the state machine from becoming a backdoor for auditory application behavior.",
+      "start": 1528.04,
+      "duration": 4.400000000000091
+    },
+    {
+      "text": "But if you need arbitrary application behavior, you could package them as",
+      "start": 1532.68,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "wasm modules, familiar with wasm, okay, a few hands. So this is where arbitrary code generated",
+      "start": 1538.44,
+      "duration": 8.6400000000001
+    },
+    {
+      "text": "by an alarm can leave. It's a very narrow place. So what that means is it makes trouble shooting",
+      "start": 1547.0800000000002,
+      "duration": 8.319999999999936
+    },
+    {
+      "text": "easier. And the last building block for temple is the verifier. Verifier is, verification is",
+      "start": 1555.4,
+      "duration": 9.920000000000073
+    },
+    {
+      "text": "basically the bottleneck right now for pretty much everything we've seen so many announcements and",
+      "start": 1565.3200000000002,
+      "duration": 4.559999999999945
+    },
+    {
+      "text": "discussions around it. So in this in temple, the verifier is a gate before the transition table is",
+      "start": 1569.88,
+      "duration": 6.160000000000082
+    },
+    {
+      "text": "loaded into the run times. So that's what allows it to say this is safe, you can put this and load",
+      "start": 1576.0400000000002,
+      "duration": 5.039999999999964
+    },
+    {
+      "text": "it live. And it is multiple levels like a Swiss cheese pattern. Not all levels need to find",
+      "start": 1581.08,
+      "duration": 6.960000000000036
+    },
+    {
+      "text": "everything exhaustively. The agent will clot is generally very good at making judgment calls.",
+      "start": 1588.04,
+      "duration": 6.879999999999882
+    },
+    {
+      "text": "Do I need to run all levels or just some levels which same like it uses its compiler output?",
+      "start": 1594.9199999999998,
+      "duration": 5.8400000000001455
+    },
+    {
+      "text": "Like level one checks the algebra of the automation. Level two, model checks the reachable state graph.",
+      "start": 1600.76,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "Can any path reach a bad state and level three runs schedules, injects, falls, do invariance survive,",
+      "start": 1607.48,
+      "duration": 6.079999999999927
+    },
+    {
+      "text": "timing failure, conditions and etc. And level four uses property tests which I highly encourage",
+      "start": 1614.2,
+      "duration": 6.720000000000027
+    },
+    {
+      "text": "that we have to start learning this mechanism of randomized testing with action sequences.",
+      "start": 1620.92,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "All of this isn't exhaustive on day one. Every discovery gap compounds the verifier.",
+      "start": 1627.8799999999999,
+      "duration": 5.360000000000127
+    },
+    {
+      "text": "I also heard Boris mentioning the compounding effect of like you find tests and you keep",
+      "start": 1633.24,
+      "duration": 6.400000000000091
+    },
+    {
+      "text": "block fixing the gaps. A missing condition revealed in production or simulation can get added to",
+      "start": 1639.64,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "the model or the test suite. And it gets compounds. So where is all this going? I don't know, I mean,",
+      "start": 1645.4,
+      "duration": 9.3599999999999
+    },
+    {
+      "text": "I can't predict much about where this could go. But the idea is if each artifact of",
+      "start": 1654.76,
+      "duration": 7.360000000000127
+    },
+    {
+      "text": "temper app or a bundle is concise, very few lines fits in your head. I spend a lot of time",
+      "start": 1662.12,
+      "duration": 5.3599999999999
+    },
+    {
+      "text": "running machine critical infrastructure for data. Walken up at night like thousands of times",
+      "start": 1667.4799999999998,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "past three or four years. You won't be able to keep your complex machine critical logic in your",
+      "start": 1672.1999999999998,
+      "duration": 6.720000000000027
+    },
+    {
+      "text": "head when you want to operate it. For a complex business domain like banking or financial systems,",
+      "start": 1678.9199999999998,
+      "duration": 4.880000000000109
+    },
+    {
+      "text": "you still should be able to encode your business logic this way. Something a human can read.",
+      "start": 1684.36,
+      "duration": 4.319999999999936
+    },
+    {
+      "text": "If the generated artifact is thousands of lines of tangled code, we are back to where we started.",
+      "start": 1688.68,
+      "duration": 5.680000000000064
+    },
+    {
+      "text": "And I don't know entirely yet that an LLM can just completely review and then sign off on it.",
+      "start": 1694.3600000000001,
+      "duration": 6.399999999999864
+    },
+    {
+      "text": "If it's just a few small artifacts with explicit roles when both humans and agents can modify the",
+      "start": 1700.76,
+      "duration": 6.560000000000173
+    },
+    {
+      "text": "system without disturbing everything around it, I still feel like this is just good systems",
+      "start": 1707.3200000000002,
+      "duration": 6.0
+    },
+    {
+      "text": "and generating anyways. And higher, sure and software like aviation and financial systems have",
+      "start": 1713.3200000000002,
+      "duration": 4.479999999999791
+    },
+    {
+      "text": "been built this way for decades. However, the cost of such rigor with humans was too high",
+      "start": 1717.8,
+      "duration": 6.880000000000109
+    },
+    {
+      "text": "for general software until now. Agents are changing their calculus. Going back to my manufacturing",
+      "start": 1724.68,
+      "duration": 6.399999999999864
+    },
+    {
+      "text": "metaphor, the win was not that one artisan could build a brilliant machine. The win was that a machine",
+      "start": 1731.08,
+      "duration": 7.440000000000055
+    },
+    {
+      "text": "built with machine tools made pots composable and inspectable and replaceable that we could build",
+      "start": 1738.52,
+      "duration": 6.079999999999927
+    },
+    {
+      "text": "larger machines. And my claim is that for software, agent builds software, we need such kind of",
+      "start": 1744.6,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "rigor for us to scale from here on if you were to really build databases and put them in production.",
+      "start": 1751.08,
+      "duration": 4.319999999999936
+    },
+    {
+      "text": "I learned where I started. If agents can build software autonomously inside factories",
+      "start": 1757.1599999999999,
+      "duration": 5.039999999999964
+    },
+    {
+      "text": "with such discipline and rigor, maybe, maybe, we don't need to stop at dark factories.",
+      "start": 1763.0,
+      "duration": 6.399999999999864
+    },
+    {
+      "text": "I don't know, there is a word dark in there, it kind of sounds sad. So the whole software",
+      "start": 1770.3600000000001,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "built this way can feel like an organism that we can grow, cultivate and evolve through feedback,",
+      "start": 1774.8400000000001,
+      "duration": 7.2000000000000455
+    },
+    {
+      "text": "selection and adaptation. And it looks like, I don't know, agriculture or a directed evolution where",
+      "start": 1782.0400000000002,
+      "duration": 7.199999999999818
+    },
+    {
+      "text": "you choose the direction in which your software needs to go. You can choose Kafka to be a queue",
+      "start": 1789.24,
+      "duration": 4.320000000000164
+    },
+    {
+      "text": "because there are more customers using it as a fee for queue versus no, we need more buffers.",
+      "start": 1793.5600000000002,
+      "duration": 4.559999999999945
+    },
+    {
+      "text": "We don't need all these brokers. Or maybe just dreaming, we have dreams now in cloud.",
+      "start": 1798.12,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "That's all I have. Thank you so much for listening.",
+      "start": 1804.6,
+      "duration": 9.440000000000055
+    }
+  ]
+}

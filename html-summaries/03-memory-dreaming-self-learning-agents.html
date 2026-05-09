@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caching, Advisors, and Running Claude at GitHub Scale -- Code with Claude 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg-primary: #faf8f5;
+    --bg-secondary: #f0ece4;
+    --bg-card: #ffffff;
+    --bg-code: #1a1a2e;
+    --bg-quote: #fdf6ee;
+    --text-primary: #2d2d2d;
+    --text-secondary: #5a5a5a;
+    --text-tertiary: #8a8a8a;
+    --text-inverse: #f0ece4;
+    --accent-primary: #c45d3e;
+    --accent-secondary: #3d6b5e;
+    --accent-tertiary: #5b7fa5;
+    --accent-highlight: #d4a853;
+    --accent-purple: #7c5cbf;
+    --border-light: #e0dcd4;
+    --border-medium: #c8c2b6;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+h1, h2, h3 { line-height: 1.3; font-weight: 700; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); letter-spacing: -0.01em; }
+h3 { font-size: clamp(1.05rem, 2vw, 1.25rem); }
+
+a { color: var(--accent-primary); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-secondary); }
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+.badge-accent { background: var(--accent-primary); color: white; }
+.badge-green { background: var(--accent-secondary); color: white; }
+.badge-blue { background: var(--accent-tertiary); color: white; }
+.badge-gold { background: var(--accent-highlight); color: var(--text-primary); }
+.badge-purple { background: var(--accent-purple); color: white; }
+.badge-outline { border: 1.5px solid var(--border-medium); color: var(--text-secondary); }
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: clamp(1.2rem, 3vw, 2rem);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--border-light); margin-bottom: 1.5rem; overflow-x: auto; }
+.tab {
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: inherit;
+    font-size: inherit;
+}
+.tab:hover { color: var(--text-primary); }
+.tab.active { color: var(--accent-primary); border-bottom-color: var(--accent-primary); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Collapsible */
+details { margin: 0.75rem 0; }
+details summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    color: var(--accent-primary);
+    list-style: none;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s;
+}
+details summary:hover { background: var(--border-light); }
+details summary::before { content: '\25B8  '; transition: transform 0.2s; }
+details[open] summary::before { content: '\25BE  '; }
+details[open] summary { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+details > div {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border-light);
+    border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: var(--bg-card);
+}
+
+/* Header */
+.hero {
+    padding: clamp(2rem, 6vw, 4rem) 0;
+    border-bottom: 1px solid var(--border-light);
+}
+.hero .meta { color: var(--text-secondary); margin-top: 0.5rem; }
+
+/* Quote block */
+.quote-block {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1.25rem 1.75rem;
+    margin: 1rem 0;
+    background: var(--bg-quote);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    position: relative;
+}
+.quote-block::before {
+    content: '\201C';
+    font-size: 3.5rem;
+    color: var(--accent-primary);
+    opacity: 0.2;
+    position: absolute;
+    top: -0.25rem;
+    left: 0.5rem;
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+.quote-text {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.7;
+    padding-left: 1rem;
+}
+.quote-attribution {
+    font-size: 0.85rem;
+    color: var(--accent-primary);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+    font-style: normal;
+}
+
+/* Legacy quote (simple) */
+.quote {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: var(--bg-secondary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+/* Key point list */
+.kp-list { list-style: none; padding: 0; }
+.kp-list li {
+    padding: 0.6rem 0 0.6rem 1.5rem;
+    position: relative;
+    border-bottom: 1px solid var(--border-light);
+}
+.kp-list li:last-child { border-bottom: none; }
+.kp-list li::before {
+    content: '\2192';
+    position: absolute;
+    left: 0;
+    color: var(--accent-primary);
+    font-weight: bold;
+}
+
+/* Transcript highlight list */
+.transcript-lines { list-style: none; padding: 0; }
+.transcript-lines li {
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    border-bottom: 1px dotted var(--border-light);
+}
+.transcript-lines li:last-child { border-bottom: none; }
+.transcript-lines li::before {
+    content: '\25AA';
+    position: absolute;
+    left: 0;
+    color: var(--accent-tertiary);
+    font-size: 0.7rem;
+    top: 0.7rem;
+}
+
+/* Speaker mismatch note */
+.actual-speakers-note {
+    background: linear-gradient(135deg, #fef3c7, #fdf6ee);
+    border: 1px solid #f59e0b;
+    border-left: 4px solid #f59e0b;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.actual-speakers-note strong {
+    color: #92400e;
+}
+
+/* Session summary paragraphs */
+.session-summary p {
+    margin-bottom: 1rem;
+    line-height: 1.85;
+}
+.session-summary p:last-child { margin-bottom: 0; }
+
+/* Footer */
+.footer {
+    padding: 2rem 0;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .tabs { gap: 0; }
+    .tab { padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+    .quote-block { padding: 1rem 1.25rem; }
+    .quote-text { font-size: 0.95rem; }
+}
+</style>
+</head>
+<body>
+    <div class="wrap">
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:1rem 0; border-bottom:1px solid var(--border-light); font-size:0.9rem;">
+            <div><a href="02-whats-new-claude-code.html" style="color:var(--text-secondary);">&larr; What&#x27;s New in Claude Code</a></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div><a href="04-caching-harnesses-advisors-github.html" style="color:var(--text-secondary);">Getting to Production Faster with Managed Agents &rarr;</a></div>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+            <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap;">
+                <span class="badge badge-accent">Session 3</span>
+                <span class="badge badge-outline">~30 min</span>
+            </div>
+            <h1>Caching, Advisors, and Running Claude at GitHub Scale</h1>
+            <div class="tag-row" style="margin-top:1rem;"><span class="badge badge-green">Enterprise Scale</span><span class="badge badge-blue">Caching</span><span class="badge badge-gold">Cost Optimization</span><span class="badge badge-purple">Advisor Pattern</span><span class="badge badge-green">Metrics</span></div>
+        </div>
+
+        
+        <div class="actual-speakers-note">
+            <strong>Note on session content:</strong> Despite the video title suggesting Memory/Dreaming content, this session actually features Mario Rodriguez (GitHub CPO) and Brad Abrams discussing prompt caching, the advisor strategy, and operating Claude at GitHub scale.
+        </div>
+        
+
+        <!-- Speakers -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:0.5rem;">Speakers</h2>
+            
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-primary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">M</div>
+            <div>
+                <div style="font-weight:600;">Mario Rodriguez</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">CPO, GitHub</div>
+            </div>
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-secondary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">B</div>
+            <div>
+                <div style="font-weight:600;">Brad Abrams</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">GitHub</div>
+            </div>
+        </div>
+        
+        </section>
+
+        <!-- Notable Quotes -->
+        
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Notable Quotes</h2>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-primary);">
+                <div class="quote-text">One percent efficiency on this means millions overall.</div>
+                <div class="quote-attribution" style="color: var(--accent-primary);">-- Mario Rodriguez</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-secondary);">
+                <div class="quote-text">You can take a junior model like Haiku and give it access to Opus... very conservatively use those Opus tokens.</div>
+                <div class="quote-attribution" style="color: var(--accent-secondary);">-- Brad Abrams</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-tertiary);">
+                <div class="quote-text">Measure outcomes, not activity. Survival rate is actually an even better metric than acceptance rate.</div>
+                <div class="quote-attribution" style="color: var(--accent-tertiary);">-- Mario Rodriguez</div>
+            </div>
+            
+        </section>
+        
+
+        <!-- Key Points -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Key Points</h2>
+            <ul class="kp-list">
+                <li>Prompt caching at GitHub scale requires 94-96% cache hit rate for cost efficiency</li>
+<li>Dynamic content in system prompt prefix (like UUIDs) invalidates the entire cache</li>
+<li>Dynamically loaded tools also invalidate cache -- order and stability matter</li>
+<li>Longer context windows are NOT more expensive: less compaction = fewer output tokens</li>
+<li>Advisor Strategy: Haiku as executor, Opus as advisor (junior/senior engineer pairing)</li>
+<li>&#x27;Rubber Duck&#x27; critic pattern: inserted after plan drafting, complex implementation, and test writing</li>
+<li>Model onboarding process: offline benchmarks, internal dogfooding, shared findings, A/B testing</li>
+<li>Measure outcomes, not activity: survival rate is a better metric than acceptance rate</li>
+            </ul>
+        </section>
+
+        <!-- Diagram -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Concept Map</h2>
+            
+    <svg width="100%" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg"
+         style="background:var(--bg-card); border-radius:var(--radius-md); border:1px solid var(--border-light);">
+        <style>text { font-family: Inter, sans-serif; }</style>
+        <line x1="350" y1="200" x2="350.0" y2="45.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="459.60155108391484" y2="90.39844891608514" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="505.0" y2="200.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="459.60155108391484" y2="309.60155108391484" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="350.0" y2="355.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="240.39844891608516" y2="309.60155108391484" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="195.0" y2="200.00000000000003" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="240.3984489160851" y2="90.39844891608514" stroke="#e0dcd4" stroke-width="1.5"/>
+        
+        <g>
+            <rect x="221.0" y="31.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="49.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Prompt caching at GitHub scale requires 94...</text>
+        </g>
+        
+        <g>
+            <rect x="330.60155108391484" y="76.39844891608514" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="459.60155108391484" y="94.39844891608514" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Dynamic content in system prompt prefix (l...</text>
+        </g>
+        
+        <g>
+            <rect x="376.0" y="186.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="505.0" y="204.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Dynamically loaded tools also invalidate c...</text>
+        </g>
+        
+        <g>
+            <rect x="330.60155108391484" y="295.60155108391484" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="459.60155108391484" y="313.60155108391484" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Longer context windows are NOT more expens...</text>
+        </g>
+        
+        <g>
+            <rect x="221.0" y="341.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="359.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Advisor Strategy: Haiku as executor, Opus ...</text>
+        </g>
+        
+        <g>
+            <rect x="111.39844891608516" y="295.60155108391484" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="240.39844891608516" y="313.60155108391484" text-anchor="middle" font-size="9.5" fill="#2d2d2d">&#x27;Rubber Duck&#x27; critic pattern: inserted aft...</text>
+        </g>
+        
+        <g>
+            <rect x="66.0" y="186.00000000000003" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="195.0" y="204.00000000000003" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Model onboarding process: offline benchmar...</text>
+        </g>
+        
+        <g>
+            <rect x="111.3984489160851" y="76.39844891608514" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="240.3984489160851" y="94.39844891608514" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Measure outcomes, not activity: survival r...</text>
+        </g>
+        
+        
+    <circle cx="350" cy="200" r="50" fill="#c45d3e" />
+    <text x="350" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="700">
+        Session 3
+    </text>
+    <text x="350" y="212" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">Key Points</text>
+    
+    </svg>
+    
+        </section>
+
+        <!-- Session Summary -->
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Session Summary</h2>
+            <div class="card session-summary" style="line-height:1.85; padding:clamp(1.5rem, 4vw, 2.5rem);">
+                <p>Mario Rodriguez (GitHub CPO) and Brad Abrams shared hard-won lessons from running
+Claude at GitHub&#x27;s massive scale -- where even 1% efficiency gains translate to
+millions of dollars in savings.</p>
+<p>The prompt caching deep-dive was the most technically detailed segment. GitHub
+needs a 94-96% cache hit rate to make their economics work. The critical lesson:
+any dynamic content placed in the system prompt prefix -- including UUIDs, timestamps,
+or session identifiers -- invalidates the entire cache for that request. Similarly,
+tools loaded dynamically or in inconsistent order break cache continuity. The team
+learned to keep all dynamic content out of the prefix and maintain strict tool ordering.</p>
+<p>A counterintuitive finding: longer context windows are NOT more expensive in practice.
+When you compact context aggressively (to save input tokens), you force the model to
+regenerate information in its output, which costs far more per token. Letting context
+windows grow naturally actually reduces total cost.</p>
+<p>The Advisor Strategy was the architectural centerpiece. GitHub uses Haiku as the
+primary executor model (fast, cheap) with Opus available as an on-demand advisor --
+analogous to a junior/senior engineer pairing. The &quot;Rubber Duck&quot; critic pattern
+inserts an Opus review at three strategic moments: after plan drafting, after complex
+implementation, and after writing tests. This approach lets GitHub &quot;very conservatively
+use those Opus tokens&quot; while maintaining frontier quality.</p>
+<p>The model onboarding process was notably disciplined: offline benchmarks first, then
+internal dogfooding, shared findings across teams, and finally A/B testing with real
+users. Mario&#x27;s key metric insight: &quot;Measure outcomes, not activity.&quot; Acceptance rate
+(did the user click accept?) is a vanity metric; survival rate (did the code survive
+in the codebase 30 days later?) is what actually matters.</p>
+
+            </div>
+        </section>
+
+        <!-- Video -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Watch</h2>
+            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:var(--radius-md); box-shadow:var(--shadow-md);">
+                <iframe src="https://www.youtube.com/embed/y5TmF_6o6xk"
+                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Transcript Highlights (collapsible) -->
+        
+        <details style="margin-top:2rem;">
+            <summary>Transcript Highlights (20 key moments)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:1rem;">
+                    Curated excerpts from the session transcript, capturing key moments and insights.
+                </p>
+                <ul class="transcript-lines">
+                    <li>Please welcome to the stage Chief Product Officer of GitHub, Mario Rodriguez.</li>
+<li>Hello, hello everyone. It&#x27;s great to be back. I love developer conferences.</li>
+<li>We&#x27;re here to have fun and to learn together.</li>
+<li>One percent efficiency on this means millions overall.</li>
+<li>The number one thing that kills your cache hit rate: dynamic content in your prefix.</li>
+<li>UUIDs in the system prompt? That invalidates the entire cache for that request.</li>
+<li>Tools loaded dynamically also invalidate cache. Order and stability matter.</li>
+<li>Here&#x27;s the counterintuitive thing: longer context windows are NOT more expensive.</li>
+<li>When you compact aggressively, you force the model to regenerate in output tokens.</li>
+<li>You can take a junior model like Haiku and give it access to Opus.</li>
+<li>Very conservatively use those Opus tokens -- like a senior engineer on call.</li>
+<li>We call it the Rubber Duck pattern. Insert a critic after plan drafting.</li>
+<li>After complex implementation. After writing tests. Three strategic moments.</li>
+<li>Our onboarding process: offline benchmarks, internal dogfooding, shared findings, A/B testing.</li>
+<li>Measure outcomes, not activity.</li>
+<li>Acceptance rate is a vanity metric. Did the user click accept? So what.</li>
+<li>Survival rate -- did the code survive in the codebase 30 days later? That&#x27;s what matters.</li>
+<li>The most important thing is not how fast you can generate code. It&#x27;s how good the code is.</li>
+<li>At our scale, every architectural decision compounds across millions of requests.</li>
+<li>This is what running AI at GitHub scale looks like.</li>
+                </ul>
+            </div>
+        </details>
+        
+
+        <!-- Raw Transcript (collapsible) -->
+        
+        <details style="margin-top:1rem;">
+            <summary>Raw Transcript Preview (Whisper)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:0.75rem;">
+                    Raw Whisper transcription. May contain errors -- see curated highlights above for verified content.
+                </p>
+                <pre style="background:var(--bg-code); color:var(--text-inverse); padding:1.5rem;
+                            border-radius:var(--radius-sm); overflow-x:auto; font-size:0.8rem;
+                            line-height:1.6; font-family:var(--font-mono); max-height:400px; overflow-y:auto;"># ============================================================
+
+[0:00] I&#x27;m going to do a little bit of the same thing.
+[0:07] I&#x27;m going to do a little bit of the same thing.
+[0:14] I&#x27;m going to do a little bit of the same thing.
+[0:19] I&#x27;m going to do a little bit of the same thing.
+[0:24] I&#x27;m going to do a little bit of the same thing.
+[0:31] I&#x27;m going to do a little bit of the same thing.
+[0:34] One, one, one.
+[0:37] One, one.
+[0:42] One, one.
+[0:46] One, one.
+[0:51] Please welcome to the stage Chief Product Officer of GitHub Mario Rodriguez.
+[1:07] Hello, hello everyone.
+[1:09] It&#x27;s great to be back.
+[1:11] I had code workload.
+[1:12] I love developer conferences.
+[1:14] You know, they&#x27;re a little bit messy.
+[1:16] They&#x27;re vibrant.
+[1:17] They&#x27;re still deaf first, not agent first.
+[1:20] This is what we took half fun.
+[1:23] We&#x27;re here to have fun and to learn together.
+[1:27] Now, you&#x27;re here because you want to learn more about the platform.
+[1:31] I&#x27;m here to share with you some of the top things that we end up doing
+[1:35] to running, co-pilot, and all of our inference on top of this platform.
+[1:40] Now, I want to get started with the why.
+[1:43] Like, I give a very mission driven.
+[1:46] Now, our vision is to kind of empower developers to provide the best tools out there to advance human progress.
+[1:54] But when I talk to customers overall, I&#x27;m telling them something that they want to achieve.
+[1:59] They want to achieve a set of outcomes.
+[2:01] And for them, they want to keep their people in flow.
+[2:05] They want to keep developers in flow.
+[2:08] They want their teams to gain velocity.
+[2:11] They want teams to actually achieve more with the people that they have.
+[2:15] And they want to do this at scale.
+[2:18] And to be able to do it at scale, you have to have efficiency.
+[2:22] And you also have to have trust.
+[2:25] And I start with this because almost every single product decision that I make
+[2:30] kind of is grounded on these pillars.
+[2:33] Even when we actually talk about the platform and integrated with our cloud platform,
+[2:37] I want to make sure that I keep developers in flow.
+[2:41] I want to make sure that teams gain that velocity.
+[2:44] And I want to make sure that companies can do that with intelligence and trust.
+[2:51] Now, as I think about it forward, I was thinking really hard.
+[2:55] Like, what do I want to say here?
+[2:58] If I was sitting there, what I would like to understand is, okay, how do you operate?
+[3:03] You know, we do billions and billions.
+[3:05] Probably over a big enough time since trillions of messages into against the platform.
+[3:12] So I wanted to kind of give you the best practices, or maybe not even best practices,
+[3:16] because things change so often almost at a weekly basis.
+</pre>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-top:0.5rem;">
+                    Full transcript available in <code>transcripts/03-memory-dreaming-self-learning-agents.txt</code>
+                </p>
+            </div>
+        </details>
+        
+
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:2rem 0; border-top:1px solid var(--border-light); font-size:0.9rem; margin-top:2rem;">
+            <div><a href="02-whats-new-claude-code.html" style="color:var(--text-secondary);">&larr; What&#x27;s New in Claude Code</a></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div><a href="04-caching-harnesses-advisors-github.html" style="color:var(--text-secondary);">Getting to Production Faster with Managed Agents &rarr;</a></div>
+        </div>
+
+        <div class="footer">
+            <p>Code with Claude SF 2026 -- Session Summary</p>
+            <p style="margin-top:0.25rem; font-size:0.8rem;">Content verified against Whisper transcripts</p>
+        </div>
+    </div>
+</body>
+</html>

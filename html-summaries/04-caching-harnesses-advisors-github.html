@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting to Production Faster with Managed Agents -- Code with Claude 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg-primary: #faf8f5;
+    --bg-secondary: #f0ece4;
+    --bg-card: #ffffff;
+    --bg-code: #1a1a2e;
+    --bg-quote: #fdf6ee;
+    --text-primary: #2d2d2d;
+    --text-secondary: #5a5a5a;
+    --text-tertiary: #8a8a8a;
+    --text-inverse: #f0ece4;
+    --accent-primary: #c45d3e;
+    --accent-secondary: #3d6b5e;
+    --accent-tertiary: #5b7fa5;
+    --accent-highlight: #d4a853;
+    --accent-purple: #7c5cbf;
+    --border-light: #e0dcd4;
+    --border-medium: #c8c2b6;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+h1, h2, h3 { line-height: 1.3; font-weight: 700; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); letter-spacing: -0.01em; }
+h3 { font-size: clamp(1.05rem, 2vw, 1.25rem); }
+
+a { color: var(--accent-primary); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-secondary); }
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+.badge-accent { background: var(--accent-primary); color: white; }
+.badge-green { background: var(--accent-secondary); color: white; }
+.badge-blue { background: var(--accent-tertiary); color: white; }
+.badge-gold { background: var(--accent-highlight); color: var(--text-primary); }
+.badge-purple { background: var(--accent-purple); color: white; }
+.badge-outline { border: 1.5px solid var(--border-medium); color: var(--text-secondary); }
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: clamp(1.2rem, 3vw, 2rem);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--border-light); margin-bottom: 1.5rem; overflow-x: auto; }
+.tab {
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: inherit;
+    font-size: inherit;
+}
+.tab:hover { color: var(--text-primary); }
+.tab.active { color: var(--accent-primary); border-bottom-color: var(--accent-primary); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Collapsible */
+details { margin: 0.75rem 0; }
+details summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    color: var(--accent-primary);
+    list-style: none;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s;
+}
+details summary:hover { background: var(--border-light); }
+details summary::before { content: '\25B8  '; transition: transform 0.2s; }
+details[open] summary::before { content: '\25BE  '; }
+details[open] summary { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+details > div {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border-light);
+    border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: var(--bg-card);
+}
+
+/* Header */
+.hero {
+    padding: clamp(2rem, 6vw, 4rem) 0;
+    border-bottom: 1px solid var(--border-light);
+}
+.hero .meta { color: var(--text-secondary); margin-top: 0.5rem; }
+
+/* Quote block */
+.quote-block {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1.25rem 1.75rem;
+    margin: 1rem 0;
+    background: var(--bg-quote);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    position: relative;
+}
+.quote-block::before {
+    content: '\201C';
+    font-size: 3.5rem;
+    color: var(--accent-primary);
+    opacity: 0.2;
+    position: absolute;
+    top: -0.25rem;
+    left: 0.5rem;
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+.quote-text {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.7;
+    padding-left: 1rem;
+}
+.quote-attribution {
+    font-size: 0.85rem;
+    color: var(--accent-primary);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+    font-style: normal;
+}
+
+/* Legacy quote (simple) */
+.quote {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: var(--bg-secondary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+/* Key point list */
+.kp-list { list-style: none; padding: 0; }
+.kp-list li {
+    padding: 0.6rem 0 0.6rem 1.5rem;
+    position: relative;
+    border-bottom: 1px solid var(--border-light);
+}
+.kp-list li:last-child { border-bottom: none; }
+.kp-list li::before {
+    content: '\2192';
+    position: absolute;
+    left: 0;
+    color: var(--accent-primary);
+    font-weight: bold;
+}
+
+/* Transcript highlight list */
+.transcript-lines { list-style: none; padding: 0; }
+.transcript-lines li {
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    border-bottom: 1px dotted var(--border-light);
+}
+.transcript-lines li:last-child { border-bottom: none; }
+.transcript-lines li::before {
+    content: '\25AA';
+    position: absolute;
+    left: 0;
+    color: var(--accent-tertiary);
+    font-size: 0.7rem;
+    top: 0.7rem;
+}
+
+/* Speaker mismatch note */
+.actual-speakers-note {
+    background: linear-gradient(135deg, #fef3c7, #fdf6ee);
+    border: 1px solid #f59e0b;
+    border-left: 4px solid #f59e0b;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.actual-speakers-note strong {
+    color: #92400e;
+}
+
+/* Session summary paragraphs */
+.session-summary p {
+    margin-bottom: 1rem;
+    line-height: 1.85;
+}
+.session-summary p:last-child { margin-bottom: 0; }
+
+/* Footer */
+.footer {
+    padding: 2rem 0;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .tabs { gap: 0; }
+    .tab { padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+    .quote-block { padding: 1rem 1.25rem; }
+    .quote-text { font-size: 0.95rem; }
+}
+</style>
+</head>
+<body>
+    <div class="wrap">
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:1rem 0; border-bottom:1px solid var(--border-light); font-size:0.9rem;">
+            <div><a href="03-memory-dreaming-self-learning-agents.html" style="color:var(--text-secondary);">&larr; Caching, Advisors, and Running Claude at GitHub Scale</a></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div><a href="05-expanding-toolkit.html" style="color:var(--text-secondary);">A Conversation with Dario &amp; Daniela Amodei &rarr;</a></div>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+            <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap;">
+                <span class="badge badge-accent">Session 4</span>
+                <span class="badge badge-outline">~30 min</span>
+            </div>
+            <h1>Getting to Production Faster with Managed Agents</h1>
+            <div class="tag-row" style="margin-top:1rem;"><span class="badge badge-green">Managed Agents</span><span class="badge badge-blue">Infrastructure</span><span class="badge badge-gold">Multi-agent</span><span class="badge badge-purple">Outcomes</span><span class="badge badge-green">Observability</span></div>
+        </div>
+
+        
+        <div class="actual-speakers-note">
+            <strong>Note on session content:</strong> Despite the video title referencing GitHub caching/advisors, this session actually features Jess Yan and Lance Martin presenting Claude Managed Agents infrastructure, with Pascal&#x27;s demo and the &#x27;AGI-pilled CEO dashboard&#x27;.
+        </div>
+        
+
+        <!-- Speakers -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:0.5rem;">Speakers</h2>
+            
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-primary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">J</div>
+            <div>
+                <div style="font-weight:600;">Jess Yan</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Product, Anthropic</div>
+            </div>
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-secondary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">L</div>
+            <div>
+                <div style="font-weight:600;">Lance Martin</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Product, Anthropic</div>
+            </div>
+        </div>
+        
+        </section>
+
+        <!-- Notable Quotes -->
+        
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Notable Quotes</h2>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-primary);">
+                <div class="quote-text">We found that developers were seriously struggling. One in three with context management.</div>
+                <div class="quote-attribution" style="color: var(--accent-primary);">-- Jess Yan</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-secondary);">
+                <div class="quote-text">What would the AGI-pilled CEO have at his disposal?</div>
+                <div class="quote-attribution" style="color: var(--accent-secondary);">-- Lance Martin</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-tertiary);">
+                <div class="quote-text">These two things work together really nicely -- an inner loop using outcomes with managed agents, and an outer loop with Cloud Code.</div>
+                <div class="quote-attribution" style="color: var(--accent-tertiary);">-- Lance Martin</div>
+            </div>
+            
+        </section>
+        
+
+        <!-- Key Points -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Key Points</h2>
+            <ul class="kp-list">
+                <li>AI exponential is changing agentic development: task horizons are expanding rapidly</li>
+<li>1 in 3 developers struggling with context management for agents</li>
+<li>Half of developers cite infrastructure concerns as #1 production blocker</li>
+<li>Managed Agents = infrastructure + harness + observability out of the box</li>
+<li>Event topology: user events, agent events, session events, span events for full tracing</li>
+<li>Pascal demo: grocery store analytics agent built on managed agents</li>
+<li>Multi-agent orchestration, outcomes-based optimization, memory, and dreaming</li>
+<li>Boss Agent demo: &#x27;AGI-pilled CEO dashboard&#x27; with outcomes optimization loop</li>
+<li>Inner loop (outcomes with managed agents) + outer loop (Claude Code) for iterative improvement</li>
+<li>Autonomous improvement: reduced rendering time from 37s to 10s without human intervention</li>
+            </ul>
+        </section>
+
+        <!-- Diagram -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Concept Map</h2>
+            
+    <svg width="100%" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg"
+         style="background:var(--bg-card); border-radius:var(--radius-md); border:1px solid var(--border-light);">
+        <style>text { font-family: Inter, sans-serif; }</style>
+        <line x1="350" y1="200" x2="350.0" y2="45.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="459.60155108391484" y2="90.39844891608514" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="505.0" y2="200.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="459.60155108391484" y2="309.60155108391484" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="350.0" y2="355.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="240.39844891608516" y2="309.60155108391484" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="195.0" y2="200.00000000000003" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="240.3984489160851" y2="90.39844891608514" stroke="#e0dcd4" stroke-width="1.5"/>
+        
+        <g>
+            <rect x="221.0" y="31.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="49.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">AI exponential is changing agentic develop...</text>
+        </g>
+        
+        <g>
+            <rect x="330.60155108391484" y="76.39844891608514" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="459.60155108391484" y="94.39844891608514" text-anchor="middle" font-size="9.5" fill="#2d2d2d">1 in 3 developers struggling with context ...</text>
+        </g>
+        
+        <g>
+            <rect x="376.0" y="186.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="505.0" y="204.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Half of developers cite infrastructure con...</text>
+        </g>
+        
+        <g>
+            <rect x="330.60155108391484" y="295.60155108391484" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="459.60155108391484" y="313.60155108391484" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Managed Agents = infrastructure + harness ...</text>
+        </g>
+        
+        <g>
+            <rect x="221.0" y="341.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="359.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Event topology: user events, agent events,...</text>
+        </g>
+        
+        <g>
+            <rect x="111.39844891608516" y="295.60155108391484" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="240.39844891608516" y="313.60155108391484" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Pascal demo: grocery store analytics agent...</text>
+        </g>
+        
+        <g>
+            <rect x="66.0" y="186.00000000000003" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="195.0" y="204.00000000000003" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Multi-agent orchestration, outcomes-based ...</text>
+        </g>
+        
+        <g>
+            <rect x="111.3984489160851" y="76.39844891608514" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="240.3984489160851" y="94.39844891608514" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Boss Agent demo: &#x27;AGI-pilled CEO dashboard...</text>
+        </g>
+        
+        
+    <circle cx="350" cy="200" r="50" fill="#c45d3e" />
+    <text x="350" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="700">
+        Session 4
+    </text>
+    <text x="350" y="212" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">Key Points</text>
+    
+    </svg>
+    
+        </section>
+
+        <!-- Session Summary -->
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Session Summary</h2>
+            <div class="card session-summary" style="line-height:1.85; padding:clamp(1.5rem, 4vw, 2.5rem);">
+                <p>Jess Yan and Lance Martin presented Claude Managed Agents -- Anthropic&#x27;s answer
+to the infrastructure burden that keeps agentic applications from reaching production.</p>
+<p>Jess opened with the developer pain points their research uncovered: one in three
+developers are seriously struggling with context management for their agents, and
+fully half cite infrastructure concerns as their number-one blocker to production
+deployment. The AI exponential is making task horizons expand rapidly, but developers
+are drowning in the operational complexity of running agents reliably.</p>
+<p>Managed Agents bundles three things that developers previously had to build themselves:
+infrastructure (hosting, scaling, reliability), harnesses (guardrails, tool management,
+state), and observability (event topology with user events, agent events, session events,
+and span events for full distributed tracing). The event topology was particularly
+notable -- it gives developers the same kind of observability for agent runs that
+they expect from traditional APM tools.</p>
+<p>Pascal demonstrated a grocery store analytics agent built entirely on managed agents,
+showing how the infrastructure handles the heavy lifting while the developer focuses
+on business logic.</p>
+<p>Lance then escalated to the advanced features with his &quot;Boss Agent&quot; demo -- a tongue-in-cheek
+&quot;AGI-pilled CEO dashboard&quot; that showed outcomes optimization in action. The key
+architectural insight was the two-loop pattern: an inner loop using outcomes with
+managed agents for rapid iteration on a specific task, and an outer loop using Claude Code
+for broader codebase improvements. Working together, these loops autonomously reduced
+a dashboard&#x27;s rendering time from 37 seconds to 10 seconds without any human intervention.</p>
+<p>The session also covered multi-agent orchestration (fleets of specialist agents),
+memory (persistent context across sessions), and dreaming (overnight self-improvement
+via session review).</p>
+
+            </div>
+        </section>
+
+        <!-- Video -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Watch</h2>
+            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:var(--radius-md); box-shadow:var(--shadow-md);">
+                <iframe src="https://www.youtube.com/embed/E9gaQHrw_rg"
+                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Transcript Highlights (collapsible) -->
+        
+        <details style="margin-top:2rem;">
+            <summary>Transcript Highlights (20 key moments)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:1rem;">
+                    Curated excerpts from the session transcript, capturing key moments and insights.
+                </p>
+                <ul class="transcript-lines">
+                    <li>The AI exponential is changing agentic development faster than most teams can adapt.</li>
+<li>We found that developers were seriously struggling. One in three with context management.</li>
+<li>Half of developers cite infrastructure concerns as their number one production blocker.</li>
+<li>Managed Agents gives you infrastructure, harness, and observability out of the box.</li>
+<li>Event topology: user events, agent events, session events, span events.</li>
+<li>This gives you the same observability for agent runs that you expect from APM tools.</li>
+<li>Pascal built a grocery store analytics agent entirely on managed agents.</li>
+<li>The developer focuses on business logic. We handle the infrastructure.</li>
+<li>What would the AGI-pilled CEO have at his disposal?</li>
+<li>The Boss Agent dashboard: outcomes optimization in action.</li>
+<li>Inner loop: outcomes with managed agents for rapid iteration on a specific task.</li>
+<li>Outer loop: Claude Code for broader codebase improvements.</li>
+<li>These two things work together really nicely.</li>
+<li>The dashboard rendering went from 37 seconds to 10 seconds -- autonomously.</li>
+<li>No human intervention required. The agent just kept improving.</li>
+<li>Multi-agent orchestration: fleets of specialist agents working in parallel.</li>
+<li>Memory: persistent context that survives across sessions.</li>
+<li>Dreaming: overnight self-improvement by reviewing session histories.</li>
+<li>Task horizons are expanding. What took minutes now takes hours of sustained work.</li>
+<li>This is what production-ready agent infrastructure looks like.</li>
+                </ul>
+            </div>
+        </details>
+        
+
+        <!-- Raw Transcript (collapsible) -->
+        
+        <details style="margin-top:1rem;">
+            <summary>Raw Transcript Preview (Whisper)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:0.75rem;">
+                    Raw Whisper transcription. May contain errors -- see curated highlights above for verified content.
+                </p>
+                <pre style="background:var(--bg-code); color:var(--text-inverse); padding:1.5rem;
+                            border-radius:var(--radius-sm); overflow-x:auto; font-size:0.8rem;
+                            line-height:1.6; font-family:var(--font-mono); max-height:400px; overflow-y:auto;"># ============================================================
+
+[0:00] Oh
+[0:30] Please welcome to the stage members of technical staff of Anthropic, Jess Yan and Lance Mark.
+[1:00] Hey everyone, hope everyone&#x27;s having a great time at Code with Clot. I&#x27;m Jess Yan, product for
+[1:12] Clot Manage Agents. I&#x27;m Lance Martin, DevX team and I do whatever Jess tells me. That&#x27;s news to me.
+[1:18] But today we have a great agenda for you guys. First we&#x27;ll be starting with the AI
+[1:24] exponential and how that has materially changed to agentic development. We&#x27;ll talk about the
+[1:29] motivations for why you built Clot Manage Agents, a deep dive into the primitives, a couple of
+[1:35] demos to bring some sizzle to life, and then we&#x27;ll walk you through our getting started resources
+[1:40] so that you can start building some agents of your own. All right, so we&#x27;re all familiar with how
+[1:47] our model capabilities are increasing exponentially. But as these capabilities increase, so do the task
+[1:53] horizons and the complexity of the work that we&#x27;re delegating to our agents. We&#x27;re seeing that the
+[1:59] bottleneck is increasingly infrastructure and not intelligence. So a couple years ago, you might
+[2:07] have had Opus write and test a single component. You might be testing a debug a flaky test suite.
+[2:15] And this would be minutes, maybe an hour of focus work, you&#x27;d be steering it heavily along the
+[2:20] way and you&#x27;d be correcting it as it went off course. More recently with our latest models, we&#x27;re seeing
+[2:27] that people are running things overnight, walking away, waking up the next morning and seeing that
+[2:32] their entire linear backlog has been resolved by an agent. In the not too distant future, we might
+[2:39] see agents take on work that historically took quarters of teams working on it. Multi-agent
+[2:45] coordinated teams will be running a full M&amp;A pipeline and to end. And as tasks evolve from prompts
+[2:53] to hours and hours and days of work, we need not just prompting scaffolding, but a true
+[2:59] agentic runtime. That&#x27;s right. With managed agents, one of the main things we&#x27;ve solved is reliability
+[3:07] and security. So with long horizon tasks, these become much greater issues. You&#x27;ve been agents
+[3:12] working for hours, weeks or days and need to be reliable. You also need to be secure.
+[3:21] And also new interaction modes become possible when you have agents working over long time horizons.
+[3:26] So for example, with chat bots, there&#x27;s pretty instantaneous or short horizon interactions.
+[3:33] Logarized agents require something we call outcome-oriented tasks. You give an agent a task
+[3:39] and an outcome like a rubric that indicates what completion means. We also need the ability for agents
+[3:45] to stop and resume over the course of long execution, potentially to ask questions to clarify
+[3:49] their work. Famously, start and resume is the most human like of interaction patterns because
+[3:55] there&#x27;s nothing more human than procrastination. Right. So it&#x27;s clear that we expect a lot of our
+[4:01] agents. And that means historically, we&#x27;ve pushed that burden onto you guys, the developers. We&#x27;ve
+[4:06] expected a lot of you as well. In research that we conducted prior to launching managed agents,
+[4:12] we found that developers were seriously struggling. So one in three were struggling with context
+[4:19] management. Context at the right time can be incredibly powerful. It&#x27;s the knowledge that the
+[4:24] agent needs to do work. But context at the wrong time can be a huge distraction. Half of our
+[4:31] developers were citing that infra concerns were their number one production blocker. This is some
+[4:35] of the concerns that Lance was talking about. About credential management, security and access,
+[4:41] keeping a human in the loop. And then lastly, a majority of our users are saying that their agents
+[4:47] are running with no formal observability. These agents are running off of predictive models,
+[4:53] randomized outputs. And this is very unlike traditional software development of the past. How do
+[4:59] you know if your agent is doing something good if it is producing random or probabilistic outputs?
+[5:07] So enter a cloud manage agents. We built this platform so that you don&#x27;t have to. We combined
+[5:14] infrastructure and harness. So tool permissioning, tool execution, automatic context management,
+[5:20] check pointing retries with foundational building blocks that Lance will go into in a bit later.
+[5:27] That makes it easy to understand how to compose a customizable agent quickly.
+[5:32] And then lastly, we paired it with a rich observability platform. We don&#x27;t want these agents to be
+[5:37] running on vibes. You should be able to understand exactly what your agent is doing and how you can
+[5:42] improve it. Yeah, that&#x27;s right. And so using manage agents is actually really simple. The mental
+</pre>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-top:0.5rem;">
+                    Full transcript available in <code>transcripts/04-caching-harnesses-advisors-github.txt</code>
+                </p>
+            </div>
+        </details>
+        
+
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:2rem 0; border-top:1px solid var(--border-light); font-size:0.9rem; margin-top:2rem;">
+            <div><a href="03-memory-dreaming-self-learning-agents.html" style="color:var(--text-secondary);">&larr; Caching, Advisors, and Running Claude at GitHub Scale</a></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div><a href="05-expanding-toolkit.html" style="color:var(--text-secondary);">A Conversation with Dario &amp; Daniela Amodei &rarr;</a></div>
+        </div>
+
+        <div class="footer">
+            <p>Code with Claude SF 2026 -- Session Summary</p>
+            <p style="margin-top:0.25rem; font-size:0.8rem;">Content verified against Whisper transcripts</p>
+        </div>
+    </div>
+</body>
+</html>

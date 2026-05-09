@@ -1,0 +1,2181 @@
+{
+  "session": {
+    "id": "01-opening-keynote",
+    "title": "Opening Keynote",
+    "speakers": "Boris Cherny, Ami Vora, Dianne Penn, Angela Jiang, Katelyn Lesse, Cat Wu",
+    "video_id": "GMIWm5y90xA"
+  },
+  "method": "whisper-base",
+  "transcript": [
+    {
+      "text": "Oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh",
+      "start": 30.0,
+      "duration": 30.0
+    },
+    {
+      "text": "Bonjour !",
+      "start": 60.0,
+      "duration": 30.0
+    },
+    {
+      "text": "I'm going to go to the bathroom.",
+      "start": 90.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm going to go to the bathroom.",
+      "start": 92.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm going to go to the bathroom.",
+      "start": 94.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm going to go to the bathroom.",
+      "start": 96.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm going to go to the bathroom.",
+      "start": 98.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm going to go to the bathroom.",
+      "start": 100.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm going to go to the bathroom.",
+      "start": 102.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm going to go to the bathroom.",
+      "start": 104.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm going to go to the bathroom.",
+      "start": 106.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm going to go to the bathroom.",
+      "start": 108.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm going to go to the bathroom.",
+      "start": 110.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm going to go to the bathroom.",
+      "start": 112.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm going to go to the bathroom.",
+      "start": 114.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm going to go to the bathroom.",
+      "start": 116.0,
+      "duration": 2.0
+    },
+    {
+      "text": "One strength, my speed.",
+      "start": 118.0,
+      "duration": 2.0
+    },
+    {
+      "text": "One speed.",
+      "start": 120.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Please welcome to the stage Chief Product Officer,",
+      "start": 122.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Aband profit.",
+      "start": 124.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm Eww Bharat.",
+      "start": 126.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Good morning everyone.",
+      "start": 132.0,
+      "duration": 4.0
+    },
+    {
+      "text": "It is such a pleasure to see you all.",
+      "start": 136.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Thank you for joining us.",
+      "start": 138.0,
+      "duration": 4.0
+    },
+    {
+      "text": "When I think about why I'm here today I go back",
+      "start": 142.0,
+      "duration": 4.0
+    },
+    {
+      "text": "first time I wrote a computer program and it worked. I didn't grow up coding. I grew up",
+      "start": 146.0,
+      "duration": 6.280000000000001
+    },
+    {
+      "text": "in the foothills of the Appalachians. I never built my own computer. I didn't even",
+      "start": 152.28,
+      "duration": 5.359999999999985
+    },
+    {
+      "text": "play video games. The first time I actually tried to build anything complicated was in",
+      "start": 157.64,
+      "duration": 5.640000000000015
+    },
+    {
+      "text": "my college computer science classes. Now this was so long ago we had to wait in line to",
+      "start": 163.28,
+      "duration": 6.359999999999985
+    },
+    {
+      "text": "log directly into the servers because they were the only thing powerful enough to handle",
+      "start": 169.64,
+      "duration": 4.680000000000007
+    },
+    {
+      "text": "our ray tracers. This might be familiar to some of you. The home of servers, the smell",
+      "start": 174.32,
+      "duration": 6.840000000000003
+    },
+    {
+      "text": "of old pizza, coffee, and that very specific aroma of a windowless basement computer lab.",
+      "start": 181.16,
+      "duration": 9.799999999999983
+    },
+    {
+      "text": "I can still remember that feeling of hitting compile and waiting to see if my program",
+      "start": 190.95999999999998,
+      "duration": 5.760000000000019
+    },
+    {
+      "text": "worked. That feeling of joy, discovery, a little relief. And the excitement that I had made",
+      "start": 196.72,
+      "duration": 8.680000000000007
+    },
+    {
+      "text": "something that had never existed in the world before. That's what hooked me. And that's",
+      "start": 205.4,
+      "duration": 6.960000000000008
+    },
+    {
+      "text": "why I'm here today. But so much has changed. What I could only get by waiting in line at",
+      "start": 212.36,
+      "duration": 6.9199999999999875
+    },
+    {
+      "text": "a college computer science lab. That's available to anyone, any day of the week, anywhere",
+      "start": 219.28,
+      "duration": 6.159999999999997
+    },
+    {
+      "text": "in the world. No line, no weird smells, no barriers. Just that same feeling of excitement,",
+      "start": 225.44,
+      "duration": 8.919999999999987
+    },
+    {
+      "text": "joy, and relief. And I know a lot of you feel the same way. People say to me all the time,",
+      "start": 234.35999999999999,
+      "duration": 6.200000000000017
+    },
+    {
+      "text": "I feel like clogs has given me superpowers. It's one of my favorite things to hear. And we're",
+      "start": 240.56,
+      "duration": 5.960000000000008
+    },
+    {
+      "text": "seeing people use those powers. For instance, Scott McVicar runs developer inference stripe. One of",
+      "start": 246.52,
+      "duration": 6.8799999999999955
+    },
+    {
+      "text": "his teams had 50,000 lines of scallop that needed to become Java before they could upgrade their JDK.",
+      "start": 253.4,
+      "duration": 6.679999999999978
+    },
+    {
+      "text": "The initial estimate was 10 engineering weeks. They used cloud and finished in four days. And",
+      "start": 260.08,
+      "duration": 8.800000000000011
+    },
+    {
+      "text": "sometimes speed isn't just about efficiency. It's about what's waiting on the other side.",
+      "start": 268.88,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "Felicia Cacuru is the co-founder and CEO of Binti. Her software runs the systems that case workers",
+      "start": 273.84000000000003,
+      "duration": 7.919999999999959
+    },
+    {
+      "text": "used to place kids in foster care. The paperwork, the home visits, the licensing process. This year,",
+      "start": 281.76,
+      "duration": 7.279999999999973
+    },
+    {
+      "text": "her team used the cloud API to give case workers back hours they used to spend on paperwork. That",
+      "start": 289.03999999999996,
+      "duration": 6.960000000000036
+    },
+    {
+      "text": "took 20 days off the process of licensing a foster family. 20 days. It's not just an efficiency",
+      "start": 296.0,
+      "duration": 8.439999999999998
+    },
+    {
+      "text": "metric. That's a kid connecting with a family. And that excitement, joy, relief, that feeling of",
+      "start": 304.44,
+      "duration": 8.800000000000011
+    },
+    {
+      "text": "discovery, something I hear from everyone. I'm going to guess though that everyone here experiences",
+      "start": 313.24,
+      "duration": 5.839999999999975
+    },
+    {
+      "text": "it differently. Some of you are living on the frontier every day. Some of you are bringing along",
+      "start": 319.08,
+      "duration": 5.0400000000000205
+    },
+    {
+      "text": "the people around you. And some of you came here because like me, you can feel the ground shifting",
+      "start": 324.12,
+      "duration": 7.439999999999998
+    },
+    {
+      "text": "under us and you want a view of what's to come. Trust me, I feel all those things. Often in the",
+      "start": 331.56,
+      "duration": 6.720000000000027
+    },
+    {
+      "text": "same morning, I come to work with a plan and then I have to tear it up by lunch time because",
+      "start": 338.28000000000003,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "something new has happened. That sounds familiar. And you know, that makes sense when we step back and",
+      "start": 343.8,
+      "duration": 7.920000000000016
+    },
+    {
+      "text": "look at how fast these models are getting better. Inthropic, we talk a lot about the exponential.",
+      "start": 351.72,
+      "duration": 7.039999999999964
+    },
+    {
+      "text": "And I think that's what we're all feeling right now. Remember a couple years ago, the frontier",
+      "start": 358.76,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "of model development was something so good, it could write a decent email. And we were pretty happy",
+      "start": 365.24,
+      "duration": 7.759999999999991
+    },
+    {
+      "text": "about that. A year ago, we were standing on this stage. Opus 4 was the headline. And the idea that",
+      "start": 373.0,
+      "duration": 7.759999999999991
+    },
+    {
+      "text": "an agent could run for an hour without a human checking in felt like a stretch goal. But then",
+      "start": 380.76,
+      "duration": 7.0400000000000205
+    },
+    {
+      "text": "six months ago, agents were running end to end overnight. So we'd wake up to finished work.",
+      "start": 387.8,
+      "duration": 6.639999999999986
+    },
+    {
+      "text": "And then last month, Mithos read the entire Open BSD source tree and found a 27-year-old",
+      "start": 395.8,
+      "duration": 7.759999999999991
+    },
+    {
+      "text": "vulnerability that had survived every human reviewer, every fuzzer, every static analyzer,",
+      "start": 403.56,
+      "duration": 6.079999999999984
+    },
+    {
+      "text": "thrown at it for almost three decades. The jumps keep getting bigger and the intervals keep",
+      "start": 409.64,
+      "duration": 7.360000000000014
+    },
+    {
+      "text": "getting shorter. But even though model capabilities are improving on an exponential, most organizations",
+      "start": 417.0,
+      "duration": 6.9599999999999795
+    },
+    {
+      "text": "are still adopting AI on a linear path. And that means there's a gap between what AI can do",
+      "start": 423.96,
+      "duration": 7.360000000000014
+    },
+    {
+      "text": "and what it's actually doing for people. Closing that gap, translating model capability into",
+      "start": 431.32,
+      "duration": 6.639999999999986
+    },
+    {
+      "text": "something real people used to solve their problems, that's what developers do. That's what you all",
+      "start": 437.96,
+      "duration": 6.800000000000011
+    },
+    {
+      "text": "are doing. And we're seeing it happen. Year over year, API volume is up nearly 17X on the",
+      "start": 444.76,
+      "duration": 6.800000000000011
+    },
+    {
+      "text": "Cloud platform. And on Cloud code, the average developer is now spending 20 hours per week running",
+      "start": 451.56,
+      "duration": 6.159999999999968
+    },
+    {
+      "text": "Cloud. Now, like you, we have been shipping a lot lately. And we want you to walk away from today",
+      "start": 457.71999999999997,
+      "duration": 7.760000000000048
+    },
+    {
+      "text": "with a clear picture of where we're headed. So you can plan for it and ride the exponential with us.",
+      "start": 465.48,
+      "duration": 5.599999999999966
+    },
+    {
+      "text": "Let me say up front, we don't have a new model to unveil. Today is about how we're making our",
+      "start": 472.03999999999996,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "products work better for you. So you can close the gap for the rest of the world. And this morning,",
+      "start": 478.52,
+      "duration": 6.399999999999977
+    },
+    {
+      "text": "we'll show you what that looks like. First, Diane will talk about our foundation, the model layer.",
+      "start": 484.91999999999996,
+      "duration": 5.360000000000014
+    },
+    {
+      "text": "She'll share more about our frontier models and what's coming. On the Cloud platform, we're",
+      "start": 490.28,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "shipping updates to Cloud managed agents, outcomes, dreaming, multi-agent orchestration. And",
+      "start": 495.24,
+      "duration": 5.839999999999975
+    },
+    {
+      "text": "Angelin Caitlin will walk you through how the platform handles the infrastructure. So you don't",
+      "start": 501.08,
+      "duration": 4.400000000000034
+    },
+    {
+      "text": "have to. And on Cloud code, Cat and Boris will walk you through how you can use new primitives",
+      "start": 505.48,
+      "duration": 5.680000000000007
+    },
+    {
+      "text": "like routines to let Cloud code prompt itself, even when you're away from your computer.",
+      "start": 511.16,
+      "duration": 5.520000000000039
+    },
+    {
+      "text": "But all this comes back to you and what you're going to build. Because most people will never call",
+      "start": 517.72,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "the Cloud API. They'll never open a terminal and type Cloud. They'll experience AI through",
+      "start": 523.96,
+      "duration": 6.0
+    },
+    {
+      "text": "something one of you built on the Cloud platform. Whether that's a designer exploring new directions",
+      "start": 529.96,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "with Canva or a lawyer getting a brief out the door faster with LaGora or a developer using",
+      "start": 536.2,
+      "duration": 7.2000000000000455
+    },
+    {
+      "text": "anyone of the world's best coding agents. So thank you. You all shape what AI feels like for",
+      "start": 543.4000000000001,
+      "duration": 8.479999999999905
+    },
+    {
+      "text": "everyone else. We'd never be able to build everything that people need to solve their problems.",
+      "start": 551.88,
+      "duration": 9.67999999999995
+    },
+    {
+      "text": "That's something only you all can do. And one way we want to show our gratitude is by sharing",
+      "start": 561.56,
+      "duration": 7.600000000000023
+    },
+    {
+      "text": "a little exciting news. As of today, we are increasing rate limits for developers on Cloud code and",
+      "start": 569.16,
+      "duration": 6.32000000000005
+    },
+    {
+      "text": "the Cloud platform to help you keep building and closing that gap for the world. More specifically,",
+      "start": 575.48,
+      "duration": 6.159999999999968
+    },
+    {
+      "text": "we are doubling Cloud codes five hour rate limits for pro max team and see base enterprise plans.",
+      "start": 581.64,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "And we're raising our API limits considerably for Cloud Opus. We are making this possible by",
+      "start": 588.68,
+      "duration": 6.720000000000027
+    },
+    {
+      "text": "expanding our compute partnerships. We're partnering with SpaceX to use all the capacity of their",
+      "start": 595.4,
+      "duration": 6.560000000000059
+    },
+    {
+      "text": "Colossus One data center. And we're investing this directly into individual developers and small teams.",
+      "start": 601.96,
+      "duration": 7.1200000000000045
+    },
+    {
+      "text": "Over time, we'll continue to explore every way to help you get the best out of Cloud, including our existing compute efforts",
+      "start": 609.48,
+      "duration": 7.840000000000032
+    },
+    {
+      "text": "and even bolder bets. So thanks for being here today. Thanks for partnering with us to shape what AI",
+      "start": 617.32,
+      "duration": 7.519999999999982
+    },
+    {
+      "text": "looks like for the world. Thanks for giving people superpowers. Up next, Diane who leads our research PMT. Thank you.",
+      "start": 624.84,
+      "duration": 7.2000000000000455
+    },
+    {
+      "text": "Thanks, Tommy. I'm Diane and I joined in Throphic back in 2023. And I've been a part of every model since",
+      "start": 639.24,
+      "duration": 11.840000000000032
+    },
+    {
+      "text": "Cloud 2. For those of you who are counting that's bringing 18 versions of Cloud across Hikou,",
+      "start": 651.08,
+      "duration": 7.039999999999964
+    },
+    {
+      "text": "Sonnet, Opus, and now Mythos to users and developers like you. We wrestled with making Opus 3",
+      "start": 658.9200000000001,
+      "duration": 9.199999999999932
+    },
+    {
+      "text": "great at adhering to JSON and also making it the best at writing long form code. With Sonnet 3.5",
+      "start": 668.12,
+      "duration": 7.759999999999991
+    },
+    {
+      "text": "new, or as we all now finally know it, Sonnet 3.6, we talked Cloud to make and use a computer safely.",
+      "start": 675.88,
+      "duration": 7.919999999999959
+    },
+    {
+      "text": "And with Sonnet 3.7, which had a tendency to be slightly too over-eager, we figured out the right",
+      "start": 684.92,
+      "duration": 6.800000000000068
+    },
+    {
+      "text": "way to expose that to users and developers so you could get the most out of Cloud. This time last",
+      "start": 691.72,
+      "duration": 6.7999999999999545
+    },
+    {
+      "text": "year, we used Cloud 4 to be able to use thinking dials in a way that worked well and to address",
+      "start": 698.52,
+      "duration": 7.2000000000000455
+    },
+    {
+      "text": "test time compute. And we haven't slowed down. In the last 12 months, we shipped eight frontier",
+      "start": 705.72,
+      "duration": 7.67999999999995
+    },
+    {
+      "text": "models to developers and users, each one building upon the last, allowing you to write better code,",
+      "start": 713.88,
+      "duration": 8.319999999999936
+    },
+    {
+      "text": "and the products you build go further than previously before. The model layer underpins everything",
+      "start": 722.92,
+      "duration": 7.759999999999991
+    },
+    {
+      "text": "else you'll hear about today. And that's the bottom line. As model intelligence increases,",
+      "start": 730.68,
+      "duration": 7.280000000000086
+    },
+    {
+      "text": "your starting line moves forward and you could do more than ever before.",
+      "start": 738.6,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "We talk about the exponential a lot at Anthropic. You heard it a little bit from Ami as well.",
+      "start": 744.84,
+      "duration": 6.639999999999986
+    },
+    {
+      "text": "For me, the exponential means that as model intelligence increase the use cases you can build",
+      "start": 752.6,
+      "duration": 7.039999999999964
+    },
+    {
+      "text": "and deliver to your users increases exponentially. For example,",
+      "start": 759.64,
+      "duration": 6.0
+    },
+    {
+      "text": "agent code is far more impactful than code autocomplete. And in this way, new products and new",
+      "start": 765.72,
+      "duration": 8.0
+    },
+    {
+      "text": "experiences create new markets and grow the pie for everyone. In research, we don't think about",
+      "start": 773.72,
+      "duration": 8.079999999999927
+    },
+    {
+      "text": "the exponential a sweep and sh numbers going up. It's also about creating and tracking capabilities",
+      "start": 781.8,
+      "duration": 7.759999999999991
+    },
+    {
+      "text": "that previously didn't exist until we designed and created them.",
+      "start": 789.56,
+      "duration": 4.559999999999945
+    },
+    {
+      "text": "Tool use, computer use, thinking that adapts to the problem.",
+      "start": 795.56,
+      "duration": 4.559999999999945
+    },
+    {
+      "text": "Agentic loops that hold a plan over hundreds or thousands of steps. And long context windows",
+      "start": 800.92,
+      "duration": 8.480000000000018
+    },
+    {
+      "text": "that teach cloud knowledge that it previously didn't have. And these capabilities don't just stop",
+      "start": 809.4,
+      "duration": 7.519999999999982
+    },
+    {
+      "text": "at code. Today, clock and generate and iterate on visual designs,",
+      "start": 816.92,
+      "duration": 5.600000000000023
+    },
+    {
+      "text": "analyze and create complex work deliverables. And also navigate business domains you might be a",
+      "start": 823.24,
+      "duration": 6.239999999999895
+    },
+    {
+      "text": "part of in open-ended and big US fashions. That's because the model intelligence, the core foundation",
+      "start": 829.4799999999999,
+      "duration": 8.160000000000082
+    },
+    {
+      "text": "has gotten smart enough and strong enough to support all of this.",
+      "start": 838.1999999999999,
+      "duration": 3.9200000000000728
+    },
+    {
+      "text": "When you're building on cloud, you're building on the model family that created these capabilities",
+      "start": 842.84,
+      "duration": 6.559999999999945
+    },
+    {
+      "text": "first and has had the most time to make them reliable. Let me make that concrete with our latest model",
+      "start": 849.4,
+      "duration": 8.399999999999977
+    },
+    {
+      "text": "Opus47. AMP, the coding agent, moved their entire smart mode onto Opus47 because it scored the",
+      "start": 857.8,
+      "duration": 9.040000000000077
+    },
+    {
+      "text": "highest on their benchmarks and they were able to simplify their tooling, change their scaffold",
+      "start": 866.84,
+      "duration": 5.840000000000032
+    },
+    {
+      "text": "because the model no longer needed the help. Rakuten ran it on their benchmarks and resolved",
+      "start": 872.6800000000001,
+      "duration": 6.559999999999945
+    },
+    {
+      "text": "three times the number of production engineering tasks than they previously could.",
+      "start": 879.24,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "And finally, into a cell Opus47, identify its own logical faults during the planning stage,",
+      "start": 885.8000000000001,
+      "duration": 7.600000000000023
+    },
+    {
+      "text": "figure out what was wrong, backtrack, resolve it, ultimately leading to faster and cleaner execution.",
+      "start": 894.04,
+      "duration": 7.279999999999973
+    },
+    {
+      "text": "The day after we launched Opus47, we launched Cloud Design by Anthropic Labs, one of my favorite",
+      "start": 903.56,
+      "duration": 6.720000000000027
+    },
+    {
+      "text": "launches this year. Already, people are building production interfaces with a combination of",
+      "start": 910.28,
+      "duration": 6.32000000000005
+    },
+    {
+      "text": "cloud design and cloud code. This is because Opus47 has a real taste for visual design,",
+      "start": 916.6,
+      "duration": 8.480000000000018
+    },
+    {
+      "text": "the right nuances to show while adhering to your design principles.",
+      "start": 925.08,
+      "duration": 4.240000000000009
+    },
+    {
+      "text": "And we also hear from everyday users that people like to use cloud because it understands a full",
+      "start": 930.76,
+      "duration": 6.160000000000082
+    },
+    {
+      "text": "assignment and can figure out when to push back and question assumptions. At the same time,",
+      "start": 936.9200000000001,
+      "duration": 7.839999999999918
+    },
+    {
+      "text": "as each of us already know having built on these systems, the models are unfinished and",
+      "start": 944.76,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "their works in progress. They can still be stomped sometimes by very basic things and also lose the",
+      "start": 950.04,
+      "duration": 6.800000000000068
+    },
+    {
+      "text": "thread when you introduce a lot of context. That's what makes this exciting and thanks for being on",
+      "start": 956.84,
+      "duration": 7.1200000000000045
+    },
+    {
+      "text": "this journey with us. Here's a little about what we're working on and what's ahead.",
+      "start": 963.96,
+      "duration": 4.8799999999999955
+    },
+    {
+      "text": "First, higher judgment and better quality co-taste. This means versions of cloud that you can trust",
+      "start": 969.48,
+      "duration": 8.159999999999968
+    },
+    {
+      "text": "with complex, autonomous, engineering work. Second, context windows that feel infinite when combined",
+      "start": 977.64,
+      "duration": 9.440000000000055
+    },
+    {
+      "text": "with high quality memory. So it feels like you could do long running tasks while getting better",
+      "start": 987.08,
+      "duration": 5.600000000000023
+    },
+    {
+      "text": "results. And finally, multi-agence coordination, powering teams of agents and instances of",
+      "start": 992.92,
+      "duration": 8.319999999999936
+    },
+    {
+      "text": "cloud that collaborate on big goals that are too big for any single instance ever could.",
+      "start": 1001.2399999999999,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "The way I think about progress and model intelligence is task horizon, which is a measure of how",
+      "start": 1010.4399999999999,
+      "duration": 6.560000000000059
+    },
+    {
+      "text": "long a version of cloud or model can work autonomously while improving on its deliverables and the",
+      "start": 1017.0,
+      "duration": 7.680000000000064
+    },
+    {
+      "text": "quality of its work. Last time this year, models can work for minutes. Now, most of you and I probably",
+      "start": 1024.68,
+      "duration": 9.11999999999989
+    },
+    {
+      "text": "have agents that are running for hours on end. And tomorrow, we'll have agents that are proactive,",
+      "start": 1033.8,
+      "duration": 6.559999999999945
+    },
+    {
+      "text": "always on and know what to work on without losing the thread. So what do we as developers make of all",
+      "start": 1041.32,
+      "duration": 8.879999999999882
+    },
+    {
+      "text": "of this? The exponential will keep improving and you need to build for emerging capabilities,",
+      "start": 1050.1999999999998,
+      "duration": 7.2000000000000455
+    },
+    {
+      "text": "not just for today's versions of cloud. This is because new models would be far more capable",
+      "start": 1058.04,
+      "duration": 6.639999999999873
+    },
+    {
+      "text": "than the ones we have accesses today. It used to be that we have to build scaffolding to keep",
+      "start": 1064.68,
+      "duration": 6.880000000000109
+    },
+    {
+      "text": "every version of cloud up. And now scaffolding is there to actually amplify model intelligence.",
+      "start": 1071.5600000000002,
+      "duration": 5.839999999999918
+    },
+    {
+      "text": "Use the have to design complex iterative loops, give it the right tools, figure out how to do",
+      "start": 1078.68,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "retryus. And now all of that can be folded into the right thinking and the right execution right",
+      "start": 1083.96,
+      "duration": 6.559999999999945
+    },
+    {
+      "text": "within the model. You are already seeing where this can go. Opeth Preview, missiles is the next",
+      "start": 1090.52,
+      "duration": 8.480000000000018
+    },
+    {
+      "text": "point of that exponential and it's not a small step. Therefore, how we all work with model and",
+      "start": 1099.0,
+      "duration": 9.279999999999973
+    },
+    {
+      "text": "cloud need to change. Here are some things we think about at Anthropic. First, you need to design",
+      "start": 1108.28,
+      "duration": 8.0
+    },
+    {
+      "text": "for the next version of cloud, not just the current one. We've seen countless times that the",
+      "start": 1116.28,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "developers who win are the ones who optimize their architectures to absorb the next intelligence jump,",
+      "start": 1122.52,
+      "duration": 7.119999999999891
+    },
+    {
+      "text": "not just today's incremental accuracy. This means maintaining and creating harder e-vows,",
+      "start": 1129.6399999999999,
+      "duration": 6.880000000000109
+    },
+    {
+      "text": "building ambitious prototypes that you don't think might work today. Because that's how you'll",
+      "start": 1137.08,
+      "duration": 6.319999999999936
+    },
+    {
+      "text": "notice when the exponential is improving and moving under you, that's something that previously",
+      "start": 1143.4,
+      "duration": 6.6400000000001
+    },
+    {
+      "text": "didn't work, all of a sudden starts passing. That's a sign that you probably have something magical",
+      "start": 1150.0400000000002,
+      "duration": 6.959999999999809
+    },
+    {
+      "text": "to give to your users that didn't work before. And here is what the teams that are getting the",
+      "start": 1157.0,
+      "duration": 6.720000000000027
+    },
+    {
+      "text": "most out of cloud have figured out. Model upgrades are a business opportunity. The teams that are",
+      "start": 1163.72,
+      "duration": 8.320000000000164
+    },
+    {
+      "text": "getting the most out of cloud models are the ones who make upgrade cheap. This is automated e-vows,",
+      "start": 1172.04,
+      "duration": 7.119999999999891
+    },
+    {
+      "text": "simple scaffolding and ambitious prototypes and uses of capabilities that others haven't",
+      "start": 1179.96,
+      "duration": 7.439999999999827
+    },
+    {
+      "text": "imagined yet. We believe that the exponential on slide one is going to keep looking like that.",
+      "start": 1187.3999999999999,
+      "duration": 7.600000000000136
+    },
+    {
+      "text": "As model intelligence increase, U.S. developers have the chance to make a head start to experiment",
+      "start": 1195.88,
+      "duration": 7.199999999999818
+    },
+    {
+      "text": "with building new use cases, creating exciting new products for your users, and ultimately",
+      "start": 1203.08,
+      "duration": 6.400000000000091
+    },
+    {
+      "text": "creating new designs and markets and ultimately growing the pie.",
+      "start": 1209.48,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "Everything Caitlin and Angela are about to show you will give you the tooling to make all of this",
+      "start": 1216.36,
+      "duration": 6.160000000000082
+    },
+    {
+      "text": "possible and come to life. Thank you so much for being here.",
+      "start": 1222.52,
+      "duration": 10.0
+    },
+    {
+      "text": "So model capabilities are on the exponential, but businesses are still operating on the linear.",
+      "start": 1242.6,
+      "duration": 7.519999999999982
+    },
+    {
+      "text": "And so as a business, it's never been more important to make sure that you're really able to harness",
+      "start": 1250.84,
+      "duration": 5.039999999999964
+    },
+    {
+      "text": "the power of that exponential. But what's stopping businesses from really snapping to that?",
+      "start": 1255.8799999999999,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "Well, it really boils down to two key problems. The first one is getting the right outcomes.",
+      "start": 1261.6399999999999,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "Getting the right outcomes is still too difficult, right? You have to be able to do a lot of prompt",
+      "start": 1267.3999999999999,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "optimization, tool construction, harness engineering. There's still a lot of work that it takes to",
+      "start": 1273.1599999999999,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "really steer the model to exactly what you need it to go. That's right. And the second problem is",
+      "start": 1278.12,
+      "duration": 5.039999999999964
+    },
+    {
+      "text": "you want to ship fast, but you want to ship scaleably at the same time. Everyone in the text space",
+      "start": 1283.1599999999999,
+      "duration": 6.0
+    },
+    {
+      "text": "is moving insanely fast right now, and you've got to keep up. But to win, you need quality too.",
+      "start": 1289.1599999999999,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "It's really easy to ship prototypes, but it's really hard to scale in production.",
+      "start": 1295.3999999999999,
+      "duration": 3.9200000000000728
+    },
+    {
+      "text": "So we've built a cloud platform to give you everything you need to get those great outcomes",
+      "start": 1302.12,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "and to ship with speed and scale at the same time. The platform comes with API primitives",
+      "start": 1307.4,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "that are tuned to cloud models. It gives you infrastructure to build and scale agentic systems,",
+      "start": 1313.16,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "and it gives you controls to operate those systems. That's right. So if we go back to our problem",
+      "start": 1318.92,
+      "duration": 6.319999999999936
+    },
+    {
+      "text": "statements that we hear all the time from different businesses, one of the most common ones that",
+      "start": 1325.24,
+      "duration": 4.320000000000164
+    },
+    {
+      "text": "Kaelenite here all the time is how much businesses need high intelligence, but of course at lower cost.",
+      "start": 1329.56,
+      "duration": 5.680000000000064
+    },
+    {
+      "text": "So one of the ways that we're solving this is with the advisor strategy. This is really easy",
+      "start": 1337.6399999999999,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "to implement. All you have to do is update your tools array inside the messages API.",
+      "start": 1342.6,
+      "duration": 4.319999999999936
+    },
+    {
+      "text": "And what we're doing is that we're actually providing an agent architecture that splits execution",
+      "start": 1347.72,
+      "duration": 4.639999999999873
+    },
+    {
+      "text": "from advising. So in execution, you can pick a smaller model. It'll be a little cheaper,",
+      "start": 1352.36,
+      "duration": 5.360000000000127
+    },
+    {
+      "text": "but then that small model when it needs advice and what to do next, it can actually reach out to",
+      "start": 1357.72,
+      "duration": 3.839999999999918
+    },
+    {
+      "text": "a bigger model for help. Yes, so in practice, this means you could use a Hiku or a Sonnet class model",
+      "start": 1361.56,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "to execute an opus as an advisor. And when we ran this with Sonnet executing and opus advising,",
+      "start": 1367.08,
+      "duration": 6.880000000000109
+    },
+    {
+      "text": "we saw Sonnet perform way better than Sonnet alone. But more importantly, we saw Sonnet perform",
+      "start": 1373.96,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "even more cheaply than Sonnet alone because opus was able to advise it to get its work done better.",
+      "start": 1379.72,
+      "duration": 5.440000000000055
+    },
+    {
+      "text": "A great example of this was Eve legal. Eve legal used the advisor strategy and they told us they",
+      "start": 1385.88,
+      "duration": 6.079999999999927
+    },
+    {
+      "text": "got frontier model quality at five times lower cost. Yeah, and that's awesome. We love stuff like",
+      "start": 1391.96,
+      "duration": 5.440000000000055
+    },
+    {
+      "text": "this because you can go ahead and use this in things like a freemium model. When you offer these",
+      "start": 1397.4,
+      "duration": 4.879999999999882
+    },
+    {
+      "text": "kinds of freemium experience to your users, you have to be conscious of the costs that you're",
+      "start": 1402.28,
+      "duration": 4.080000000000155
+    },
+    {
+      "text": "going to incur. But obviously you want to make sure you have a good experience for them. It's also",
+      "start": 1406.3600000000001,
+      "duration": 4.0
+    },
+    {
+      "text": "really great for areas where you have an extremely high volume amount of workloads. And of course,",
+      "start": 1410.3600000000001,
+      "duration": 3.9199999999998454
+    },
+    {
+      "text": "you have to be a little conscious of your ROI. So that's all great. But what about speed and scale?",
+      "start": 1414.28,
+      "duration": 6.960000000000036
+    },
+    {
+      "text": "Those two things that Caitlin mentioned to be really difficult to achieve at the same time.",
+      "start": 1421.24,
+      "duration": 3.9200000000000728
+    },
+    {
+      "text": "Well, most recently we introduced Clawed Managed Agents. Clawed Managed Agents is an",
+      "start": 1427.16,
+      "duration": 4.479999999999791
+    },
+    {
+      "text": "agentic harness that's paired with production grade infrastructure. Teams are able to go from",
+      "start": 1431.6399999999999,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "prototype to production in literally a matter of days. The teams that we've worked with have been",
+      "start": 1436.6,
+      "duration": 4.560000000000173
+    },
+    {
+      "text": "able to ship literally 10 times faster with managed agents. Another great thing with managed agents",
+      "start": 1441.16,
+      "duration": 5.920000000000073
+    },
+    {
+      "text": "that we love is that it bundles in a lot of the best practices out of the box. So for example,",
+      "start": 1447.0800000000002,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "when you build an agent, one of the best practices that you want to make sure that you do is of course",
+      "start": 1451.5600000000002,
+      "duration": 3.9199999999998454
+    },
+    {
+      "text": "give it memory. That way the agent persists user preferences and it kind of remembers closer to what",
+      "start": 1455.48,
+      "duration": 4.880000000000109
+    },
+    {
+      "text": "you wanted to do every single session. It's a little difficult to build memory. And so this is",
+      "start": 1460.3600000000001,
+      "duration": 4.559999999999945
+    },
+    {
+      "text": "an example of a best practice that we actually just bundle in out of the box and it's automatically",
+      "start": 1464.92,
+      "duration": 4.7999999999999545
+    },
+    {
+      "text": "tuned for Clawed. And we want to make sure that everyone hears this. When we do give you memory,",
+      "start": 1469.8,
+      "duration": 4.160000000000082
+    },
+    {
+      "text": "that memory is ultimately yours. So you can take that and port it wherever you'd like.",
+      "start": 1473.96,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "So one of our favorite examples of someone who built on managed agents was notion.",
+      "start": 1479.56,
+      "duration": 3.8400000000001455
+    },
+    {
+      "text": "Notion wanted to build for speed and scale at the same time so they chose to build on managed",
+      "start": 1484.2,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "agents and they built the ability for you to fire off Clawed agents directly within their",
+      "start": 1488.92,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "product experience for long running complex autonomous tasks. Yeah, and we love that feature.",
+      "start": 1493.4,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "All right. Well, today we are upgrading Clawed managed agents with three really powerful features.",
+      "start": 1499.88,
+      "duration": 8.720000000000027
+    },
+    {
+      "text": "We're going to be introducing multi agent orchestration so that you can actually create",
+      "start": 1509.24,
+      "duration": 4.0
+    },
+    {
+      "text": "fleets of agents to solve really complex tasks. We're going to use outcomes which allow you to",
+      "start": 1513.24,
+      "duration": 5.120000000000118
+    },
+    {
+      "text": "specify exactly what success looks like. And then Clawed will literally just iterate until it gets",
+      "start": 1518.3600000000001,
+      "duration": 4.879999999999882
+    },
+    {
+      "text": "it done. And we're going to introduce Dreaming. And this one we're really excited about. But with",
+      "start": 1523.24,
+      "duration": 4.6400000000001
+    },
+    {
+      "text": "Dreaming, Clawed is actually able to self-learn. It's able to actually inspect over its previous",
+      "start": 1527.88,
+      "duration": 4.880000000000109
+    },
+    {
+      "text": "sessions, figure out skills that it missed, lessons it should have learned, and actually apply",
+      "start": 1532.7600000000002,
+      "duration": 4.1599999999998545
+    },
+    {
+      "text": "those directly to memory on its own. But instead of just showing these all talking about all",
+      "start": 1536.92,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "these with you, we're actually going to show you live what these things look like. So okay,",
+      "start": 1541.64,
+      "duration": 2.9600000000000364
+    },
+    {
+      "text": "let's do that. Let's do it. So Caitlin and I have been inspired by some of the announcements",
+      "start": 1544.6000000000001,
+      "duration": 7.680000000000064
+    },
+    {
+      "text": "earlier today. There's greater API rate limits for Opus. And we've been hanging out with a",
+      "start": 1552.36,
+      "duration": 7.440000000000055
+    },
+    {
+      "text": "particular space company for most recently. So we've been inspired to create a little startup of",
+      "start": 1559.8,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "our own, a fictional one to be clear, called Bumara. And with Bumara, we decided, you know, why don't",
+      "start": 1565.32,
+      "duration": 6.319999999999936
+    },
+    {
+      "text": "we build a gentics software that helps us autonomously land drones on the moon. And we really",
+      "start": 1571.6399999999999,
+      "duration": 6.800000000000182
+    },
+    {
+      "text": "care about speed and scale at the same time. So obviously, we are going to build this on Clawed",
+      "start": 1578.44,
+      "duration": 3.759999999999991
+    },
+    {
+      "text": "Vantage agents. Exactly. So let's say we line up our first customer. And this hypothetical first",
+      "start": 1582.2,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "customer wants to land drones on the moon to mine for hypothetical materials. And this is a big",
+      "start": 1588.44,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "ambitious job. And despite all of our dreams, we're not actually aerospace engineers. So we're going",
+      "start": 1594.68,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "to need really awesome agents to get this work done for us. So we're going to integrate all three",
+      "start": 1599.64,
+      "duration": 4.879999999999882
+    },
+    {
+      "text": "of the new features that we just talked about. And we did this for our first customer. And I'm",
+      "start": 1604.52,
+      "duration": 4.079999999999927
+    },
+    {
+      "text": "going to show you using the Clawed API CLI, how we actually set that up. So for the first things,",
+      "start": 1608.6,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "first, this is a big job. So we actually want multiple agents to help us get this work done.",
+      "start": 1614.12,
+      "duration": 4.0
+    },
+    {
+      "text": "So I'm going to go ahead and show you the agents that we actually have set up for our customer.",
+      "start": 1618.76,
+      "duration": 3.9200000000000728
+    },
+    {
+      "text": "The first one we have a commander agent. And really the commander agent's job is to make sure",
+      "start": 1622.68,
+      "duration": 4.240000000000009
+    },
+    {
+      "text": "that this whole mission goes well. Then we've got a detector agent. And the detector agent's job",
+      "start": 1626.92,
+      "duration": 5.439999999999827
+    },
+    {
+      "text": "is to make sure that we're actually finding the sites to land on that will have high quality",
+      "start": 1632.36,
+      "duration": 4.240000000000009
+    },
+    {
+      "text": "mining materials. And then we've got our navigator agent. And the navigator is making sure that",
+      "start": 1636.6,
+      "duration": 5.119999999999891
+    },
+    {
+      "text": "we're landing our drones safely and flying them to their destination. So I'm going to go ahead and",
+      "start": 1641.7199999999998,
+      "duration": 5.920000000000073
+    },
+    {
+      "text": "actually set up our commander to be a coordinator of the other two agents. And when this is running,",
+      "start": 1647.6399999999999,
+      "duration": 7.519999999999982
+    },
+    {
+      "text": "what's actually happening is that the commander is spinning up a session. And then for each of",
+      "start": 1655.1599999999999,
+      "duration": 3.8400000000001455
+    },
+    {
+      "text": "these sub agents, they have their own independent threads so that they have independent context windows.",
+      "start": 1659.0,
+      "duration": 5.2000000000000455
+    },
+    {
+      "text": "This is a very intentional design. And we found that by doing this all together and then merging",
+      "start": 1664.2,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "in all the results, we get better performance. Exactly. So that's multi agent. Let's go ahead and",
+      "start": 1667.72,
+      "duration": 4.7999999999999545
+    },
+    {
+      "text": "integrate outcomes. So the way outcomes work is we want to make sure that our customer, which has",
+      "start": 1672.52,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "very specific criteria for what they want to accomplish, can define that criteria. And then we",
+      "start": 1678.76,
+      "duration": 4.880000000000109
+    },
+    {
+      "text": "can provision a greater agent that actually makes sure we get that outcome. And so outcomes actually",
+      "start": 1683.64,
+      "duration": 5.119999999999891
+    },
+    {
+      "text": "just start with a pretty simple markdown file. So here you can see a markdown file, again, really,",
+      "start": 1688.76,
+      "duration": 5.440000000000055
+    },
+    {
+      "text": "really simple. And it just kind of outlines this criteria that shows us whether a run is successful.",
+      "start": 1694.2,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "So we want our drones to touch down softly. We want them to land on clear ground. And pretty",
+      "start": 1699.72,
+      "duration": 6.7999999999999545
+    },
+    {
+      "text": "importantly, actually, we want to have enough fuel and reserve so that we can get our drones safely",
+      "start": 1706.52,
+      "duration": 4.160000000000082
+    },
+    {
+      "text": "back to Earth. So in order to actually set out this rubric for our outcomes, I'm going to go ahead",
+      "start": 1710.68,
+      "duration": 5.919999999999845
+    },
+    {
+      "text": "and send an event to our session that defines this rubric as our outcomes. Yeah. When this is",
+      "start": 1716.6,
+      "duration": 7.599999999999909
+    },
+    {
+      "text": "running, like Caitlin mentioned, we actually create a separate greater. And this greater agent is",
+      "start": 1724.1999999999998,
+      "duration": 4.320000000000164
+    },
+    {
+      "text": "evaluating across the session as to whether or not in each run, we've actually met the rubric",
+      "start": 1728.52,
+      "duration": 4.319999999999936
+    },
+    {
+      "text": "that was specified. Now, of course, it could one shot this, but more likely than not, it probably",
+      "start": 1732.84,
+      "duration": 4.559999999999945
+    },
+    {
+      "text": "needs to iterate over a couple of sessions to do it. And as Caitlin has highlighted here, you can",
+      "start": 1737.3999999999999,
+      "duration": 4.160000000000082
+    },
+    {
+      "text": "specify the max number of iterations you want to allow this to do. So we've integrated",
+      "start": 1741.56,
+      "duration": 4.879999999999882
+    },
+    {
+      "text": "multi agent. We've integrated outcomes. And it's time to test. Our customer gave us some data",
+      "start": 1746.44,
+      "duration": 5.440000000000055
+    },
+    {
+      "text": "on six hypothetical sites that they might want to land their drones on for us to run some simulation",
+      "start": 1751.88,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "sessions and see what happens. So I'm going to pop over into Lumara's dashboard where you can see",
+      "start": 1757.4,
+      "duration": 5.119999999999891
+    },
+    {
+      "text": "that I ran a simulation against these six sites. Yeah. And this is pretty good. I mean, this is a",
+      "start": 1762.52,
+      "duration": 4.880000000000109
+    },
+    {
+      "text": "one shot with our whole system. It's got the multi agent architecture. It's got the outcomes",
+      "start": 1767.4,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "feature integrated. And you can see here that it's solved four out of six sites correctly.",
+      "start": 1771.88,
+      "duration": 4.400000000000091
+    },
+    {
+      "text": "But clearly, it could have done a bit better on sites three and sites four. And like any two,",
+      "start": 1776.2800000000002,
+      "duration": 4.639999999999873
+    },
+    {
+      "text": "you know, good founders, we obviously want to hill climb on this system. And normally hill climbing",
+      "start": 1780.92,
+      "duration": 4.240000000000009
+    },
+    {
+      "text": "is a pretty difficult process. You have to put a lot of work together to go and do that. But we're",
+      "start": 1785.16,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "going to show you how we are hill climbing on this with just dreaming. Yeah. So we ran this",
+      "start": 1788.68,
+      "duration": 3.8400000000001455
+    },
+    {
+      "text": "simulation yesterday. We weren't quite happy with our results. And we came into the claw developer",
+      "start": 1792.5200000000002,
+      "duration": 5.199999999999818
+    },
+    {
+      "text": "console into our dreaming interface. And you can see I can actually just hit this little button",
+      "start": 1797.72,
+      "duration": 5.039999999999964
+    },
+    {
+      "text": "that says dream. Choose a memory store where a dreaming agent can go and look over all of those",
+      "start": 1802.76,
+      "duration": 5.440000000000055
+    },
+    {
+      "text": "past simulation sessions and write its learning to memory so that all of our new sessions can",
+      "start": 1808.2,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "actually reference those learnings in memory to do a better job. So I did this last night. And",
+      "start": 1813.16,
+      "duration": 6.0
+    },
+    {
+      "text": "this is our dream that ran. And you can see that we wrote a bunch of stuff to memory, which is awesome.",
+      "start": 1819.16,
+      "duration": 7.440000000000055
+    },
+    {
+      "text": "And crucially, most importantly, the agent actually chose to write a descent playbook so that all",
+      "start": 1827.32,
+      "duration": 5.680000000000064
+    },
+    {
+      "text": "of our additional sessions that we run going forward will have this playbook to reference,",
+      "start": 1833.0,
+      "duration": 4.959999999999809
+    },
+    {
+      "text": "including all sorts of heuristics from the different missions that it ran previously. This",
+      "start": 1837.9599999999998,
+      "duration": 4.320000000000164
+    },
+    {
+      "text": "is like a really robust playbook of a whole bunch of information that we can go ahead and use.",
+      "start": 1842.28,
+      "duration": 3.759999999999991
+    },
+    {
+      "text": "So this ran overnight last night. And I popped back into Lumar's dashboard this morning and ran",
+      "start": 1846.6799999999998,
+      "duration": 5.600000000000136
+    },
+    {
+      "text": "a new simulation now that our system is upgraded. And that's awesome. We were able to actually",
+      "start": 1852.28,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "hill climb and not regress on any of the ones that we cared about, but the two sites that could",
+      "start": 1858.76,
+      "duration": 4.240000000000009
+    },
+    {
+      "text": "have improved have actually improved. And to hill climb on this, all we had to do was just have",
+      "start": 1863.0,
+      "duration": 4.399999999999864
+    },
+    {
+      "text": "Caitlin press the button and the console called dream. All right, awesome. Let's wrap up.",
+      "start": 1867.3999999999999,
+      "duration": 5.8400000000001455
+    },
+    {
+      "text": "And everything that we showed you here today live in this demo is available on the clawed platform",
+      "start": 1874.12,
+      "duration": 4.800000000000182
+    },
+    {
+      "text": "for you all to build on. Multi agent orchestration, outcomes and dreaming are now making the clawed",
+      "start": 1878.92,
+      "duration": 6.6400000000001
+    },
+    {
+      "text": "managed agents primitive so much more powerful so that you can use it to construct deep,",
+      "start": 1885.5600000000002,
+      "duration": 4.319999999999936
+    },
+    {
+      "text": "powerful, agentic systems that scale. Whether you're landing drones on tons of the moon or you're",
+      "start": 1889.88,
+      "duration": 6.399999999999864
+    },
+    {
+      "text": "building the next big business, clawed managed agents is here to help you construct the agentic",
+      "start": 1896.28,
+      "duration": 4.0
+    },
+    {
+      "text": "systems that you need and solve the problems that you're looking to solve. Now we'd love to pass it",
+      "start": 1900.28,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "on to Kat and Boris who will show you how clawed code is making it even more fun to build as a developer.",
+      "start": 1905.0,
+      "duration": 8.079999999999927
+    },
+    {
+      "text": "Thank you. Angela and Caitlin just showed you how the clawed platform",
+      "start": 1922.76,
+      "duration": 5.039999999999964
+    },
+    {
+      "text": "closes the gap between what models can do and what agents' businesses ship. We have a related",
+      "start": 1927.8,
+      "duration": 6.0
+    },
+    {
+      "text": "challenge on clawed code. We also want to close the gap between model capabilities and what every",
+      "start": 1933.8,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "developer can actually do with them. First, I just want to thank all the developers here in this room.",
+      "start": 1939.08,
+      "duration": 7.039999999999964
+    },
+    {
+      "text": "Thank you for trusting clawed code on your production databases. Back when Sonic 37 was our frontier model.",
+      "start": 1946.76,
+      "duration": 6.399999999999864
+    },
+    {
+      "text": "And what our product was a bit rough around the edges. Your support is what makes our team so",
+      "start": 1955.8,
+      "duration": 5.920000000000073
+    },
+    {
+      "text": "excited to come in every day and make clawed code even better. Let's start with why clawed code",
+      "start": 1961.72,
+      "duration": 6.400000000000091
+    },
+    {
+      "text": "exists. Software development is being reinvented in real time. The mission of clawed code is the",
+      "start": 1968.1200000000001,
+      "duration": 7.039999999999964
+    },
+    {
+      "text": "closest gap between the great ideas that you all have and shipping a product to the market.",
+      "start": 1975.16,
+      "duration": 6.1599999999998545
+    },
+    {
+      "text": "And the way that we enable this is we build tools that elicit the frontier intelligence from our",
+      "start": 1982.68,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "models and we make them accessible to every builder. And we don't think of ourselves as having a",
+      "start": 1987.96,
+      "duration": 6.400000000000091
+    },
+    {
+      "text": "finished roadmap for you. We think of ourselves more like mountaineers kind of like climbing alongside",
+      "start": 1994.3600000000001,
+      "duration": 6.0
+    },
+    {
+      "text": "you into terrain that none of us have explored before. Learning together what works as we go.",
+      "start": 2000.3600000000001,
+      "duration": 5.839999999999918
+    },
+    {
+      "text": "And we're growing with you. We're growing with increasing AI capabilities and we're navigating",
+      "start": 2007.4,
+      "duration": 4.879999999999882
+    },
+    {
+      "text": "these new challenges together. I still remember a year ago when I would give clawed code a task and",
+      "start": 2012.28,
+      "duration": 7.039999999999964
+    },
+    {
+      "text": "I would carefully review every single edit it was trying to make. Every single permission prompt",
+      "start": 2019.32,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "giving it really detailed feedback on what I liked and what I didn't. And just like holding",
+      "start": 2024.6,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "its hand every step of the way until the result was good. I remember some of these tasks would be",
+      "start": 2029.56,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "like 100, 200 permission prompts until I got the final result. And now most of you are running",
+      "start": 2034.52,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "in auto mode. You're delegating permissions to clawed. And you're checking in after clawed has",
+      "start": 2041.0,
+      "duration": 5.920000000000073
+    },
+    {
+      "text": "done a lot of its work and has a PR for you to review. Over the last year we've expanded the",
+      "start": 2046.92,
+      "duration": 7.920000000000073
+    },
+    {
+      "text": "number of ways that you can use clawed. We started with the terminal then we launched the IDE and now we",
+      "start": 2054.84,
+      "duration": 7.119999999999891
+    },
+    {
+      "text": "have desktop. We started with the CLI. This is still the interface for power users who want a",
+      "start": 2061.96,
+      "duration": 7.199999999999818
+    },
+    {
+      "text": "minimal text interface who want all the latest customizations and the most control. Then we added",
+      "start": 2069.16,
+      "duration": 6.800000000000182
+    },
+    {
+      "text": "IDE because a lot of you actually want the same powerful agents but you want to follow along with",
+      "start": 2075.96,
+      "duration": 5.359999999999673
+    },
+    {
+      "text": "all the code changes that it's making. And then based on all of your feedback for something a bit more",
+      "start": 2081.3199999999997,
+      "duration": 6.320000000000164
+    },
+    {
+      "text": "visual we knew where we had to go next. We launched our newest surface called code on desktop. It's",
+      "start": 2087.64,
+      "duration": 6.960000000000036
+    },
+    {
+      "text": "a surface that's designed for people who want this like full screen graphical interface built in",
+      "start": 2094.6,
+      "duration": 5.760000000000218
+    },
+    {
+      "text": "preview so you can watch as Cod develops your app, a sidebar control plane for all your agents,",
+      "start": 2100.36,
+      "duration": 5.919999999999618
+    },
+    {
+      "text": "and the ability to render images and rich outputs. We've built desktop to be a control plane not",
+      "start": 2107.16,
+      "duration": 6.079999999999927
+    },
+    {
+      "text": "only for your local sessions but for your remote ones as well with visual indicators for which agents",
+      "start": 2113.24,
+      "duration": 5.920000000000073
+    },
+    {
+      "text": "are stuck and which ones are ready to go. The IDE and the desktop app are built on the Cod",
+      "start": 2119.16,
+      "duration": 7.760000000000218
+    },
+    {
+      "text": "agent SDK. The same SDK that many of you are already building on. Many enterprises have adopted",
+      "start": 2126.92,
+      "duration": 8.319999999999709
+    },
+    {
+      "text": "Cod code tools wall to wall. And in a through this is driven a 200% increase in the number of PRs",
+      "start": 2135.24,
+      "duration": 6.800000000000182
+    },
+    {
+      "text": "per engineer while keeping the same code quality bar even as our engineering team has scaled substantially.",
+      "start": 2142.04,
+      "duration": 7.199999999999818
+    },
+    {
+      "text": "Together with you all we're discovering and redefining the future of what software engineering",
+      "start": 2151.08,
+      "duration": 5.039999999999964
+    },
+    {
+      "text": "looks like. We're embracing these new challenges by embracing automations powered by quad to",
+      "start": 2156.12,
+      "duration": 6.559999999999945
+    },
+    {
+      "text": "overcome each. I'm going to walk through a few of them right now. Here's the feedback that we",
+      "start": 2162.68,
+      "duration": 6.160000000000309
+    },
+    {
+      "text": "heard from our users and what we've built with the help of this community. We heard from you that",
+      "start": 2168.84,
+      "duration": 6.559999999999945
+    },
+    {
+      "text": "you want to spend less time on code review so we shift code review that deploys a team of agents",
+      "start": 2175.4,
+      "duration": 6.079999999999927
+    },
+    {
+      "text": "to catch critical bugs on your behalf. Thousands of companies use this every day including all",
+      "start": 2181.48,
+      "duration": 6.079999999999927
+    },
+    {
+      "text": "internal and through our big teams. We heard from you that you really want to code on the go.",
+      "start": 2187.56,
+      "duration": 5.760000000000218
+    },
+    {
+      "text": "So we launched remote control and we added Cod code to the iOS and Android Cod apps so that you",
+      "start": 2194.28,
+      "duration": 6.7199999999998
+    },
+    {
+      "text": "can fire off a task from anywhere. You're no longer walking around with an open laptop,",
+      "start": 2201.0,
+      "duration": 5.680000000000291
+    },
+    {
+      "text": "balancing it, trying not to fall. And you're no longer stuck at your desk. You can now go to a park,",
+      "start": 2208.04,
+      "duration": 6.800000000000182
+    },
+    {
+      "text": "touch grass and still code. We heard that you're spending a lot of time babysitting PRs,",
+      "start": 2214.84,
+      "duration": 8.400000000000091
+    },
+    {
+      "text": "fixing FWAQII CI tests, addressing code review comments, resolving all the merge conflicts.",
+      "start": 2223.2400000000002,
+      "duration": 5.679999999999836
+    },
+    {
+      "text": "So we added auto fix. It just listens to all these events proactively puts up fixes so that your",
+      "start": 2229.56,
+      "duration": 5.760000000000218
+    },
+    {
+      "text": "PRs are always green. We heard from you that you're kicking off code tasks on new tickets and new",
+      "start": 2235.32,
+      "duration": 7.8400000000001455
+    },
+    {
+      "text": "customer bug reports. So we thought we should build routines. So we have routines and if you configure",
+      "start": 2243.16,
+      "duration": 6.639999999999873
+    },
+    {
+      "text": "once, listen for web hooks, API events or run on the schedule and it will just kick off code",
+      "start": 2249.7999999999997,
+      "duration": 7.680000000000291
+    },
+    {
+      "text": "automatically for you. So instead of you having to manually kick things off, Cod will handle it.",
+      "start": 2257.48,
+      "duration": 5.599999999999909
+    },
+    {
+      "text": "And last, we heard from you that you're launching so many features that your security teams are",
+      "start": 2264.7599999999998,
+      "duration": 5.039999999999964
+    },
+    {
+      "text": "having a hard time keeping up. So we built Cod security. It scans your whole code base overnight",
+      "start": 2269.8,
+      "duration": 7.519999999999982
+    },
+    {
+      "text": "and it can kick off Cod code to address the vulnerabilities that it finds. All of these primitives",
+      "start": 2277.32,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "composed together and this helps all of us together adapt to the future of what engineering looks like.",
+      "start": 2283.8,
+      "duration": 7.360000000000127
+    },
+    {
+      "text": "Everything I've covered is something that you can pick up today. It's been especially exciting",
+      "start": 2293.0800000000004,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "to see how a range of companies have taken these tools and adopted them at the scale of entire orgs.",
+      "start": 2298.6,
+      "duration": 5.599999999999909
+    },
+    {
+      "text": "First, I wanted to share about Shopify. They power e-commerce for millions of merchants worldwide",
+      "start": 2305.7999999999997,
+      "duration": 6.0
+    },
+    {
+      "text": "and they've imbued AI across the entire engineering org and changed their culture.",
+      "start": 2311.7999999999997,
+      "duration": 5.039999999999964
+    },
+    {
+      "text": "They're using Cod code across the company both on engineering teams but also non-engineering",
+      "start": 2317.56,
+      "duration": 5.599999999999909
+    },
+    {
+      "text": "so design, product, data science. They're building a directway into their platform and",
+      "start": 2323.24,
+      "duration": 6.0
+    },
+    {
+      "text": "standing up tools at scale. Andrew McNamara is the director of Applied AI at Shopify and in his",
+      "start": 2329.24,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "words, the speed is just crazy. Cod code has completely transformed how they build internal tools.",
+      "start": 2335.72,
+      "duration": 5.8400000000001455
+    },
+    {
+      "text": "Another example is Mercado Libre. They're Latin America's most popular e-commerce platform.",
+      "start": 2342.92,
+      "duration": 6.239999999999782
+    },
+    {
+      "text": "They serve over 100 million buyers. Their org is 23,000 engineers and everyone runs on Cod code.",
+      "start": 2349.16,
+      "duration": 7.920000000000073
+    },
+    {
+      "text": "When that happens across an org, the work itself changes shape. Engineers are pointing agents",
+      "start": 2358.6,
+      "duration": 5.599999999999909
+    },
+    {
+      "text": "at tech debt that people haven't touched in a long time and people don't have time for.",
+      "start": 2364.2,
+      "duration": 4.0
+    },
+    {
+      "text": "It's reviewed more than 500,000 PRs with human oversight and modernized more than 9,000 apps.",
+      "start": 2369.08,
+      "duration": 6.639999999999873
+    },
+    {
+      "text": "Oscar Mullin, who leads technology, is aiming for 90% autonomous coding and fully of agent-driven",
+      "start": 2376.52,
+      "duration": 7.199999999999818
+    },
+    {
+      "text": "PR loop by Q3 of this year and we hear this from many others across the industry.",
+      "start": 2383.72,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "The detail I love the most here actually isn't this number. It's not a lot of the managers and",
+      "start": 2390.04,
+      "duration": 5.599999999999909
+    },
+    {
+      "text": "VPs we talk to are like getting their hands dirty in the code base again. Cod code is putting",
+      "start": 2395.64,
+      "duration": 6.639999999999873
+    },
+    {
+      "text": "coding back in the hands of people who've spent the last decades on roadmaps and reviews and now",
+      "start": 2402.28,
+      "duration": 6.400000000000091
+    },
+    {
+      "text": "they're back building. We see this across the industry, millions of developers are getting more",
+      "start": 2408.6800000000003,
+      "duration": 6.1599999999998545
+    },
+    {
+      "text": "product ships at a higher quality than before. Now let's see what this actually looks like in practice.",
+      "start": 2414.84,
+      "duration": 6.559999999999945
+    },
+    {
+      "text": "To take you through it, please welcome the head of Cod code, Boris Churney.",
+      "start": 2421.4,
+      "duration": 10.0
+    },
+    {
+      "text": "Thanks, Cod. Can we do a quick selfie?",
+      "start": 2432.6800000000003,
+      "duration": 5.839999999999691
+    },
+    {
+      "text": "Whew, all right. Before I jump into this demo, I just want to mention something.",
+      "start": 2445.2400000000002,
+      "duration": 6.800000000000182
+    },
+    {
+      "text": "Everything that we're showing today still feels magical to me and I work on Quadgoode every day.",
+      "start": 2453.0,
+      "duration": 6.2400000000002365
+    },
+    {
+      "text": "Even in Anthropic, we share screenshots back and forth of the cool things that people are building",
+      "start": 2460.2,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "with Quad and things that people are doing in the wild and honestly I just feel excited to be",
+      "start": 2465.72,
+      "duration": 6.400000000000091
+    },
+    {
+      "text": "on this journey together discovering all of this. So today I'm excited to share a few more",
+      "start": 2472.12,
+      "duration": 6.880000000000109
+    },
+    {
+      "text": "examples of what this looks like. Unfortunately, we can't all work in the winner-tron business.",
+      "start": 2479.0,
+      "duration": 9.759999999999764
+    },
+    {
+      "text": "So for this demo, let's imagine that we're an engineer at Acme Pay and it's a payments infrastructure",
+      "start": 2490.04,
+      "duration": 6.0
+    },
+    {
+      "text": "company. We're going to start the Quad desktop app and we're going to start by working on a single",
+      "start": 2496.04,
+      "duration": 7.039999999999964
+    },
+    {
+      "text": "task. In this session, Cod's working on adding refunds to Acme's merchant dashboard.",
+      "start": 2503.08,
+      "duration": 6.0
+    },
+    {
+      "text": "It's building a full implementation item potency so a duplicate webhook doesn't double refund",
+      "start": 2509.7999999999997,
+      "duration": 6.2400000000002365
+    },
+    {
+      "text": "a merchant. There is multi-currency handling across all the regions Acme serves and audit logging",
+      "start": 2516.04,
+      "duration": 6.880000000000109
+    },
+    {
+      "text": "for the compliance team. It writes the implementation and it's going to verify its own work.",
+      "start": 2522.92,
+      "duration": 6.7199999999998
+    },
+    {
+      "text": "Quad pulls up the merchant dashboard. It triggers a refund.",
+      "start": 2531.16,
+      "duration": 3.8400000000001455
+    },
+    {
+      "text": "And",
+      "start": 2540.04,
+      "duration": 0.5599999999999454
+    },
+    {
+      "text": "there's no success toast. That's a real edge case. Quad sees the failure. It traces a back-to-race",
+      "start": 2540.92,
+      "duration": 13.919999999999618
+    },
+    {
+      "text": "condition in the optimistic update. It fixes it and it's going to verify that it actually works in",
+      "start": 2554.8399999999997,
+      "duration": 6.800000000000182
+    },
+    {
+      "text": "a browser before it calls the task done. Now let's zoom out. This session wasn't running alone.",
+      "start": 2561.64,
+      "duration": 12.960000000000036
+    },
+    {
+      "text": "It's actually one of many sessions that were all running in parallel and being managed in parallel.",
+      "start": 2574.6,
+      "duration": 7.199999999999818
+    },
+    {
+      "text": "In the Quad desktop app, you can now see all your quad code sessions, which ones are running,",
+      "start": 2583.48,
+      "duration": 4.879999999999654
+    },
+    {
+      "text": "which ones need your input, and which have PRs that have already been merged and closed.",
+      "start": 2589.1600000000003,
+      "duration": 5.679999999999836
+    },
+    {
+      "text": "Synchronous coding is now just a slice of what's happening at any given moment.",
+      "start": 2599.6400000000003,
+      "duration": 4.7199999999998
+    },
+    {
+      "text": "And we think that going forward, a lot more code is going to start to be written in an A sync way.",
+      "start": 2604.92,
+      "duration": 4.800000000000182
+    },
+    {
+      "text": "And this is why we keep talking about verification. If Claude can check its work,",
+      "start": 2611.08,
+      "duration": 4.320000000000164
+    },
+    {
+      "text": "you can just let it run while you work on something else and you come back to a fully working result.",
+      "start": 2615.96,
+      "duration": 5.119999999999891
+    },
+    {
+      "text": "And for me personally, a lot of my code nowadays is written by routines. I'm not the one doing the",
+      "start": 2622.28,
+      "duration": 5.920000000000073
+    },
+    {
+      "text": "prompting. I'm the one creating a routine that does the prompting. For engineers in the room,",
+      "start": 2628.2000000000003,
+      "duration": 6.399999999999636
+    },
+    {
+      "text": "think of it like a higher order function. Routines are a higher order prompt.",
+      "start": 2634.6,
+      "duration": 3.8400000000001455
+    },
+    {
+      "text": "For example, the refund session that we just looked at, a teammate filed the GitHub issue overnight,",
+      "start": 2638.6,
+      "duration": 8.480000000000018
+    },
+    {
+      "text": "a routine watching the repo picked it up A sync and then kicked off the work in quad.",
+      "start": 2648.04,
+      "duration": 4.880000000000109
+    },
+    {
+      "text": "With routines, developers can set up A sync automations and wake up to PRs that are ready to merge.",
+      "start": 2654.04,
+      "duration": 6.160000000000309
+    },
+    {
+      "text": "Here's our routines view. Routines can be run on a schedule. They can be kicked off by webhooks",
+      "start": 2660.68,
+      "duration": 9.920000000000073
+    },
+    {
+      "text": "or they can even be kicked off by arbitrary API calls. You can run them locally on your machine",
+      "start": 2670.6,
+      "duration": 6.400000000000091
+    },
+    {
+      "text": "or on remote cloud compute.",
+      "start": 2677.0,
+      "duration": 2.0799999999999272
+    },
+    {
+      "text": "Let's look at one more feature. This is CI AutoFix that Kat talked about earlier.",
+      "start": 2679.08,
+      "duration": 16.480000000000018
+    },
+    {
+      "text": "And what it's doing is it's watching the PR, the prior session just opened.",
+      "start": 2696.2799999999997,
+      "duration": 4.5600000000004
+    },
+    {
+      "text": "It's job is to babysit the PR to get it all the way to production. It's going to auto fix any",
+      "start": 2701.7999999999997,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "comments from code review and security review. It's going to auto fix CI and it's going to auto rebase",
+      "start": 2707.32,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "if there's merge complex. And look at what just happened. CI flaked on the network timeout.",
+      "start": 2712.84,
+      "duration": 5.599999999999909
+    },
+    {
+      "text": "The routine woke up, it diagnosed it as a known info issue. It retried the job and outscreen.",
+      "start": 2719.2400000000002,
+      "duration": 6.079999999999927
+    },
+    {
+      "text": "And actually in the cloud code code base, we have it not just retry it. We have it fix the route",
+      "start": 2726.6800000000003,
+      "duration": 3.4400000000000546
+    },
+    {
+      "text": "cause every time. Then Shrineer who owns the PR is never going to see a red X and that work is off",
+      "start": 2730.12,
+      "duration": 7.599999999999909
+    },
+    {
+      "text": "their plate. That's the shift. The default isn't I'm going to prompt cloud code. The default is now",
+      "start": 2737.72,
+      "duration": 10.079999999999927
+    },
+    {
+      "text": "I will have I will have cloud prompt cloud code. Everything you just saw is available today,",
+      "start": 2747.7999999999997,
+      "duration": 7.920000000000073
+    },
+    {
+      "text": "including routines, the latest updates, the cloud desktop app. We're excited for you to try it out",
+      "start": 2756.4399999999996,
+      "duration": 6.0
+    },
+    {
+      "text": "and let us know what you think. We hope these features continue to close the gap between your ideas",
+      "start": 2762.4399999999996,
+      "duration": 7.040000000000418
+    },
+    {
+      "text": "and shipping products. And that's really what every talk today was pointing out.",
+      "start": 2769.48,
+      "duration": 7.679999999999836
+    },
+    {
+      "text": "Diane's capability curve, Antioen Caitlin's agents that grade and improve themselves.",
+      "start": 2778.04,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "What Kat and I just showed you, these are three layers of one story. The capabilities are ready",
+      "start": 2783.64,
+      "duration": 6.559999999999945
+    },
+    {
+      "text": "here. The gap left is how fast we put it to work. I encourage you to spend the rest of today",
+      "start": 2790.2,
+      "duration": 7.519999999999982
+    },
+    {
+      "text": "exploring these layers. Research talks if you're evaluating the models,",
+      "start": 2797.72,
+      "duration": 4.320000000000164
+    },
+    {
+      "text": "cloud platform sessions if you're building for your users, or cloud code workshops if you want",
+      "start": 2802.84,
+      "duration": 6.239999999999782
+    },
+    {
+      "text": "to learn more ways to bring cloud into your day-to-day development work.",
+      "start": 2809.08,
+      "duration": 2.800000000000182
+    },
+    {
+      "text": "Diane, go deep and start building with us. Thank you.",
+      "start": 2813.4,
+      "duration": 5.679999999999836
+    }
+  ]
+}

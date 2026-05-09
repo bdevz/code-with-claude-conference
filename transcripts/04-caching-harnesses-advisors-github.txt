@@ -1,0 +1,166 @@
+# Caching, Harnesses, and Advisors: Building on Claude at GitHub Scale
+# Speakers: Mario Rodriguez, Brad Abrams
+# YouTube: https://www.youtube.com/watch?v=E9gaQHrw_rg
+# Method: whisper-base
+# ============================================================
+
+[0:00] Oh
+[0:30] Please welcome to the stage members of technical staff of Anthropic, Jess Yan and Lance Mark.
+[1:00] Hey everyone, hope everyone's having a great time at Code with Clot. I'm Jess Yan, product for
+[1:12] Clot Manage Agents. I'm Lance Martin, DevX team and I do whatever Jess tells me. That's news to me.
+[1:18] But today we have a great agenda for you guys. First we'll be starting with the AI
+[1:24] exponential and how that has materially changed to agentic development. We'll talk about the
+[1:29] motivations for why you built Clot Manage Agents, a deep dive into the primitives, a couple of
+[1:35] demos to bring some sizzle to life, and then we'll walk you through our getting started resources
+[1:40] so that you can start building some agents of your own. All right, so we're all familiar with how
+[1:47] our model capabilities are increasing exponentially. But as these capabilities increase, so do the task
+[1:53] horizons and the complexity of the work that we're delegating to our agents. We're seeing that the
+[1:59] bottleneck is increasingly infrastructure and not intelligence. So a couple years ago, you might
+[2:07] have had Opus write and test a single component. You might be testing a debug a flaky test suite.
+[2:15] And this would be minutes, maybe an hour of focus work, you'd be steering it heavily along the
+[2:20] way and you'd be correcting it as it went off course. More recently with our latest models, we're seeing
+[2:27] that people are running things overnight, walking away, waking up the next morning and seeing that
+[2:32] their entire linear backlog has been resolved by an agent. In the not too distant future, we might
+[2:39] see agents take on work that historically took quarters of teams working on it. Multi-agent
+[2:45] coordinated teams will be running a full M&A pipeline and to end. And as tasks evolve from prompts
+[2:53] to hours and hours and days of work, we need not just prompting scaffolding, but a true
+[2:59] agentic runtime. That's right. With managed agents, one of the main things we've solved is reliability
+[3:07] and security. So with long horizon tasks, these become much greater issues. You've been agents
+[3:12] working for hours, weeks or days and need to be reliable. You also need to be secure.
+[3:21] And also new interaction modes become possible when you have agents working over long time horizons.
+[3:26] So for example, with chat bots, there's pretty instantaneous or short horizon interactions.
+[3:33] Logarized agents require something we call outcome-oriented tasks. You give an agent a task
+[3:39] and an outcome like a rubric that indicates what completion means. We also need the ability for agents
+[3:45] to stop and resume over the course of long execution, potentially to ask questions to clarify
+[3:49] their work. Famously, start and resume is the most human like of interaction patterns because
+[3:55] there's nothing more human than procrastination. Right. So it's clear that we expect a lot of our
+[4:01] agents. And that means historically, we've pushed that burden onto you guys, the developers. We've
+[4:06] expected a lot of you as well. In research that we conducted prior to launching managed agents,
+[4:12] we found that developers were seriously struggling. So one in three were struggling with context
+[4:19] management. Context at the right time can be incredibly powerful. It's the knowledge that the
+[4:24] agent needs to do work. But context at the wrong time can be a huge distraction. Half of our
+[4:31] developers were citing that infra concerns were their number one production blocker. This is some
+[4:35] of the concerns that Lance was talking about. About credential management, security and access,
+[4:41] keeping a human in the loop. And then lastly, a majority of our users are saying that their agents
+[4:47] are running with no formal observability. These agents are running off of predictive models,
+[4:53] randomized outputs. And this is very unlike traditional software development of the past. How do
+[4:59] you know if your agent is doing something good if it is producing random or probabilistic outputs?
+[5:07] So enter a cloud manage agents. We built this platform so that you don't have to. We combined
+[5:14] infrastructure and harness. So tool permissioning, tool execution, automatic context management,
+[5:20] check pointing retries with foundational building blocks that Lance will go into in a bit later.
+[5:27] That makes it easy to understand how to compose a customizable agent quickly.
+[5:32] And then lastly, we paired it with a rich observability platform. We don't want these agents to be
+[5:37] running on vibes. You should be able to understand exactly what your agent is doing and how you can
+[5:42] improve it. Yeah, that's right. And so using manage agents is actually really simple. The mental
+[5:48] model is basically as follows. You're defining an agent. Aging you can think of as a configuration.
+[5:54] It has particular model. It has a prompt. It has tools. It has skills. You're laying that out.
+[6:00] And then you're allowing that agent to use an environment which you can figure. You can figure
+[6:04] the networking packages. And this is where the agent can for example write code. And any given
+[6:09] execution of the agent is a session. Now sessions can have resources. For example, get a repose.
+[6:14] They can have something like an outcome, which we'll talk about a little bit more later.
+[6:18] And these sessions emit events, which Jess will cover here briefly, that you can then handle
+[6:22] and process and use to understand what the agent is doing.
+[6:27] So let's walk the event topology. As agents do more and more complex tasks, the event types that
+[6:33] are produced are more and more complex as well. And so we've separated them into four broad categories.
+[6:40] So there are user events. You steer the agent, you guide it, you interrupt it, you define exit
+[6:46] criteria. There are agent events. These convey what the agent is doing. What tools it's running,
+[6:53] how it's compacting its context over time, who it's delegating to. There are session events,
+[6:59] which help you track the life cycle of your work. So is the agent running? Is it idle? Is it waiting
+[7:05] for your inputs? And then lastly, there are span events. This is broader instrumentation that
+[7:12] lets you group related events together. So we'll pivot to an example agent that we've built.
+[7:20] We call it Pascal. It runs on a hypothetical grocery store's dataset, a grocery store called
+[7:27] Justin Time. And it produces rich analytics and insights in minutes. Leveraging its pre-loaded
+[7:35] container loaded with a set of Python packages. You can see every event in console, and you can even
+[7:41] diagnose the event stream after the fact. So we'll walk through it with a bit of a demo.
+[7:47] So we're starting the agent execution right now. You can see that the events are updating real time
+[7:55] in console. And console supports a single pane of glass that lets you analyze the agent's configuration,
+[8:03] as well as its environment, as you're looking at the event produced. Pascal has started to cook.
+[8:10] It's starting to produce some outputs. It first starts with an analysis of the products.
+[8:16] We're learning that bananas are really, really popular. The second output that it'll create
+[8:23] is an analysis of the shoppers. And we're learning that Sunday morning is peak grocery time.
+[8:29] And lastly, my favorite output is a bit of a predictive model where it's analyzing what is the
+[8:35] reorder probability for a single customer given its demographic profile. Now that the agent has
+[8:41] finished its completion, the full event stream is available in console, and we can analyze its
+[8:46] performance. We offer debug agent in console so that you can look at the event stream,
+[8:52] analyze bottlenecks, figure out ways to improve the agent going forward, and take recommended actions.
+[8:58] So it looks like it has identified a few bottlenecks, which we can then go fix directly in
+[9:11] Cloud Code. Yeah, so what you saw is the console showing two really cool things. It's showing you
+[9:19] the trace for everything that happened in the session, and it allows you to analyze what happened
+[9:24] using Cloud to look at the session log and give you analytics insights and so forth.
+[9:28] Now how do you practically get started? First, I want to promote something that worked on quite a
+[9:32] bit is a skill built into Cloud Code and shipped globally. In Cloud Code today, if you used to
+[9:37] backslash Cloud.API, you'll access our skill, which understands managing it, manages it extremely
+[9:43] well. And I use this all the time. In fact, I don't write a lot of management code myself. I have
+[9:47] Cloud Code do it. It's a very nice trick, and I'll show you some very nice tricks later for how it
+[9:51] can also be used to grab session logs and so forth. It uses the CLI to grab those logs. CLI is
+[9:57] very powerful. It lets you configure agents. As for example, YAML files, which you can check in,
+[10:02] it allows you to grab sessions programmatically, which is very useful for code agents, and we also have
+[10:07] cookbooks. Our T'snal code. Yes. So this is what we've been building with since we launched, but I
+[10:14] wanted to also touch on some of the more advanced capabilities that we've been shipping over the last
+[10:18] couple weeks. Each one extends the capabilities of the agent experiences that you can offer.
+[10:25] So first, there's multi-agent orchestration. Cloud can clone itself. Cloud can delegate to
+[10:31] pre-configured additional agents. And this allows complex tasks to be decomposed into smaller units
+[10:38] that are achieved with better fidelity. We have outcomes, which we've talked about a little
+[10:44] bit earlier in this presentation, where Cloud iterates until it satisfies predefined exit criteria.
+[10:51] You define the goal, Cloud keeps going until it's finished. A couple weeks ago, we launched memory
+[10:56] to public beta. And with memory solutions, Cloud doesn't have to start each new session fresh. Instead,
+[11:04] it's reading and writing to persistent memory stores. And then lastly, today, my colleague Mahesh
+[11:10] announced our dreaming platform. Here, Cloud is reflecting and codifying new learnings into new memories.
+[11:17] Agents can literally improve between every single run. So we'll showcase another demo now that
+[11:25] showcases how Cloud manage agents uses outcomes and multi-agent to produce great outputs.
+[11:33] Previously, so on console, our analysis of a single session,
+[11:36] Lansel walks through how we can do this programmatically at scale through the course of multiple sessions.
+[11:42] Yeah, so this is actually one of the most fun demos I'd have built for this conference. And
+[11:46] it came from a number of weeks ago, Angela, her head of product, actually prompted me with question,
+[11:52] what would the AGI-pilled CEO have at his disposal, his heart disposal? So this is an interface,
+[11:57] where you just type in a question. It will query fake organizational data in render visualizations
+[12:03] based upon the input for anything that this fake CEO wants to know. If you use, for example,
+[12:08] the Cloud app, you understand artifacts. It's basically just cloud producing SVG and rendering that
+[12:14] in this case in a browser as a visualization. So we'll show this right now.
+[12:19] Now, all I'm doing is I set up a manage agent. You can see session, it has a sandbox,
+[12:24] orchestration to handle things like retries. I'm giving it one custom tool. The ability to render
+[12:30] code to a browser. And what's going to do is based upon the user's input, it's going to render
+[12:36] visualization. We'll see that in a bit, which will show different, for example, graphs or tables
+[12:41] based upon what this fake CEO wants to know. Now, this is where I used outcomes. And I want to
+[12:50] make sure this is really clear because I thought this was really cool. So outcomes allows you
+[12:55] specify a rubric. You're passing instructions, which means the agent runs. And when the agent finishes
+[13:02] a separate sub agent spins up, looks at the artifacts produced, in this case, my page. And,
+[13:09] for example, in this case, I specified, produce timing and take a screenshot. Do an analysis,
+[13:15] send those analysis back to the main agent. So what was really cool here is I used outcomes
+[13:21] to make this much faster. As you'll see shortly, the CEO will ask a question, it's going to render
+[13:26] visualizations. And I want it to be fast. And I used outcomes to do that. Now, one nice thing is when
+[13:33] I kick off a run with outcomes, the manager will iterate against that outcome over time. And when
+[13:40] it finishes, in my particular case, I would look at the result, see the dashboard. And I might
+[13:45] have feedback. I say, I don't like this. What I would do is I would then tell Cloud Code, my feedback.
+[13:52] And it could use our CLI to pull the session log, reflect on the session, look at the rubric,
+[13:57] look at the agent instructions, update those and kick off a new session. This is what I call the
+[14:02] outer loop. These two things work together really nicely. You have an interloop that's using
+[14:05] outcomes with manage agents, give it a rubric, cook against that rubric, produce an output. And then
+[14:11] this outer loop is look at that output as a user and saying, okay, I don't like this. And
+[14:15] allowing, for example, the code agent, like Cloud Code, to modify the rubric or modify instructions
+[14:20] and kick off a new session. So these two work really nicely together. And these are actually my
+[14:25] results. And you'll see the demo very shortly. I start with a pretty inefficient baseline. And
+[14:30] these are all discovered autonomously with manage agent just using the rubric to optimize timing.
+[14:36] It figured out how to optimize or basically parallelize tool calls. It figured out to use fast
+[14:41] mode, perform prop optimization and for inputs that produce multiple charts. It uses multi agent,
+[14:47] which saves your own seven seconds, going from around 37 seconds down to 10 seconds for rendering.
+[14:52] And all figured out autonomously with a manage agent using outcomes.
+[15:00] So now we can see the results. Here's boss agent in action. We're able to analyze top line
+[15:06] metrics. Yep. And I'm glad my music got included here.
+[15:11] Did Cloud make that music? Yes. Nice.
+[15:16] Yeah, so this one is actually cool. This is actually using multi agent to produce three
+[15:19] visualization simultaneously on my hypothetical, AGI-pilled CEO dashboard.
+[15:26] Cool.
+[15:33] So I want to wrap some of these demos with just saying that the process of building Cloud
+[15:39] managed agents was made so much more meaningful because we were working with users like you.
+[15:45] Throughout the whole course of this whole build of the platform, we got to partner with
+[15:51] super innovative, uh, agente partners who are trying to use Cloud to extend the capabilities
+[15:56] other platforms. So Asana and Noosh and our highlighted here, but we we heard feedback from
+[16:02] all of you guys throughout the course of our, uh, public release. And it's been so gratifying to
+[16:08] see what you guys are building on top of our platform. Um, we're really excited to help you
+[16:12] guys ship faster and faster. Um, we're excited to keep pushing this platform forward. And, um,
+[16:18] please always reach out to us if you have feedback. Um, these QR codes are where you can get started.
+[16:25] So one links to our developer docs, uh, one links to a rich interactive quick start where
+[16:32] where you're able to walk our primitives and build an agent in minutes.
+[16:37] And then yeah, just another thank you to our great developer community.
+[16:41] Yeah, thank you.

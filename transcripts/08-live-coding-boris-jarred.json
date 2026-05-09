@@ -1,0 +1,2341 @@
+{
+  "session": {
+    "id": "08-live-coding-boris-jarred",
+    "title": "Live Coding Session with Boris Cherny and Jarred Sumner",
+    "speakers": "Boris Cherny, Jarred Sumner",
+    "video_id": "bJKdXhnw7NU"
+  },
+  "method": "whisper-base",
+  "transcript": [
+    {
+      "text": "Hurry up!",
+      "start": 0.0,
+      "duration": 23.8
+    },
+    {
+      "text": "Please welcome to the stage CEO of Versel, Guillermo Rauch, and head of product cloud platform",
+      "start": 60.0,
+      "duration": 18.960000000000008
+    },
+    {
+      "text": "Adian Thoropik, Angela Jai.",
+      "start": 78.96,
+      "duration": 2.0
+    },
+    {
+      "text": "Gee, thanks for joining us.",
+      "start": 89.83999999999999,
+      "duration": 1.4000000000000057
+    },
+    {
+      "text": "It's great to be here.",
+      "start": 91.24,
+      "duration": 1.0400000000000063
+    },
+    {
+      "text": "IRL.",
+      "start": 92.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Yes, she has sent me many requests for things over text.",
+      "start": 93.28,
+      "duration": 5.280000000000001
+    },
+    {
+      "text": "So now we can do this in person in front of a bunch of people.",
+      "start": 98.56,
+      "duration": 3.9599999999999937
+    },
+    {
+      "text": "All right, folks.",
+      "start": 102.52,
+      "duration": 0.9599999999999937
+    },
+    {
+      "text": "So I'm Angela.",
+      "start": 103.47999999999999,
+      "duration": 1.3599999999999994
+    },
+    {
+      "text": "I'm from Renthoropik.",
+      "start": 104.83999999999999,
+      "duration": 0.7999999999999972
+    },
+    {
+      "text": "And everyone knows Gee.",
+      "start": 105.64,
+      "duration": 3.239999999999995
+    },
+    {
+      "text": "Incredible, incredible.",
+      "start": 108.88,
+      "duration": 1.2000000000000028
+    },
+    {
+      "text": "I think thinker, builder, creator of some of the most popular technologies.",
+      "start": 110.08,
+      "duration": 6.200000000000003
+    },
+    {
+      "text": "And I think been really incredible to actually see Versel become a place and a provider of technology",
+      "start": 116.28,
+      "duration": 7.640000000000001
+    },
+    {
+      "text": "that almost so many startups and so many creators and builders have come to to actually build",
+      "start": 123.92,
+      "duration": 5.480000000000004
+    },
+    {
+      "text": "their agents, build their products, experience a lot of the kind of more, I think, like,",
+      "start": 129.4,
+      "duration": 4.439999999999998
+    },
+    {
+      "text": "EGI-pilled types of experiences out there.",
+      "start": 133.84,
+      "duration": 4.680000000000007
+    },
+    {
+      "text": "I actually would love to maybe kick us off with kind of your point of view on how you've",
+      "start": 138.52,
+      "duration": 5.400000000000006
+    },
+    {
+      "text": "seen kind of Versel like transform.",
+      "start": 143.92000000000002,
+      "duration": 3.039999999999992
+    },
+    {
+      "text": "And I know you've kind of publicly talked a little bit about, or actually a lot about,",
+      "start": 146.96,
+      "duration": 3.680000000000007
+    },
+    {
+      "text": "how AI is super transformative to technology, super transformative to the way that we build",
+      "start": 150.64000000000001,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "these things.",
+      "start": 154.16,
+      "duration": 1.4800000000000182
+    },
+    {
+      "text": "And maybe give your perspective on how Versel sees that and how you kind of take that",
+      "start": 155.64000000000001,
+      "duration": 5.239999999999981
+    },
+    {
+      "text": "in internally as well.",
+      "start": 160.88,
+      "duration": 1.200000000000017
+    },
+    {
+      "text": "Yeah, it's interesting because when Versel was born, the idea was to remove any friction",
+      "start": 162.64000000000001,
+      "duration": 6.599999999999994
+    },
+    {
+      "text": "between an idea and bring it online.",
+      "start": 169.24,
+      "duration": 2.4000000000000057
+    },
+    {
+      "text": "Love that.",
+      "start": 171.64000000000001,
+      "duration": 1.0
+    },
+    {
+      "text": "And the tools that we had to do that were, I mean, maybe to summarize it, it was developer",
+      "start": 172.64000000000001,
+      "duration": 4.039999999999992
+    },
+    {
+      "text": "experience.",
+      "start": 176.68,
+      "duration": 1.3199999999999932
+    },
+    {
+      "text": "Many people credit us with introducing the developer experience obsession to cloud infrastructure.",
+      "start": 178.0,
+      "duration": 7.400000000000006
+    },
+    {
+      "text": "And the mission was to just make it more generally available.",
+      "start": 185.4,
+      "duration": 2.640000000000015
+    },
+    {
+      "text": "Like, if you only knew front end, for example, React was the bet that we placed for the",
+      "start": 188.04,
+      "duration": 5.280000000000001
+    },
+    {
+      "text": "most part of the time.",
+      "start": 193.32,
+      "duration": 1.0
+    },
+    {
+      "text": "If you could only learn JavaScript and React, now maybe you can wield infrastructure that",
+      "start": 194.32,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "before that was only available to the massive mega manga or fang or whatever you call them",
+      "start": 200.07999999999998,
+      "duration": 7.439999999999998
+    },
+    {
+      "text": "this days, those kind of massive corporations.",
+      "start": 207.51999999999998,
+      "duration": 4.0800000000000125
+    },
+    {
+      "text": "And fast forward to today, I think we're still focused on this idea of bridging idea",
+      "start": 211.6,
+      "duration": 4.9199999999999875
+    },
+    {
+      "text": "to reality, but we have these new amazing superpowers.",
+      "start": 216.52,
+      "duration": 4.840000000000003
+    },
+    {
+      "text": "It's like you've been playing an RPG game and super weapons draft.",
+      "start": 221.36,
+      "duration": 3.4799999999999898
+    },
+    {
+      "text": "And that's agents and AI.",
+      "start": 224.84,
+      "duration": 2.280000000000001
+    },
+    {
+      "text": "So I spend a lot of my time this days thinking about agent ergonomics and the developer experience",
+      "start": 227.12,
+      "duration": 6.560000000000002
+    },
+    {
+      "text": "for agents.",
+      "start": 233.68,
+      "duration": 1.759999999999991
+    },
+    {
+      "text": "And we're now living in a reality where that group of people that it could deploy to the",
+      "start": 235.44,
+      "duration": 4.360000000000014
+    },
+    {
+      "text": "cloud is infinitely bigger, right?",
+      "start": 239.8,
+      "duration": 3.280000000000001
+    },
+    {
+      "text": "The tools like VZero and Cloud Code, you know, you hear every single day of your life now",
+      "start": 243.08,
+      "duration": 4.9199999999999875
+    },
+    {
+      "text": "that everybody can ship.",
+      "start": 248.0,
+      "duration": 2.1200000000000045
+    },
+    {
+      "text": "So it's been an accelerant of our mission, but it's really changed how we think about",
+      "start": 250.12,
+      "duration": 4.600000000000023
+    },
+    {
+      "text": "building.",
+      "start": 254.72000000000003,
+      "duration": 1.0
+    },
+    {
+      "text": "And the thing that we're narrowly focused on building now is what we call agent infrastructure.",
+      "start": 255.72000000000003,
+      "duration": 4.9599999999999795
+    },
+    {
+      "text": "So being the best partner infrastructure to tools like Cloud Code, helping you deploy",
+      "start": 260.68,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "agents, and then also turning the infight self into an agent.",
+      "start": 266.92,
+      "duration": 5.1200000000000045
+    },
+    {
+      "text": "Being, think of, imagine if the cloud itself can self heal, self optimize, self configure,",
+      "start": 272.04,
+      "duration": 6.720000000000027
+    },
+    {
+      "text": "and so on.",
+      "start": 278.76000000000005,
+      "duration": 1.0
+    },
+    {
+      "text": "That's incredible.",
+      "start": 279.76000000000005,
+      "duration": 1.7199999999999704
+    },
+    {
+      "text": "I think one of the things that really stuck with me and some of the, I think concepts",
+      "start": 281.48,
+      "duration": 4.759999999999991
+    },
+    {
+      "text": "that you've kind of described publicly has been the idea of like sort of a AI software",
+      "start": 286.24,
+      "duration": 4.319999999999993
+    },
+    {
+      "text": "factory.",
+      "start": 290.56,
+      "duration": 1.0
+    },
+    {
+      "text": "And I know VZero has been, I think many of us know you for incredible products that you",
+      "start": 291.56,
+      "duration": 3.920000000000016
+    },
+    {
+      "text": "put out there for builders, but also even internally.",
+      "start": 295.48,
+      "duration": 2.8000000000000114
+    },
+    {
+      "text": "I think you guys are incredibly agent-pilled and very, very fast-paced and very innovative",
+      "start": 298.28,
+      "duration": 6.439999999999998
+    },
+    {
+      "text": "in that space and would love to kind of hear how do you guys create agents internally,",
+      "start": 304.71999999999997,
+      "duration": 3.8000000000000114
+    },
+    {
+      "text": "even for yourselves and your own workflows?",
+      "start": 308.52,
+      "duration": 2.319999999999993
+    },
+    {
+      "text": "Yeah, we're very agent-pilled because we live through the experience of using agents",
+      "start": 310.84,
+      "duration": 5.480000000000018
+    },
+    {
+      "text": "and becoming more productive ourselves, right?",
+      "start": 316.32,
+      "duration": 2.359999999999957
+    },
+    {
+      "text": "One of the core thesis of our product development philosophy is, you know, we try to think,",
+      "start": 318.67999999999995,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "we try a lot of things internally at a sell.",
+      "start": 323.4,
+      "duration": 2.5600000000000023
+    },
+    {
+      "text": "And whenever something works, we become big advocates, we build around it.",
+      "start": 325.96,
+      "duration": 4.759999999999991
+    },
+    {
+      "text": "So I remember, for example, when I first got access to Cloud Code, a preview release,",
+      "start": 330.71999999999997,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "Mikey invited me to it.",
+      "start": 335.68,
+      "duration": 1.599999999999966
+    },
+    {
+      "text": "And I grew very strong conviction that it wasn't just going to be, for example, front-end",
+      "start": 337.28,
+      "duration": 4.600000000000023
+    },
+    {
+      "text": "engineering.",
+      "start": 341.88,
+      "duration": 1.0
+    },
+    {
+      "text": "It wasn't just going to be, you know, auto completion on a code editor that this was fundamentally",
+      "start": 342.88,
+      "duration": 6.0
+    },
+    {
+      "text": "a new way of even automating your computer and your operating system, that the CLI was",
+      "start": 348.88,
+      "duration": 5.919999999999959
+    },
+    {
+      "text": "a very beautiful layer of abstraction to sort of agentify everything.",
+      "start": 354.8,
+      "duration": 4.0400000000000205
+    },
+    {
+      "text": "And what I did is I told the entire company, you know, unlimited token budget, go and",
+      "start": 358.84000000000003,
+      "duration": 4.839999999999975
+    },
+    {
+      "text": "use all of these tools.",
+      "start": 363.68,
+      "duration": 2.1200000000000045
+    },
+    {
+      "text": "And one of the things that's happened since then, that thing has surprised me and has",
+      "start": 365.8,
+      "duration": 3.3600000000000136
+    },
+    {
+      "text": "formed and crystallized this idea of the AI software factory, is that people have used",
+      "start": 369.16,
+      "duration": 4.519999999999982
+    },
+    {
+      "text": "tools like Cloud Code and V0 to build their own tools.",
+      "start": 373.68,
+      "duration": 3.680000000000007
+    },
+    {
+      "text": "Yeah.",
+      "start": 377.36,
+      "duration": 1.0
+    },
+    {
+      "text": "For example, when Ralph Wiggum kind of became a thing, I remember walking past one of our",
+      "start": 378.36,
+      "duration": 4.9599999999999795
+    },
+    {
+      "text": "engineers that are off, and he was like, what is that?",
+      "start": 383.32,
+      "duration": 3.0
+    },
+    {
+      "text": "What is that software that you have running?",
+      "start": 386.32,
+      "duration": 1.4800000000000182
+    },
+    {
+      "text": "I was like, oh, I created my own sort of like little like AI coding environment.",
+      "start": 387.8,
+      "duration": 4.8799999999999955
+    },
+    {
+      "text": "So I experienced that this idea that if software development costs go down, people are going",
+      "start": 392.68,
+      "duration": 5.71999999999997
+    },
+    {
+      "text": "to reassemble all of these blocks and give birth to new tools and new ways of scaling their",
+      "start": 398.4,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "own productivity.",
+      "start": 404.15999999999997,
+      "duration": 1.5200000000000387
+    },
+    {
+      "text": "And then I saw that with our design team.",
+      "start": 405.68,
+      "duration": 2.7199999999999704
+    },
+    {
+      "text": "I've made this public on X, which has been kind of astonishing.",
+      "start": 408.4,
+      "duration": 3.2000000000000455
+    },
+    {
+      "text": "We have an internal tool called Leap, where designers at Versel decided, you know, I'm",
+      "start": 411.6,
+      "duration": 4.839999999999975
+    },
+    {
+      "text": "going to stop just reacting to Slack requests for design.",
+      "start": 416.44,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "I'm going to instead put out a tool, an internal tool that automates a lot of their work and",
+      "start": 420.92,
+      "duration": 5.1200000000000045
+    },
+    {
+      "text": "produces beautiful artifacts of work.",
+      "start": 426.04,
+      "duration": 2.4399999999999977
+    },
+    {
+      "text": "So we kind of have now a design factory of sorts.",
+      "start": 428.48,
+      "duration": 3.2800000000000296
+    },
+    {
+      "text": "And earlier this week, we kind of open sourced our security engineering factory, or I call",
+      "start": 431.76000000000005,
+      "duration": 5.67999999999995
+    },
+    {
+      "text": "it the QA and security check of the production line of software.",
+      "start": 437.44,
+      "duration": 4.600000000000023
+    },
+    {
+      "text": "And so we're now firmly in this world in which not only are you, you can just ship software,",
+      "start": 442.04,
+      "duration": 7.079999999999984
+    },
+    {
+      "text": "but now you can also create the most ergonomic tools possible for your own team.",
+      "start": 449.12,
+      "duration": 3.319999999999993
+    },
+    {
+      "text": "And I call this sort of the software factory.",
+      "start": 452.44,
+      "duration": 2.519999999999982
+    },
+    {
+      "text": "That's incredible.",
+      "start": 454.96,
+      "duration": 1.0
+    },
+    {
+      "text": "And I'm really curious, you know, just kind of follow up on that.",
+      "start": 455.96,
+      "duration": 1.9600000000000364
+    },
+    {
+      "text": "If you see a lot of, you know, this kind of creativity internally as a byproduct of the",
+      "start": 457.92,
+      "duration": 7.199999999999989
+    },
+    {
+      "text": "culture that you've created, or do you see it as, you know, just the fact that all these",
+      "start": 465.12,
+      "duration": 3.3600000000000136
+    },
+    {
+      "text": "tools are so easy to reach for.",
+      "start": 468.48,
+      "duration": 1.919999999999959
+    },
+    {
+      "text": "And so really just the imagination of all these folks is what's driving it.",
+      "start": 470.4,
+      "duration": 4.0
+    },
+    {
+      "text": "Yeah, I think part of it is cultural because we were all, everyone that comes to Versel",
+      "start": 474.4,
+      "duration": 5.0400000000000205
+    },
+    {
+      "text": "is highly motivated by this mission of creating the best possible tools in the world.",
+      "start": 479.44,
+      "duration": 5.680000000000007
+    },
+    {
+      "text": "That's awesome.",
+      "start": 485.12,
+      "duration": 1.0
+    },
+    {
+      "text": "And I can see a world where the best possible tools in the world today are not involving",
+      "start": 486.12,
+      "duration": 3.6399999999999864
+    },
+    {
+      "text": "agents in some way, shape, or form, right?",
+      "start": 489.76,
+      "duration": 2.4399999999999977
+    },
+    {
+      "text": "For example, for deep sec, the idea that, you know, it's not even just a tool where you",
+      "start": 492.2,
+      "duration": 5.600000000000023
+    },
+    {
+      "text": "are making your own code review faster.",
+      "start": 497.8,
+      "duration": 2.079999999999984
+    },
+    {
+      "text": "But the fact that you can spin up sandboxes in the cloud and automate your work to a degree",
+      "start": 499.88,
+      "duration": 5.800000000000011
+    },
+    {
+      "text": "that you had never would have been able to do by hand, right?",
+      "start": 505.68,
+      "duration": 2.839999999999975
+    },
+    {
+      "text": "Like we're talking about running thousands of sandboxes in parallel, testing out different",
+      "start": 508.52,
+      "duration": 4.1200000000000045
+    },
+    {
+      "text": "hypothesis.",
+      "start": 512.64,
+      "duration": 1.0
+    },
+    {
+      "text": "So I think there is the intersection between developer experience and the fact that",
+      "start": 513.64,
+      "duration": 4.440000000000055
+    },
+    {
+      "text": "Versel builds agent again for structures.",
+      "start": 518.08,
+      "duration": 2.5599999999999454
+    },
+    {
+      "text": "So I think people are finding creative ways to use this in front.",
+      "start": 520.64,
+      "duration": 3.240000000000009
+    },
+    {
+      "text": "We're talking about sandbox, workflows, AI gateway.",
+      "start": 523.88,
+      "duration": 3.840000000000032
+    },
+    {
+      "text": "We encourage people to test out multiple models.",
+      "start": 527.72,
+      "duration": 3.2799999999999727
+    },
+    {
+      "text": "And so I think if I were to share the recipe, I think a big part of this is creating a safe",
+      "start": 531.0,
+      "duration": 6.960000000000036
+    },
+    {
+      "text": "sandbox environment where people can create and deploy their own tools.",
+      "start": 537.96,
+      "duration": 6.080000000000041
+    },
+    {
+      "text": "And obviously this is the perfect partnership between, for example, Cloud Code and the Versel",
+      "start": 544.04,
+      "duration": 4.240000000000009
+    },
+    {
+      "text": "plugin.",
+      "start": 548.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 549.28,
+      "duration": 1.0
+    },
+    {
+      "text": "You know, if I just gave you an amazing, agent-like engineering tool, but the code lifts",
+      "start": 550.28,
+      "duration": 6.039999999999964
+    },
+    {
+      "text": "and dies in your own computer.",
+      "start": 556.3199999999999,
+      "duration": 2.4400000000000546
+    },
+    {
+      "text": "And there's no mechanism to share it with your colleagues.",
+      "start": 558.76,
+      "duration": 3.0399999999999636
+    },
+    {
+      "text": "There's no mechanism to deploy it securely to scale it.",
+      "start": 561.8,
+      "duration": 3.7999999999999545
+    },
+    {
+      "text": "Then you're just kind of like dying at the prototype stage.",
+      "start": 565.5999999999999,
+      "duration": 3.9600000000000364
+    },
+    {
+      "text": "But anyone that touches these tools wants to see their ideas come to life and hit production.",
+      "start": 569.56,
+      "duration": 4.32000000000005
+    },
+    {
+      "text": "Yeah, completely agree with that.",
+      "start": 573.88,
+      "duration": 2.0399999999999636
+    },
+    {
+      "text": "And super big fan of Versel sandboxes.",
+      "start": 575.92,
+      "duration": 3.0
+    },
+    {
+      "text": "All right, well, maybe we can take a step back in time a little bit.",
+      "start": 578.92,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "And I'm curious if you can take us back to the day, Opus 4.5 dropped.",
+      "start": 583.64,
+      "duration": 4.360000000000014
+    },
+    {
+      "text": "V0, I think known for incredible speed, beautiful production experiences.",
+      "start": 588.0,
+      "duration": 5.639999999999986
+    },
+    {
+      "text": "And you guys built in support like the same day.",
+      "start": 593.64,
+      "duration": 3.759999999999991
+    },
+    {
+      "text": "And really wanted to kind of get a sense for you of like, you know, what does ready really",
+      "start": 597.4,
+      "duration": 3.3999999999999773
+    },
+    {
+      "text": "mean for you as you kind of build in the months ahead to make that like day one experience",
+      "start": 600.8,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "so possible, so quick for users.",
+      "start": 606.0799999999999,
+      "duration": 2.0400000000000773
+    },
+    {
+      "text": "Yeah.",
+      "start": 608.12,
+      "duration": 1.0
+    },
+    {
+      "text": "I have a lot of lessons learned from the astonishing success of just upgrading the model,",
+      "start": 609.12,
+      "duration": 6.0
+    },
+    {
+      "text": "which obviously just upgrading the model I'll go into detail and it's not as easy as",
+      "start": 615.12,
+      "duration": 3.2799999999999727
+    },
+    {
+      "text": "it sounds.",
+      "start": 618.4,
+      "duration": 1.3999999999999773
+    },
+    {
+      "text": "But to give you some context, Versel AI gateway sort of this, I call it the CDN for tokens.",
+      "start": 619.8,
+      "duration": 6.639999999999986
+    },
+    {
+      "text": "And it aggregates a lot of the token usage of the millions and millions and millions of",
+      "start": 626.44,
+      "duration": 4.279999999999973
+    },
+    {
+      "text": "Versel customers.",
+      "start": 630.72,
+      "duration": 1.9200000000000728
+    },
+    {
+      "text": "And Opus tokens represent something like 20 something percent of usage on AI gateway.",
+      "start": 632.6400000000001,
+      "duration": 6.439999999999941
+    },
+    {
+      "text": "But they're actually upwards of 70 something percent of all spent on the AI gateway.",
+      "start": 639.08,
+      "duration": 7.480000000000018
+    },
+    {
+      "text": "By looking at the data that I have from so many different customers, the lesson that",
+      "start": 646.5600000000001,
+      "duration": 5.159999999999968
+    },
+    {
+      "text": "this strikes out to me is people really chase the best intelligence they can find.",
+      "start": 651.72,
+      "duration": 7.080000000000041
+    },
+    {
+      "text": "When Opus came out, we had this question of like, what is going to be the V0 default model?",
+      "start": 658.8000000000001,
+      "duration": 8.199999999999932
+    },
+    {
+      "text": "How quickly do we upgrade?",
+      "start": 667.0,
+      "duration": 1.4800000000000182
+    },
+    {
+      "text": "Do we give it to everybody?",
+      "start": 668.48,
+      "duration": 1.4800000000000182
+    },
+    {
+      "text": "And so it was a combination of one running the eVals to understand, you know, the product",
+      "start": 669.96,
+      "duration": 4.67999999999995
+    },
+    {
+      "text": "is getting better.",
+      "start": 674.64,
+      "duration": 1.5200000000000955
+    },
+    {
+      "text": "One of the surprises with Opus was actually that we could simplify the code base.",
+      "start": 676.1600000000001,
+      "duration": 4.639999999999986
+    },
+    {
+      "text": "We had added and documented a pretty extensive pipeline that did a lot to enhance intelligence",
+      "start": 680.8,
+      "duration": 7.039999999999964
+    },
+    {
+      "text": "of previous versions of models, including for example, we had a step of looking at the",
+      "start": 687.8399999999999,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "output and performing auto fixes because earlier versions of models were making a lot of",
+      "start": 693.5999999999999,
+      "duration": 5.280000000000086
+    },
+    {
+      "text": "syntactical mistakes.",
+      "start": 698.88,
+      "duration": 2.159999999999968
+    },
+    {
+      "text": "And they would produce errors in the application or they would slow down the agent loop.",
+      "start": 701.04,
+      "duration": 4.2000000000000455
+    },
+    {
+      "text": "And so one of the things that was striking to us is because this model is smarter, we",
+      "start": 705.24,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "could simplify the architecture of the product.",
+      "start": 708.76,
+      "duration": 2.840000000000032
+    },
+    {
+      "text": "The other thing was just superior taste.",
+      "start": 711.6,
+      "duration": 3.2799999999999727
+    },
+    {
+      "text": "So I remember giving a talk to the company of like, look, anytime I see AI get better,",
+      "start": 714.88,
+      "duration": 6.6200000000000045
+    },
+    {
+      "text": "I update priors.",
+      "start": 721.5,
+      "duration": 1.7799999999999727
+    },
+    {
+      "text": "And one of the priors that I had to update was can models actually produce tasteful outputs?",
+      "start": 723.28,
+      "duration": 5.639999999999986
+    },
+    {
+      "text": "And I think it was probably a fix in the model from like purple outputs to darker, versatile",
+      "start": 728.92,
+      "duration": 6.360000000000014
+    },
+    {
+      "text": "outputs.",
+      "start": 735.28,
+      "duration": 1.1599999999999682
+    },
+    {
+      "text": "But we also found that the model was very malleable.",
+      "start": 736.4399999999999,
+      "duration": 2.6800000000000637
+    },
+    {
+      "text": "So one of the value ads that we found with VZero is that we can really infuse a lot of",
+      "start": 739.12,
+      "duration": 3.7999999999999545
+    },
+    {
+      "text": "the best practices that we've learned over the last 10 years of design, of our own aesthetics,",
+      "start": 742.92,
+      "duration": 6.680000000000064
+    },
+    {
+      "text": "what makes for a better product.",
+      "start": 749.6,
+      "duration": 2.0
+    },
+    {
+      "text": "And so we kind of added that onto the model.",
+      "start": 751.6,
+      "duration": 3.3999999999999773
+    },
+    {
+      "text": "And then we do a lot of A, B testing.",
+      "start": 755.0,
+      "duration": 2.6000000000000227
+    },
+    {
+      "text": "So one of the capabilities of ourselves infrastructure is we make flags and experiments,",
+      "start": 757.6,
+      "duration": 6.239999999999895
+    },
+    {
+      "text": "a first class citizen of the platform.",
+      "start": 763.84,
+      "duration": 2.7999999999999545
+    },
+    {
+      "text": "So we're always testing things out.",
+      "start": 766.64,
+      "duration": 2.2000000000000455
+    },
+    {
+      "text": "And so I remember ramping up Opus really fast because the results were astonishing.",
+      "start": 768.84,
+      "duration": 4.759999999999991
+    },
+    {
+      "text": "I believe that since the beginning of the years, since our most recent anthropic model",
+      "start": 773.6,
+      "duration": 3.6399999999999864
+    },
+    {
+      "text": "upgrade, this is actually kind of an astonishing fact.",
+      "start": 777.24,
+      "duration": 3.2799999999999727
+    },
+    {
+      "text": "At credit spend on the product is up by 2x.",
+      "start": 780.52,
+      "duration": 3.1200000000000045
+    },
+    {
+      "text": "Wow.",
+      "start": 783.64,
+      "duration": 1.0
+    },
+    {
+      "text": "And this is a signal of not just like, oh, the outputs are amazing or it's more beautiful",
+      "start": 784.64,
+      "duration": 4.360000000000014
+    },
+    {
+      "text": "outputs, etc.",
+      "start": 789.0,
+      "duration": 1.6000000000000227
+    },
+    {
+      "text": "And it's also that you can go a lot further with more intelligent models, meaning that the",
+      "start": 790.6,
+      "duration": 5.440000000000055
+    },
+    {
+      "text": "ambition of every creator is to make their product as complete as possible.",
+      "start": 796.0400000000001,
+      "duration": 4.919999999999959
+    },
+    {
+      "text": "Production ready, secure, high quality, bug free, but also full stack.",
+      "start": 800.96,
+      "duration": 4.600000000000023
+    },
+    {
+      "text": "And so as we've been collaborating with you all and rolling out model upgrades, we've",
+      "start": 805.5600000000001,
+      "duration": 4.599999999999909
+    },
+    {
+      "text": "seen that the products that we create can become more complete and more ambitious.",
+      "start": 810.16,
+      "duration": 3.5200000000000955
+    },
+    {
+      "text": "That's awesome.",
+      "start": 813.6800000000001,
+      "duration": 1.1999999999999318
+    },
+    {
+      "text": "My team loves VZero.",
+      "start": 814.88,
+      "duration": 2.2800000000000864
+    },
+    {
+      "text": "They actually actively go to VZero first to get like a beautiful experience.",
+      "start": 817.16,
+      "duration": 4.399999999999977
+    },
+    {
+      "text": "They'll iterate there before they kind of bring it down.",
+      "start": 821.56,
+      "duration": 2.1200000000000045
+    },
+    {
+      "text": "One third of our signups have total signups and now come from VZero because it's really",
+      "start": 823.68,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "opened in a wide in the aperture to who can build or at least who can get started building.",
+      "start": 829.4399999999999,
+      "duration": 5.800000000000068
+    },
+    {
+      "text": "And nowadays we find that at any tech organization, the developer adjacent personas have seen",
+      "start": 835.24,
+      "duration": 6.1200000000000045
+    },
+    {
+      "text": "a ton of upside because in the past, they really weren't able to contribute directly",
+      "start": 841.36,
+      "duration": 3.9599999999999227
+    },
+    {
+      "text": "to software.",
+      "start": 845.3199999999999,
+      "duration": 1.1600000000000819
+    },
+    {
+      "text": "Now it's everybody in the company can say, here's my proposal or here's my improvement",
+      "start": 846.48,
+      "duration": 4.67999999999995
+    },
+    {
+      "text": "or here's the tool that I'm building.",
+      "start": 851.16,
+      "duration": 3.480000000000018
+    },
+    {
+      "text": "You mentioned this a little bit about the models with more intelligence.",
+      "start": 854.64,
+      "duration": 3.1200000000000045
+    },
+    {
+      "text": "You're able to go a bit further, have this kind of completeness in your product.",
+      "start": 857.76,
+      "duration": 3.2799999999999727
+    },
+    {
+      "text": "You've been talking about cleaning up your code of it to allow the model to sort of almost",
+      "start": 861.04,
+      "duration": 4.600000000000023
+    },
+    {
+      "text": "breathe a bit.",
+      "start": 865.64,
+      "duration": 1.0
+    },
+    {
+      "text": "I'm curious from maybe the VZero perspective or alternatively other agents that you've",
+      "start": 866.64,
+      "duration": 4.32000000000005
+    },
+    {
+      "text": "built.",
+      "start": 870.96,
+      "duration": 1.0
+    },
+    {
+      "text": "Where have you over engineered for maybe current generation of models?",
+      "start": 872.48,
+      "duration": 4.920000000000073
+    },
+    {
+      "text": "Maybe with some examples in that area and how you see that maybe changing or improving",
+      "start": 877.4000000000001,
+      "duration": 4.7999999999999545
+    },
+    {
+      "text": "as future generations of models come forward in order for you to get more completeness to",
+      "start": 882.2,
+      "duration": 6.600000000000023
+    },
+    {
+      "text": "the end user.",
+      "start": 888.8000000000001,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah, I think there's been a number of things.",
+      "start": 889.8000000000001,
+      "duration": 3.0
+    },
+    {
+      "text": "One is how many tools we would give the model.",
+      "start": 892.8000000000001,
+      "duration": 4.1200000000000045
+    },
+    {
+      "text": "We're trying to maybe at times over engineer a little bit in terms of building very",
+      "start": 896.9200000000001,
+      "duration": 4.719999999999914
+    },
+    {
+      "text": "specific sub agents or building very specific tools.",
+      "start": 901.64,
+      "duration": 4.360000000000014
+    },
+    {
+      "text": "When in reality, I think this has also been a thing that surprised me about Cloud Code,",
+      "start": 906.0,
+      "duration": 7.080000000000041
+    },
+    {
+      "text": "the model in combination with the sandbox can get so creative.",
+      "start": 913.08,
+      "duration": 6.079999999999927
+    },
+    {
+      "text": "Sometimes it gets almost like too creative.",
+      "start": 919.16,
+      "duration": 2.0
+    },
+    {
+      "text": "You read the commands that you generate and you're like, what did it just do?",
+      "start": 921.16,
+      "duration": 4.560000000000059
+    },
+    {
+      "text": "But that idea that the model or the agent can produce its own code to creatively solve",
+      "start": 925.72,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "a problem.",
+      "start": 932.2,
+      "duration": 1.0
+    },
+    {
+      "text": "So it's kind of crazy, right?",
+      "start": 933.2,
+      "duration": 2.0399999999999636
+    },
+    {
+      "text": "It's not just producing the and result code of the application that the user wants to",
+      "start": 935.24,
+      "duration": 4.1200000000000045
+    },
+    {
+      "text": "write.",
+      "start": 939.36,
+      "duration": 1.0
+    },
+    {
+      "text": "The model and the agent can write this intermediate steps to arrive to the right solution or to",
+      "start": 940.36,
+      "duration": 6.919999999999959
+    },
+    {
+      "text": "debug the output.",
+      "start": 947.28,
+      "duration": 2.240000000000009
+    },
+    {
+      "text": "So one of the big leaps in capability for us has been just embracing this idea of giving",
+      "start": 949.52,
+      "duration": 5.6400000000001
+    },
+    {
+      "text": "each agent its own computer.",
+      "start": 955.16,
+      "duration": 2.759999999999991
+    },
+    {
+      "text": "So the importance of the sandbox.",
+      "start": 957.92,
+      "duration": 2.560000000000059
+    },
+    {
+      "text": "And why is the sandbox?",
+      "start": 960.48,
+      "duration": 1.599999999999909
+    },
+    {
+      "text": "It's because if the model is writing code, it can get kind of nutty.",
+      "start": 962.0799999999999,
+      "duration": 5.8799999999999955
+    },
+    {
+      "text": "It could be any code.",
+      "start": 967.9599999999999,
+      "duration": 1.2800000000000864
+    },
+    {
+      "text": "So I think where we're now engineering more is around tool approvals.",
+      "start": 969.24,
+      "duration": 6.279999999999973
+    },
+    {
+      "text": "It's around creating the right security guard rails.",
+      "start": 975.52,
+      "duration": 2.439999999999941
+    },
+    {
+      "text": "I think there's a lot of be said about finding that sweet spot between security and operator",
+      "start": 977.9599999999999,
+      "duration": 5.920000000000073
+    },
+    {
+      "text": "oversight.",
+      "start": 983.88,
+      "duration": 1.0
+    },
+    {
+      "text": "And also not annoying the end user would like approve, approve, approve.",
+      "start": 984.88,
+      "duration": 3.9600000000000364
+    },
+    {
+      "text": "Sometimes even asking the user to approve commands that they don't understand.",
+      "start": 988.84,
+      "duration": 3.759999999999991
+    },
+    {
+      "text": "Here's a pearl inline script.",
+      "start": 992.6,
+      "duration": 1.67999999999995
+    },
+    {
+      "text": "Please approve it, right?",
+      "start": 994.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 995.28,
+      "duration": 1.0
+    },
+    {
+      "text": "And so I think finding that balance.",
+      "start": 996.28,
+      "duration": 1.759999999999991
+    },
+    {
+      "text": "So the sandbox and the computer for every agent is given us a tremendously big capability",
+      "start": 998.04,
+      "duration": 4.840000000000032
+    },
+    {
+      "text": "because we're able to reduce the number of fixed tools and just let those tools emerge",
+      "start": 1002.88,
+      "duration": 5.480000000000018
+    },
+    {
+      "text": "as part of the agentic process.",
+      "start": 1008.36,
+      "duration": 2.1200000000000045
+    },
+    {
+      "text": "This is also true about problem solving.",
+      "start": 1010.48,
+      "duration": 3.3600000000000136
+    },
+    {
+      "text": "I think in the early versions of these products, I was very much of the mindset that the human",
+      "start": 1013.84,
+      "duration": 4.759999999999991
+    },
+    {
+      "text": "engineer was the one that needed to be prepared to map out and confront all of the error scenarios",
+      "start": 1018.6,
+      "duration": 5.840000000000032
+    },
+    {
+      "text": "that your AI and agent tool can get into instead of again, that it emerged with novel solutions.",
+      "start": 1024.44,
+      "duration": 7.319999999999936
+    },
+    {
+      "text": "So a good example here would be we gave, we created this little CLI called agent browser.",
+      "start": 1031.76,
+      "duration": 7.400000000000091
+    },
+    {
+      "text": "So now the zero has the ability to write code.",
+      "start": 1039.16,
+      "duration": 3.6800000000000637
+    },
+    {
+      "text": "It knows really well how to use next Shias.",
+      "start": 1042.8400000000001,
+      "duration": 3.0799999999999272
+    },
+    {
+      "text": "And then if it finds that something is broken, it can use the browser to take a look at",
+      "start": 1045.92,
+      "duration": 5.559999999999945
+    },
+    {
+      "text": "the output.",
+      "start": 1051.48,
+      "duration": 1.0
+    },
+    {
+      "text": "It can take screenshots of it.",
+      "start": 1052.48,
+      "duration": 1.8400000000001455
+    },
+    {
+      "text": "It can read the developer logs.",
+      "start": 1054.3200000000002,
+      "duration": 1.8399999999999181
+    },
+    {
+      "text": "So it's a little bit like arming the agent with the same tools that a human would have and",
+      "start": 1056.16,
+      "duration": 5.0
+    },
+    {
+      "text": "not being too much of a micromanager.",
+      "start": 1061.16,
+      "duration": 2.519999999999982
+    },
+    {
+      "text": "Like it's maybe a lesson in like engineering management in general.",
+      "start": 1063.68,
+      "duration": 2.7999999999999545
+    },
+    {
+      "text": "Like you don't want to be the manager.",
+      "start": 1066.48,
+      "duration": 1.0
+    },
+    {
+      "text": "It's like, hey, do you check this?",
+      "start": 1067.48,
+      "duration": 3.119999999999891
+    },
+    {
+      "text": "Just let the model breathe to your point.",
+      "start": 1070.6,
+      "duration": 3.2800000000002
+    },
+    {
+      "text": "This are high level things.",
+      "start": 1073.88,
+      "duration": 1.599999999999909
+    },
+    {
+      "text": "That one's embracing the CLI.",
+      "start": 1075.48,
+      "duration": 1.400000000000091
+    },
+    {
+      "text": "So I mentioned agent browser is a CLI.",
+      "start": 1076.88,
+      "duration": 2.839999999999918
+    },
+    {
+      "text": "It's amazing to see the agent learn new tools that are not in the training data.",
+      "start": 1079.72,
+      "duration": 5.7999999999999545
+    },
+    {
+      "text": "So agent browser, which is this like sort of like a partner program that we give the agent.",
+      "start": 1085.52,
+      "duration": 6.440000000000055
+    },
+    {
+      "text": "And it didn't really know how to use it.",
+      "start": 1091.96,
+      "duration": 2.240000000000009
+    },
+    {
+      "text": "We now have since complemented with skills.",
+      "start": 1094.2,
+      "duration": 2.759999999999991
+    },
+    {
+      "text": "Obviously at Versailles, we're very skilled pilled.",
+      "start": 1096.96,
+      "duration": 3.480000000000018
+    },
+    {
+      "text": "We found that it helps models get faster to their intent and results and so on.",
+      "start": 1100.44,
+      "duration": 6.160000000000082
+    },
+    {
+      "text": "But yeah, seeing that emergence of, hey, the agent has a sense of how these tools click",
+      "start": 1106.6000000000001,
+      "duration": 5.319999999999936
+    },
+    {
+      "text": "together.",
+      "start": 1111.92,
+      "duration": 1.0
+    },
+    {
+      "text": "And it can embark in very creative problem solving.",
+      "start": 1112.92,
+      "duration": 3.7200000000000273
+    },
+    {
+      "text": "Yeah.",
+      "start": 1116.64,
+      "duration": 1.0
+    },
+    {
+      "text": "Absolutely.",
+      "start": 1117.64,
+      "duration": 1.0
+    },
+    {
+      "text": "All right.",
+      "start": 1119.64,
+      "duration": 0.31999999999993634
+    },
+    {
+      "text": "Well, I'm curious for maybe some views that you might have on maybe where you have opinions",
+      "start": 1119.96,
+      "duration": 6.920000000000073
+    },
+    {
+      "text": "on what the models are doing that maybe some of your peers might potentially disagree",
+      "start": 1126.88,
+      "duration": 4.839999999999918
+    },
+    {
+      "text": "with you on.",
+      "start": 1131.72,
+      "duration": 1.0
+    },
+    {
+      "text": "I know you kind of have some spicy takes every now and then.",
+      "start": 1132.72,
+      "duration": 1.9600000000000364
+    },
+    {
+      "text": "So curious for one here.",
+      "start": 1134.68,
+      "duration": 1.6400000000001
+    },
+    {
+      "text": "Okay.",
+      "start": 1136.3200000000002,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1137.3200000000002,
+      "duration": 1.0
+    },
+    {
+      "text": "So I think this is probably a consensus that clearly agents need less and less and less",
+      "start": 1138.3200000000002,
+      "duration": 4.3599999999999
+    },
+    {
+      "text": "supervision.",
+      "start": 1142.68,
+      "duration": 1.5199999999999818
+    },
+    {
+      "text": "So we're experimenting with Slack integration that launches VZero tasks directly from Slack.",
+      "start": 1144.2,
+      "duration": 6.440000000000055
+    },
+    {
+      "text": "We've seen a lot of our colleagues and peers build their own agents that they invoke themselves",
+      "start": 1150.64,
+      "duration": 4.1599999999998545
+    },
+    {
+      "text": "kind of asynchronously.",
+      "start": 1154.8,
+      "duration": 1.5199999999999818
+    },
+    {
+      "text": "So maybe we're seeing this shift from more synchronous to asynchronous.",
+      "start": 1156.32,
+      "duration": 4.520000000000209
+    },
+    {
+      "text": "Broadly speaking, I think all of the interaction modes with humans and agents will continue to",
+      "start": 1160.8400000000001,
+      "duration": 4.399999999999864
+    },
+    {
+      "text": "exist in some way, shape or form.",
+      "start": 1165.24,
+      "duration": 1.8400000000001455
+    },
+    {
+      "text": "For example, I personally really like CLIs when I'm doing something that's very specific.",
+      "start": 1167.0800000000002,
+      "duration": 6.039999999999964
+    },
+    {
+      "text": "I'm problem solving.",
+      "start": 1173.12,
+      "duration": 1.759999999999991
+    },
+    {
+      "text": "I need to get a debug log.",
+      "start": 1174.8799999999999,
+      "duration": 2.6800000000000637
+    },
+    {
+      "text": "I need to look at it.",
+      "start": 1177.56,
+      "duration": 1.0
+    },
+    {
+      "text": "I need to use a bunch of tools that I already know exists in my machine.",
+      "start": 1178.56,
+      "duration": 2.7200000000000273
+    },
+    {
+      "text": "I use a CLI.",
+      "start": 1181.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Then there's this other interaction model that VZero is really good at, which is you're working",
+      "start": 1182.28,
+      "duration": 5.559999999999945
+    },
+    {
+      "text": "on the interface of your product or like it's almost like UI driven development where you",
+      "start": 1187.84,
+      "duration": 5.240000000000009
+    },
+    {
+      "text": "need really fast back and forth between the front and output and your prompts.",
+      "start": 1193.08,
+      "duration": 5.879999999999882
+    },
+    {
+      "text": "And the human operator is really engaged almost in a creative process.",
+      "start": 1198.9599999999998,
+      "duration": 3.8400000000001455
+    },
+    {
+      "text": "That was almost instead of going longer.",
+      "start": 1202.8,
+      "duration": 2.119999999999891
+    },
+    {
+      "text": "I feel like it's shrinking.",
+      "start": 1204.9199999999998,
+      "duration": 1.5600000000001728
+    },
+    {
+      "text": "For example, I'm kind of addicted to VZero Max Fast, which is backed by Cloud Code Fast",
+      "start": 1206.48,
+      "duration": 6.1599999999998545
+    },
+    {
+      "text": "mode.",
+      "start": 1212.6399999999999,
+      "duration": 1.0800000000001546
+    },
+    {
+      "text": "It's going to nuts.",
+      "start": 1213.72,
+      "duration": 1.0
+    },
+    {
+      "text": "It's really expensive.",
+      "start": 1214.72,
+      "duration": 1.240000000000009
+    },
+    {
+      "text": "So good news for Anthropic.",
+      "start": 1215.96,
+      "duration": 1.3999999999998636
+    },
+    {
+      "text": "But it's kind of like the focus of state that you fall into is pretty amazing.",
+      "start": 1217.36,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "And this is because that kind of interaction model with agents requires this really fast",
+      "start": 1222.8799999999999,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "loops.",
+      "start": 1227.36,
+      "duration": 1.0
+    },
+    {
+      "text": "And a lot of customers tell me it's replaced their design tool.",
+      "start": 1228.36,
+      "duration": 5.440000000000055
+    },
+    {
+      "text": "This is perhaps a little spicy because even at Versailles, there's a lot of designers",
+      "start": 1233.8,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "that love their more like drag and drop, artboardy tools and whatnot.",
+      "start": 1237.32,
+      "duration": 4.559999999999945
+    },
+    {
+      "text": "And by the way, I also love those tools.",
+      "start": 1241.8799999999999,
+      "duration": 1.9200000000000728
+    },
+    {
+      "text": "I always tell people it's kind of shocking.",
+      "start": 1243.8,
+      "duration": 2.2000000000000455
+    },
+    {
+      "text": "But when I created the Versailles deployment CLI and the first version of Next.",
+      "start": 1246.0,
+      "duration": 4.559999999999945
+    },
+    {
+      "text": "I did it in start with code.",
+      "start": 1250.56,
+      "duration": 2.4400000000000546
+    },
+    {
+      "text": "I designed it in Sketch.",
+      "start": 1253.0,
+      "duration": 1.7999999999999545
+    },
+    {
+      "text": "Really?",
+      "start": 1254.8,
+      "duration": 1.0
+    },
+    {
+      "text": "The predecessor of Figma.",
+      "start": 1255.8,
+      "duration": 1.0
+    },
+    {
+      "text": "I designed all the states of the CLI.",
+      "start": 1256.8799999999999,
+      "duration": 3.2000000000000455
+    },
+    {
+      "text": "Like deployment failure.",
+      "start": 1260.08,
+      "duration": 1.1200000000001182
+    },
+    {
+      "text": "That is not like so.",
+      "start": 1261.2,
+      "duration": 1.3199999999999363
+    },
+    {
+      "text": "It's been very design tool-pilled.",
+      "start": 1262.52,
+      "duration": 2.6800000000000637
+    },
+    {
+      "text": "But I've seen how, in customer's tell me, that VZero kind of replaces those.",
+      "start": 1265.2,
+      "duration": 4.559999999999945
+    },
+    {
+      "text": "And then the last one is where the one I think we'll see the most growth in the future is",
+      "start": 1269.76,
+      "duration": 4.759999999999991
+    },
+    {
+      "text": "this more asynchronous, less human supervised model.",
+      "start": 1274.52,
+      "duration": 4.879999999999882
+    },
+    {
+      "text": "Where you launch your task and you're like agent, come back to me with the solution.",
+      "start": 1279.3999999999999,
+      "duration": 6.320000000000164
+    },
+    {
+      "text": "Obviously, we know this is Ralph with the exit criteria.",
+      "start": 1285.72,
+      "duration": 3.599999999999909
+    },
+    {
+      "text": "But for example, our CTO created this awesome tool DeepSec,",
+      "start": 1289.32,
+      "duration": 3.6400000000001
+    },
+    {
+      "text": "where we throw Cloud Code and Codex at massive code bases in parallel using sandboxes.",
+      "start": 1292.96,
+      "duration": 6.559999999999945
+    },
+    {
+      "text": "And the exit criteria is come back to me with a reproducible security bug.",
+      "start": 1299.52,
+      "duration": 5.480000000000018
+    },
+    {
+      "text": "And the results of it have been shocking.",
+      "start": 1305.0,
+      "duration": 2.6000000000001364
+    },
+    {
+      "text": "We've now collaborated with nearly a dozen open source projects",
+      "start": 1307.6000000000001,
+      "duration": 3.3999999999998636
+    },
+    {
+      "text": "where we've surfaced critical vulnerabilities.",
+      "start": 1311.0,
+      "duration": 3.0399999999999636
+    },
+    {
+      "text": "And this process is just kind of magical.",
+      "start": 1314.04,
+      "duration": 1.9200000000000728
+    },
+    {
+      "text": "It's kind of funny because I sit in front of my CTO at the office",
+      "start": 1315.96,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "and he's kind of fidgeting around, kind of semi-distracted",
+      "start": 1319.48,
+      "duration": 4.759999999999991
+    },
+    {
+      "text": "because these agents are running in the background.",
+      "start": 1324.24,
+      "duration": 2.5599999999999454
+    },
+    {
+      "text": "And so this is entirely new mode of human computer interaction",
+      "start": 1326.8,
+      "duration": 4.519999999999982
+    },
+    {
+      "text": "and I think it's going to grow a lot.",
+      "start": 1331.32,
+      "duration": 1.6800000000000637
+    },
+    {
+      "text": "The other one that is maybe even more spicy is,",
+      "start": 1333.0,
+      "duration": 2.759999999999991
+    },
+    {
+      "text": "you can take, I mean, the goal of that unsupervised agent is to build your software.",
+      "start": 1335.76,
+      "duration": 6.0
+    },
+    {
+      "text": "But it doesn't have to stop there.",
+      "start": 1341.76,
+      "duration": 1.8399999999999181
+    },
+    {
+      "text": "It could be promoting your software.",
+      "start": 1343.6399999999999,
+      "duration": 2.0799999999999272
+    },
+    {
+      "text": "It could be running at campaigns.",
+      "start": 1345.7199999999998,
+      "duration": 2.800000000000182
+    },
+    {
+      "text": "It could be responding to support requests.",
+      "start": 1348.52,
+      "duration": 1.8799999999998818
+    },
+    {
+      "text": "So I do think there is a future ahead of this",
+      "start": 1350.3999999999999,
+      "duration": 2.2799999999999727
+    },
+    {
+      "text": "where instead of just building software,",
+      "start": 1352.6799999999998,
+      "duration": 2.7200000000000273
+    },
+    {
+      "text": "we take it a step further.",
+      "start": 1355.3999999999999,
+      "duration": 0.9200000000000728
+    },
+    {
+      "text": "It's like we're building autonomous companies",
+      "start": 1356.32,
+      "duration": 1.6399999999998727
+    },
+    {
+      "text": "and we're building autonomous organizations.",
+      "start": 1357.9599999999998,
+      "duration": 2.8400000000001455
+    },
+    {
+      "text": "And again, it's less supervised.",
+      "start": 1360.8,
+      "duration": 1.4400000000000546
+    },
+    {
+      "text": "And I think when you see the excitement around things like open claw",
+      "start": 1362.24,
+      "duration": 5.0
+    },
+    {
+      "text": "and the text message driven agent development,",
+      "start": 1367.24,
+      "duration": 4.679999999999836
+    },
+    {
+      "text": "you're just using your text messenger as a way of sort of",
+      "start": 1371.92,
+      "duration": 2.9200000000000728
+    },
+    {
+      "text": "belly-gating tax to your agent.",
+      "start": 1374.8400000000001,
+      "duration": 2.0399999999999636
+    },
+    {
+      "text": "And you're kind of expecting that they're going to take a while.",
+      "start": 1376.88,
+      "duration": 3.119999999999891
+    },
+    {
+      "text": "And again, this is a completely different paradigm from,",
+      "start": 1380.0,
+      "duration": 1.9600000000000364
+    },
+    {
+      "text": "I think, how we've all used computers in the past,",
+      "start": 1381.96,
+      "duration": 2.0
+    },
+    {
+      "text": "which is like we expect that instant gratification.",
+      "start": 1383.96,
+      "duration": 2.6000000000001364
+    },
+    {
+      "text": "Absolutely.",
+      "start": 1386.5600000000002,
+      "duration": 0.5199999999999818
+    },
+    {
+      "text": "But instead we're just sending off these agents to work.",
+      "start": 1387.0800000000002,
+      "duration": 2.9199999999998454
+    },
+    {
+      "text": "I used the metaphor the other day",
+      "start": 1390.0,
+      "duration": 1.8400000000001455
+    },
+    {
+      "text": "because there's a bunch of these autonomous companies",
+      "start": 1391.8400000000001,
+      "duration": 2.3199999999999363
+    },
+    {
+      "text": "that are growing really fast on for sale",
+      "start": 1394.16,
+      "duration": 1.9200000000000728
+    },
+    {
+      "text": "or autonomous companies builders.",
+      "start": 1396.0800000000002,
+      "duration": 2.0
+    },
+    {
+      "text": "And it's a little bit like you're the board member.",
+      "start": 1398.0800000000002,
+      "duration": 2.8799999999998818
+    },
+    {
+      "text": "They think about being a board member of a company, right?",
+      "start": 1401.04,
+      "duration": 2.2799999999999727
+    },
+    {
+      "text": "You get your quarterly board meeting.",
+      "start": 1403.32,
+      "duration": 1.9600000000000364
+    },
+    {
+      "text": "You give feedback to the CEO.",
+      "start": 1405.28,
+      "duration": 1.7200000000000273
+    },
+    {
+      "text": "You give them resources.",
+      "start": 1407.0,
+      "duration": 1.2000000000000455
+    },
+    {
+      "text": "Maybe your investor, you give them capital.",
+      "start": 1408.2,
+      "duration": 1.9200000000000728
+    },
+    {
+      "text": "And they run off and do amazing things in the world, hopefully.",
+      "start": 1410.1200000000001,
+      "duration": 3.199999999999818
+    },
+    {
+      "text": "And then come back and give you a status report.",
+      "start": 1413.32,
+      "duration": 2.520000000000209
+    },
+    {
+      "text": "So you're kind of like looking at the world one quarter at a time.",
+      "start": 1415.8400000000001,
+      "duration": 3.3999999999998636
+    },
+    {
+      "text": "And I think one could extrapolate that kind of engagement",
+      "start": 1419.24,
+      "duration": 3.0
+    },
+    {
+      "text": "model with agents.",
+      "start": 1422.24,
+      "duration": 0.9600000000000364
+    },
+    {
+      "text": "Agent, I'm going to give you some resources.",
+      "start": 1423.2,
+      "duration": 1.759999999999991
+    },
+    {
+      "text": "I'm going to give you a virtual credit card.",
+      "start": 1424.96,
+      "duration": 1.2000000000000455
+    },
+    {
+      "text": "I'm going to give you this.",
+      "start": 1426.16,
+      "duration": 1.3599999999999
+    },
+    {
+      "text": "Check back with me.",
+      "start": 1427.52,
+      "duration": 0.7599999999999909
+    },
+    {
+      "text": "Let's see what you did in a week, month quarter time.",
+      "start": 1428.28,
+      "duration": 2.560000000000173
+    },
+    {
+      "text": "Yeah, absolutely.",
+      "start": 1430.96,
+      "duration": 2.2799999999999727
+    },
+    {
+      "text": "I'm curious on some of these kind of takes that you have.",
+      "start": 1433.24,
+      "duration": 2.7999999999999545
+    },
+    {
+      "text": "And clearly you're seeing where some of these things",
+      "start": 1436.04,
+      "duration": 2.560000000000173
+    },
+    {
+      "text": "will, these interaction models will change.",
+      "start": 1438.6000000000001,
+      "duration": 2.439999999999827
+    },
+    {
+      "text": "How are you at Varsel sort of architecting",
+      "start": 1441.04,
+      "duration": 2.0399999999999636
+    },
+    {
+      "text": "for that kind of change?",
+      "start": 1443.08,
+      "duration": 1.5600000000001728
+    },
+    {
+      "text": "You've always talked a lot about sandboxes",
+      "start": 1444.64,
+      "duration": 1.6799999999998363
+    },
+    {
+      "text": "and a lot of your perspective there.",
+      "start": 1446.32,
+      "duration": 2.1200000000001182
+    },
+    {
+      "text": "But as you kind of project forward",
+      "start": 1448.44,
+      "duration": 1.1199999999998909
+    },
+    {
+      "text": "and what you would maybe anticipate from the next couple",
+      "start": 1449.56,
+      "duration": 2.759999999999991
+    },
+    {
+      "text": "of releases of models, how do you prepare for that?",
+      "start": 1452.32,
+      "duration": 3.3200000000001637
+    },
+    {
+      "text": "Yeah, one is continuing to empower people.",
+      "start": 1455.64,
+      "duration": 4.599999999999909
+    },
+    {
+      "text": "Every time you join Varsel, we would have you deploy something.",
+      "start": 1460.24,
+      "duration": 3.7999999999999545
+    },
+    {
+      "text": "Whether it doesn't matter what your role was going to be",
+      "start": 1464.04,
+      "duration": 2.160000000000082
+    },
+    {
+      "text": "engineered or not, we'd have you deploy something.",
+      "start": 1466.2,
+      "duration": 2.759999999999991
+    },
+    {
+      "text": "Get a taste.",
+      "start": 1468.96,
+      "duration": 1.1199999999998909
+    },
+    {
+      "text": "We even have people say enough for a GitHub account.",
+      "start": 1470.08,
+      "duration": 2.9600000000000364
+    },
+    {
+      "text": "Maybe the first and last Git commit",
+      "start": 1473.04,
+      "duration": 2.1200000000001182
+    },
+    {
+      "text": "that they ever make for some roles.",
+      "start": 1475.16,
+      "duration": 1.7200000000000273
+    },
+    {
+      "text": "And so I think it's always been about empowering people",
+      "start": 1476.88,
+      "duration": 2.959999999999809
+    },
+    {
+      "text": "and helping them realize that they have no ceiling.",
+      "start": 1479.84,
+      "duration": 3.0800000000001546
+    },
+    {
+      "text": "They can use these tools.",
+      "start": 1482.92,
+      "duration": 1.0399999999999636
+    },
+    {
+      "text": "And I try to lead by example.",
+      "start": 1483.96,
+      "duration": 2.0399999999999636
+    },
+    {
+      "text": "I have a Slack channel where it's like my brain dump.",
+      "start": 1486.0,
+      "duration": 4.039999999999964
+    },
+    {
+      "text": "Literally call it brain, rouch g.",
+      "start": 1490.04,
+      "duration": 2.3599999999999
+    },
+    {
+      "text": "And I try to show the company all the time",
+      "start": 1492.3999999999999,
+      "duration": 1.759999999999991
+    },
+    {
+      "text": "how I'm using different tools, image models, video models,",
+      "start": 1494.1599999999999,
+      "duration": 5.040000000000191
+    },
+    {
+      "text": "how I've coded my own little productivity tools,",
+      "start": 1499.2,
+      "duration": 3.6399999999998727
+    },
+    {
+      "text": "how I use operating system level AI.",
+      "start": 1502.84,
+      "duration": 2.1200000000001182
+    },
+    {
+      "text": "So trying to be really dynamic about knowledge sharing",
+      "start": 1504.96,
+      "duration": 3.3999999999998636
+    },
+    {
+      "text": "on best practices, I was empowering people",
+      "start": 1508.36,
+      "duration": 3.480000000000018
+    },
+    {
+      "text": "from even a capital perspective.",
+      "start": 1511.84,
+      "duration": 2.6400000000001
+    },
+    {
+      "text": "I don't like the idea of a token leaderboard,",
+      "start": 1514.48,
+      "duration": 3.119999999999891
+    },
+    {
+      "text": "who burns the most tokens the fastest.",
+      "start": 1517.6,
+      "duration": 2.3200000000001637
+    },
+    {
+      "text": "But I do like the idea of like, and by the way,",
+      "start": 1519.92,
+      "duration": 2.480000000000018
+    },
+    {
+      "text": "there's a parallel between the consumption model",
+      "start": 1522.4,
+      "duration": 2.8799999999998818
+    },
+    {
+      "text": "of clawed tokens and what the cloud did for us.",
+      "start": 1525.28,
+      "duration": 4.360000000000127
+    },
+    {
+      "text": "When Vercels started, it was pretty magical",
+      "start": 1529.64,
+      "duration": 2.0799999999999272
+    },
+    {
+      "text": "that I could just sign up for an AWS account",
+      "start": 1531.72,
+      "duration": 3.0800000000001546
+    },
+    {
+      "text": "and then do magic with it.",
+      "start": 1534.8000000000002,
+      "duration": 1.7999999999999545
+    },
+    {
+      "text": "And I think there's something to be said about tokens being",
+      "start": 1536.6000000000001,
+      "duration": 2.7999999999999545
+    },
+    {
+      "text": "almost like the new infrastructure.",
+      "start": 1539.4,
+      "duration": 2.119999999999891
+    },
+    {
+      "text": "Because you tell people, all right, you have all these tokens.",
+      "start": 1541.52,
+      "duration": 3.6000000000001364
+    },
+    {
+      "text": "Some are super smart, maybe super smart and super fast,",
+      "start": 1545.1200000000001,
+      "duration": 3.240000000000009
+    },
+    {
+      "text": "like fast mode would be a little bit more careful with those.",
+      "start": 1548.36,
+      "duration": 2.9200000000000728
+    },
+    {
+      "text": "Some are really inexpensive, like open models",
+      "start": 1551.28,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "by certain inference providers.",
+      "start": 1554.8,
+      "duration": 2.0
+    },
+    {
+      "text": "And so knowing that these are your new raw materials,",
+      "start": 1556.8,
+      "duration": 3.3599999999999
+    },
+    {
+      "text": "your new clay to shape up new solutions.",
+      "start": 1560.1599999999999,
+      "duration": 3.3600000000001273
+    },
+    {
+      "text": "And I think realizing that everybody at the company,",
+      "start": 1563.52,
+      "duration": 4.119999999999891
+    },
+    {
+      "text": "not just the CTO can do these things",
+      "start": 1567.6399999999999,
+      "duration": 2.3600000000001273
+    },
+    {
+      "text": "has gotten us a long way.",
+      "start": 1570.0,
+      "duration": 2.0
+    },
+    {
+      "text": "That's incredible.",
+      "start": 1572.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Well, I think Vercels is an incredible company.",
+      "start": 1573.0,
+      "duration": 2.7999999999999545
+    },
+    {
+      "text": "And it's really wonderful to have you here.",
+      "start": 1575.8,
+      "duration": 1.759999999999991
+    },
+    {
+      "text": "And for your perspective on how these things can get better",
+      "start": 1577.56,
+      "duration": 3.759999999999991
+    },
+    {
+      "text": "and how you rate building agents and empowering so many builders",
+      "start": 1581.32,
+      "duration": 2.4400000000000546
+    },
+    {
+      "text": "to do this.",
+      "start": 1583.76,
+      "duration": 0.5199999999999818
+    },
+    {
+      "text": "It's been great to partner with you guys.",
+      "start": 1584.28,
+      "duration": 1.1600000000000819
+    },
+    {
+      "text": "Thank you so much.",
+      "start": 1585.44,
+      "duration": 0.8399999999999181
+    },
+    {
+      "text": "Thank you so much.",
+      "start": 1586.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1617.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1618.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1619.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1620.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1621.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1622.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1623.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1624.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1625.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1626.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1627.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1628.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1629.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1630.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1631.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1632.28,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1633.28,
+      "duration": 1.0
+    }
+  ]
+}

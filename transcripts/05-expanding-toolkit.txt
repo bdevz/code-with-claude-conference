@@ -1,0 +1,207 @@
+# The Expanding Toolkit
+# Speakers: Lucas Gonzalez
+# YouTube: https://www.youtube.com/watch?v=7xco5Qd2Oo8
+# Method: whisper-base
+# ============================================================
+
+[0:00] I'm going to do a little bit of the same thing.
+[0:07] I'm going to do a little bit of the same thing.
+[0:12] I'm going to do a little bit of the same thing.
+[0:19] I'm going to do a little bit of the same thing.
+[0:24] I'm going to do a little bit of the same thing.
+[0:31] I'm going to do a little bit of the same thing.
+[0:36] I'm going to do a little bit of the same thing.
+[0:43] I'm going to do a little bit of the same thing.
+[0:49] I'm going to do a little bit of the same thing.
+[0:56] I'm going to do a little bit of the same thing.
+[1:03] I'm going to do a little bit of the same thing.
+[1:10] I'm going to do a little bit of the same thing.
+[1:17] I'm going to do a little bit of the same thing.
+[1:24] I'm going to do a little bit of the same thing.
+[1:31] Alright.
+[1:51] Alright, everyone.
+[1:53] Thank you for joining us again.
+[1:56] I'm so excited for this conversation with Dario and Danielle.
+[2:00] Let's give them a round.
+[2:07] It is a delight to have you here at Code with Cloud.
+[2:10] We've been having a great day of sessions, demos, customer sessions, all sorts of fun stuff.
+[2:16] But I wanted to ask you maybe just a little bit zooming out.
+[2:20] We talked a lot about the exponential in some of our conversations this morning.
+[2:25] What it feels like to be on the exponential.
+[2:28] And so as two people who are definitely on the exponential, we've talked a lot about growth and what it feels like.
+[2:37] What does it feel like for you all?
+[2:40] Well, first of all, it's great to be here.
+[2:42] Thank you so much for having us.
+[2:44] You know, at Anthropic, we have this little slack emoji of the roller coaster.
+[2:50] You guys know the one I'm talking about.
+[2:53] But it's like an inflected roller coaster.
+[2:55] So it's almost like it's like going straight up.
+[2:58] And I think of me and Dario as writing at the front and the back of that roller coaster.
+[3:05] I don't know if you all have ever maybe not recently been on a roller coaster.
+[3:09] I'm not always sure which one of us is in the front and which one of us is in the back.
+[3:13] But you get a different type of whiplash depending on which side you're on.
+[3:17] And I think that's probably the best encapsulation of what it has felt like.
+[3:21] It's like we're having a lot of fun.
+[3:23] There's a ton of adrenaline.
+[3:25] We're not totally sure that the operator of the roller coaster isn't like a 15 year old.
+[3:30] It's your cardinal job of like questionable level of sounds minds.
+[3:36] But it's been great.
+[3:38] It's fun. It's an adventure. There's a lot going on.
+[3:41] Yeah, you know, the way I always think about the exponential is, you know, it was, it was me and the other.
+[3:46] Co-founders who kind of, you know, first predicted it through the scaling laws, you know, over over 10 years ago.
+[3:52] And you know, we wrote down these lines on graphs that say like, well, first we're going to spend $1,000 in AIMON, then $10,000, and then $100,000.
+[3:59] You know, it's going to go all the way to hundreds of billions.
+[4:02] And you know, the model is going to be this good at this task and this good at this other task.
+[4:05] And that good at coding.
+[4:07] And it is a remarkable experience to write down these lines on graphs.
+[4:12] And have the predictions come true?
+[4:15] So in that sense, they are not surprising at all.
+[4:18] And yet the actual experience of seeing what it's like is just, it's so crazy that you're shocked anyway,
+[4:27] even though what you wrote down on the graph is exactly what happened.
+[4:31] I'm always reminded of like, you know, there's this famous scene in the movie Interstellar where they go to this, you know, planet,
+[4:38] it's very close to a black hole.
+[4:40] And so the planet has these waves that are like, you know, 2,000 feet high.
+[4:45] And you know, I was a physicist. I know the math, the general relativity, how much things can be a sheared.
+[4:52] But actually seeing it on human scale, like there's something deeply, you know, that is kind of deeply strange and unsettling about seeing it actually happen.
+[5:00] And you know, that's what it felt like every year at Anthropic.
+[5:05] And I feel like this is the first year where like the rest of the world is kind of, you know, is seeing us, seeing it with us because we're so much in the spotlight.
+[5:14] You know, it applies to the internal growth of the company.
+[5:17] It applies to our own work within the company. We're the first time we've seen the number of internal PRs, inflict upwards due to the work that that Claude is doing.
+[5:28] And we've seen it externally because actually this is the first year we've grown faster than the exponential.
+[5:34] So, you know, we tried to plan very well for a world of 10x growth per year.
+[5:40] In the first quarter of this year, we saw if you were to annualize it, 80x growth per year in revenue and usage.
+[5:53] And so that is the reason we have had difficulties with compute, right?
+[5:58] We've planned for anything from it only grows a little to it grows 10x. And yet we saw 80x.
+[6:04] And so, you know, as you saw today with the SpaceX compute deal, we're working as quickly as possible to provide more compute.
+[6:14] Then we have in the past, we'll continue to do so. We'll pass that compute on to you as soon as we can, as soon as we can do so.
+[6:24] I guess I hope the 80x growth doesn't continue because that's just crazy and it's too hard to handle.
+[6:31] I hope for some more normal, more normal numbers, a mere 10x.
+[6:38] But we will manage it absolutely as best we can. And, you know, we're every day trying to obtain even more compute that we can pass on to you.
+[6:53] We're sorry if sometimes it takes some time, but we're going to keep going to acquire as much as we can.
+[7:00] Awesome. Yes, yay for computer at limits.
+[7:07] You know, this is an audience of developers and builders and that's really what today is about is about how we're making our platform better.
+[7:15] Because developers, if you help us close the gap between what the models can do and what they're actually doing for real people out there.
+[7:24] And, you know, both of you talk a lot internally about the importance of developers and builders.
+[7:31] Maybe Danielle, I'd love to start with you. Like, how do you think about supporting this ecosystem, supporting this community?
+[7:38] Yeah, I mean, I'll start off by saying I think in many ways, developers are the most important users of cloud.
+[7:46] I think for a variety of reasons. You know, one is anthropic ourselves are majority developers.
+[7:53] If you think about how we develop this technology, what we're building, we learn so much from the developer community.
+[8:02] It's like the best partnership because we, it's, first of all, I think it's a group that gives honest feedback.
+[8:13] And so I think that is actually really hard to get. You know what I mean?
+[8:18] It's like you build a product and you're like, I see some numbers, like those are nice. But like the genuineness with which the developer community I think engages with us is something that is so special.
+[8:29] We have tried, you know, really from day one, I think, anthropic has always, you know, primarily built for developers for businesses.
+[8:36] I think we're a little bit unique in the AI ecosystem, you know, for that reason.
+[8:41] And I think we have been very fortunate to be able to benefit from the feedback, from the engagement, from the community development.
+[8:48] You know, developers are, you know, in my experience, they're like, they're very ecosystem and community oriented, which I think we are too.
+[8:56] Right? We're like, how do we build for this sort of broader ecosystem of people who are developing, by the way, some of the most inspiring transformative technologies and building the most incredible companies in the entire world.
+[9:08] Right? There's been this renaissance of things in, you know, medicine and software development and, you know, financial service. I mean, it's like you pick the industry and there is an incredible developer or an incredible, you know, developer based company that is transforming that industry, help, you know, leveraging our tools sometimes.
+[9:27] And I think that's such a special, that's like a, that's both a privilege and a responsibility that I think anthropic holds to say, you know, developers are really the backbone of like how we learn, how we build better tools for all of you.
+[9:41] And I think that's a, that's a really special relationship that, that we feel like pride in and also a responsibility towards.
+[9:50] Yeah, I mean.
+[9:53] And this is an example of the developer community. I think part of what Danielle is saying is feedback is a gift. We hear the positive. We also hear the negative. Please keep it coming. It is part of how we know what's working and what isn't.
+[10:05] And so we really value. And I'm sure as you're talking to people around, we really value all of that. And it helps us know what to do better. Sorry, Daria, back to you.
+[10:15] And you know, one thing I would say is that technology doesn't diffuse at kind of an even pace across the economy. Right. And I think there's a spectrum where the software engineers are the ones who are fastest to kind of adopt new kind of fastest to adopt new technology.
+[10:32] That's that's why there's so much kind of focus on this area. And it's the beginning of it. But it's like it's a foreshadowing of how things are going to work across the economy. Right. And how the economy is going to be transformed by by AI.
+[10:45] So I think, you know, getting this right and really, really making it work for for this community. It's kind of like a microcosm of how we have to, you know, of how we have to make it work across the world.
+[10:58] And I think one thing that, you know, a dynamic we should watch it was about a rough, I think it was roughly a year ago there was an event like this where Mike Krieger asked me, you know, when will there be the first billion dollar company with one person.
+[11:17] And I said 2026. And I think we're actually on track to achieve it hadn't quite happened yet. There's been like two person companies that are $1 billion built with AI. There's been like one person that's worth $700 million million.
+[11:31] So, but, but like, you know, we got we got seven more months. So it's kind of it's kind of no, we do it.
+[11:38] So, it's a more once in 2026 or eight. And, you know, that's that's there's an eternity on the exponential.
+[11:47] But what I'm trying to say with this though is that there's there's an enormous ability for one person or a tiny set of people to do a set of things that are incredible.
+[12:00] Right where, you know, before if you know you just had an idea and you had a vision like there's so many resources you'd have to accumulate over several years in order to make that vision happen.
+[12:10] And I think there's a very unique opportunity for single, single individuals or very tiny teams to do things that are incredible. Right where I think we moved from the models are writing code to, you know, the models are helping us think of software engineering as a task to the models are helping us think of like,
+[12:29] how can I build a business or an economic unit as a task. And so there's an extraordinary amount of opportunity for people in this room to kind of take advantage of that.
+[12:41] Yeah, it really feels like it's kind of removing barriers. You know, there were all these barriers to like creating that kind of value in the world. And now, I mean, I guess the gauntlet has been thrown. We've got an eight month timer.
+[12:55] And I'm excited to see what comes of it.
+[12:58] I would love to maybe hear what's going to change for developers. So Dario, you talked a little bit about what they can do now.
+[13:07] And you've talked, you know, in the past about how you expect a cloud to build more with cloud. Can you just talk about how you expect things to move.
+[13:16] Yeah, I mean, I think there's several like maybe, maybe trends. One is going from single agents to kind of multiple agents. So the idea that, you know, you have a bunch of these quad rights like managing a team, right.
+[13:30] You have a bunch of clouds running and like, you know, you kind of, you kind of farm bunch of things out to your clouds and maybe some of the clouds farm things out to other clouds with like different press you have a kind of whole hierarchy or a whole gradually making our way to like the country of geniuses and the data center.
+[13:45] You know, we're starting with like a team of smart people in a, you know, in a room or something. We're working our way up to different exponential in the country.
+[13:55] So I think that's one trend that we're kind of already starting to see and we're already like offering tools that can help do that.
+[14:03] I think a trend that's related to that is like, you know, what we've done so far with cloud code is like, you know, it helps kind of individuals to be more productive.
+[14:13] But I think increasingly we're going to start thinking at the level of whole teams and organizations and how can you make whole teams and whole organizations more, more productive in a way that is kind of more than just the sum of its parts.
+[14:26] And then finally, you know, I think in this area as with everywhere else, if you want to think about what's next when something's working really well, you should always think about Amdol's law, which is you speed one thing up, what are the things you're not speeding up.
+[14:41] And so I think there are a bunch of things like security, like verification, like just if you're living in a world where you can within an organization, right, three or four times as many PRs as you could previously.
+[14:57] You start to understand there are all these other things that are holding you back or that will go wrong if you speed up just that and not everything else.
+[15:04] And so working to speed up those kind of other things so that we can greatly increase people's productivity, but we can do it smoothly and, you know, smoothly and productively and reliably.
+[15:19] I think that's going to be very important.
+[15:21] Does that have any impact on how you think about training new models or, you know, what the future of models looks like?
+[15:30] Yeah, I mean, you know, that's true on several levels. I mean, I've already said many times we're using claw to speed up claw, right, that's that's that's kind of all that's kind of already, you know, something that's that's happening.
+[15:43] But I, you know, I also wonder if the things we're trying to do with the models could also influence how we how we build them.
+[15:53] So when I talk about these things like, you know, kind of verification or kind of design quality or things like that, like one of the reasons training models for code and software engineering has gone so fast is that you have this verifiability, right, where you train the model and it's like, you know, you're able to verify it by running by running unit tests.
+[16:10] And so that it has a lot of properties that make simplify the process of training. But what you discover is that there are these, of course, aspects of the job that are not verifiable, right, and, you know, some of the, you know, is this thing really right can we find errors or their security issues, not quite as verifiable.
+[16:30] And so training training the models to be better at that, which I think will also make the models better at other things where they haven't made progress as fast as coding like their ability to ride or their ability to kind of do do, you know, to do, you know, less, less objective scientific tasks.
+[16:47] So I think it's going to have benefits in many, in many other areas, but, you know, I think we find even even within software engineering this, you know, this, these, these kind of soft or somewhat subjective skills and abilities are become surprisingly important because of M dollars law.
+[17:07] And I would love to hear, you know, we talk a lot about our mission internally, like Daniela, as we just keep growing and the stakes of this whole industry, keep getting higher, what should people know about our mission and about us as a company.
+[17:21] You know, I think when I think about what I'm throwing up is trying to do there's these sort of like two, maybe two pillars, right, the first is around how do we develop this transformative technology in a way that is good for everybody, right, and I think this goal of
+[17:38] is to create a new tool that is very important.
+[17:41] Cloud is this incredible tool.
+[17:46] It has the power to really transform, you know, what people build and how they create and the ambition level of what they can develop themselves.
+[17:56] And I think there comes a huge amount of opportunity there, and there's also some risk, right. I think that we've talked about this a lot publicly.
+[18:05] And I think that there's just labor disruption. There's risks to ensuring that the technology is developed safely that it's good for people.
+[18:12] And I think inthropic's job or what we try to do is really think about how to balance these two things and equal measure.
+[18:17] We have this internal cultural value called hold light and shade. And I think that it is such a good encapsulation of, you know, what we see about how the technology is being leveraged today.
+[18:30] And also just our approach to putting the technology out into the world, right.
+[18:35] I think mythos and glass, we are a great example of this, the potential to build something incredible with a model that capable is so vast.
+[18:44] And we want to be a little bit careful about how we release it because of some of the security vulnerabilities, right.
+[18:50] And I think that this is this kind of complicated dance that we do where we're like, we really want to get stuff out as quickly as we can.
+[18:56] We're trying to build the best products and release the most powerful models. And we're just trying to do it responsibly.
+[19:02] I think that is really the underpinning of the majority of actions that we take is sort of grounded in across those two pillars.
+[19:11] I think that is like one of the things I find most meaningful about getting to work here is just thinking about how much everything is changing.
+[19:19] And the fact that we're kind of all building in the industry right now, to me it feels like we're getting the chance to have a vote in how everything unfolds.
+[19:28] And the trade outs we're describing, that's just what I think of when I think of hold light and shade is as things move so rapidly.
+[19:37] We get to build experiences that other people use to understand what the future looks like. So that's something I'm always really personally excited about.
+[19:48] Maybe I'll ask a little bit about product both of you kind of lean in quite a lot on the product side.
+[19:55] One thing that we talk a lot about is building for the exponential. I always think about product is kind of a bridge between the technology that exists and the problems that people have.
+[20:05] And it's just a very interesting time because the technology is changing much more rapidly than we're used to.
+[20:11] Can you talk a little bit about how you think about product building in this world?
+[20:16] So I love, I mean, I love your way of putting that. It's like Daria and Daniela lean in a lot.
+[20:21] She products up a sir what Abby needs is like you guys are up in my business all the damn time.
+[20:27] Can you please leave me alone and let me do my damn job?
+[20:30] I'll feed back as a gift.
+[20:35] I enjoy every perspective.
+[20:37] But no, Abby is right. I think you have a hard job that you wear incredibly well.
+[20:43] But I think in all seriousness, Daria and I both we care a lot about the product.
+[20:48] It's a representation of what we are trying to build at Anthropic.
+[20:54] We want it to be useful for people. We want it to be accessible.
+[20:57] We want the product to be good. Part of why I think we're leaned in so much is we feel very invested in ensuring that people that are using quad are getting out of it, everything that they can.
+[21:08] And so I think our bothering you is really our way of feeling like to the degree we can we're standing up for our customers, we're standing up for our users who are building sometimes their whole business around the premise of what these AI models are capable of doing.
+[21:27] And I think the other thing maybe the thing that makes product at Anthropic unusual or different than how I've seen it done.
+[21:34] You know what other companies I've worked at is like product is is sort of one input and research is another like I'm sure you felt this in your role like sometimes we're like man this is a clear you know this is a this is a great place where we should just be able to build something better that's easier to use.
+[21:50] Or here's a product idea we really want to enable people to be able to access it right out of the gate, but a lot of the time product innovation is driven by what new capabilities emerge in the model.
+[22:00] And I think coding is actually a great example of this right we didn't just set out and say like from day one we're going to build a coding product it was like once we saw that the models were able to write code at a reasonably accurate level not perfect.
+[22:15] We were like this is interesting it seems like a lot of people that are kind of clawed files are are developers right and they're using it to write code.
+[22:23] This has always been a community that we've worked well with we've wanted to lean in with an and engage in support should we build a tool for them right should we build something that actually is going to enable people to be better at doing their day to day work in this way.
+[22:36] But I think that's I think there's just an interesting dance inside the company where there's a component that is sort of I don't want to say traditional product is nothing but a topic is traditional.
+[22:45] But I think there's a component that that looks like a normal product organization and then there's part of the organization that's like what is what is new from the models what's happening on the research side and how do we kind of marry those two things together.
+[22:58] Yeah I would maybe take this from two lenses which is building products for AI and building products with AI and I think the internal experience and then the topic month by month and week by week has given us lessons about both.
+[23:17] So I think over the last few years learned a lot of lessons about you know building building products with AI and in some ways it's been an advantage that you know I was I was a researcher I was never in the era of you know building products without AI so it's like you can end up in a situation where there are things you don't have to unlearn you can just you can just learn the new world from scratch.
+[23:37] I think you got the essential difference which is that if you go back to the product there in the 2010s you had a slowly changing technological background right you were trying to do new things with you know the kind of technology that was present and of course every once in a while you have a new framework or new way of doing but relatively slow.
+[23:57] AI is moving lightning fast and so there are few consequences of that one is that there are new products that are not possible with a given capability of model but then when you take the next step when you go further far enough along the exponential it then suddenly they light up suddenly they become possible and so it puts a premium on internal experimentation because you always want to be trying something even if you tried something it didn't work you want to revisit it a few months later because you know it's not going to be a good example of the next step.
+[24:27] It might it might work then when it didn't work before which sounds a little bit crazy but you know if we had tried to do quad code in in like 2022 it wouldn't have worked because the models wouldn't have been strong enough it was a frustrating experience we did have some early things that were a little like quad code in 2022 and it was like oh this is interesting but you couldn't you couldn't actually derive value from it because the models were dumb.
+[24:48] So that's they were I've been training these models since 2015 they were really they were really dumb they were really dumb back then.
+[25:00] The second thing is that products reach their products reach their saturation when models start to get too good so I think this has happened with chatbots right like you know it's it's it's a big market lots of people use it it's going to it's going to stay around but like you know the ways in which we're making model smarter today are much more evident in you know today's quad code fat form factor and in more
+[25:29] generally in the gentick form factor then they are on the chatbot code factor so it's kind that's kind of the other side of the coin which is that you always have to be thinking about what the new thing is right the way this business work isn't isn't you make a product that becomes very big and then all the kind of stability set sand and you have to ask your constantly not only are you able to make something you're constantly needing to make something new or at least update the things that you've made so it's it's kind of constantly an innovation laboratory.
+[25:58] And I think the other thing it means of particular relevance for developers and software engineers is API never really goes away as a market because it be the fact that it's always possible to build new products that's true inside and thropic it's also true outside and thropic and and and so and so I I I actually think you know both both within code as an application but just coders writing writing code with quality.
+[26:28] So that's a lot for you know medical applications for you know law for finance or or you know they're going to keep me new applications because the models get smarter and they enable them so that's that's um a building kind of in the age of AI there's a newer thing we've seen maybe over the last year or six months which is building with AI itself like using AI to kind of you know to enable the process of of doing
+[26:57] a product development faster that that one is interesting and again we will go back to our old friend Amdol's law which is you know we've we've found with the internal model acceleration you can write two times as many four times as many five times many you know we just you see this within the company but then you see what breaks we've been able to ship a lot more products you know then we could a year ago and there of pretty high quality or or I hope you think that um
+[27:26] but but but it is possible to accumulate an extraordinary amount of internal technical debt when you ship that fast and so then you have to say well can we also use the AI models to like undo that technical debt or keep track of what it is that we're doing and and then you learn the team has to work together in a totally different way and these these these revelations come month month by month and you kind of learn how to do things
+[27:54] in kind of a totally new way so it's somehow it somehow it increases the tempo not just of building but in which the way you have to change the way you build as a team.
+[28:05] I really experienced that I think the hardest part of it is you can get really familiar with the problems because the problems don't change that fast the problems are about humans you know like when we all is we're going to have similar problems
+[28:19] but a thing that's hard is to learn to be fresh eyed all the time about what the technology can do and like constantly scan for that and then I also feel on a personal basis where your job just changes because you hit a new bottleneck you know and like the way you spend your day is just a little different.
+[28:37] Maybe I'll just ask a couple more questions and maybe Dario very quickly you talked a lot about model capabilities and how they change so often is there one thing that makes you most excited in the models that are coming in the next call it six months.
+[28:54] I would say this idea of thinking thinking at the level of the organization rather than just one person and you know again it ties to this one person billion dollar business which you know maybe that will turn out to be to be an underestimate but you know just kind of the idea that you know you can both have an AI do the work of many people but that when you have a team of the world
+[29:23] that when you have a team of humans that AI is not just doing the work of many people working for one person but that it does the work of many people many times over by operating within an organization of humans.
+[29:36] Awesome and maybe I'll just ask to close like Daniel one thing we talked about is some of the kind of developers or use cases we see that are just so inspiring I talked a bit in the keynote about some of my favorites whether that's
+[29:52] people using it for efficiency it places like stripe doing major info upgrades but also people using it for these very personal and specific ways like connecting kids to foster families faster and I would just love to hear you know what are some of your favorite examples of how you see people using the tools.
+[30:10] Yeah I mean I think even going back to the days when I was at stripe some of the something that I've just loved about the developer community in general is like for every interesting challenge or problem there is in the world there's like an incredible dev somewhere who's like trying to make that thing better and I think getting to watch people build things with cloth that are just bringing so much utility and value and meaning to people around the world is really inspiring.
+[30:38] I think you know for me personally you know a pilot that I've seen with some developers who are building these like interfaces basically for mobile doctors in the global south.
+[30:49] So places where it's really hard to reach an actual doctor because of access issues right you're down a dirt road somewhere you know 50 miles from the nearest city but people they're still encounter health challenges.
+[31:01] How do you actually like work with this really smart technology to build these like interfaces where people can just ask the question it can give you some medical advice right in a way that's like sanctioned.
+[31:12] I'm also just like in general blown away by the medical research field and what is coming out of cloth being able to accelerate biomedical research across many of the developers that work with us that build on us.
+[31:25] There are also some really heartwarming like individual examples we have this user happiness channel at work so my favorite ones there's a developer who used.
+[31:34] Clods help retrieve their wedding photos that were corrupt like on a corrupted hard drive I thought that was so sweet and just like such a like personal use case but so like so meaningful and then my last one was just so random is someone is using
+[31:49] a chart the growth of their tomato plants in their garden and I was like never in a million years would I have thought of it but it's like it's I like was like do you have a live camon can I subscribe to this because I would really love to see it but I think just the range of things that people are able to do is is just astonishing.
+[32:09] Hi, Daniela thank you both so much for spending time with us here it's a pleasure to see you thank you to all of you for joining us we've got a great rest of the day coming but please join me in giving around to the plus thank you.
+[33:09] you

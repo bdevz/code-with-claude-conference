@@ -1,0 +1,811 @@
+{
+  "session": {
+    "id": "04-caching-harnesses-advisors-github",
+    "title": "Caching, Harnesses, and Advisors: Building on Claude at GitHub Scale",
+    "speakers": "Mario Rodriguez, Brad Abrams",
+    "video_id": "E9gaQHrw_rg"
+  },
+  "method": "whisper-base",
+  "transcript": [
+    {
+      "text": "Oh",
+      "start": 0.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Please welcome to the stage members of technical staff of Anthropic, Jess Yan and Lance Mark.",
+      "start": 30.0,
+      "duration": 28.439999999999998
+    },
+    {
+      "text": "Hey everyone, hope everyone's having a great time at Code with Clot. I'm Jess Yan, product for",
+      "start": 60.0,
+      "duration": 12.36
+    },
+    {
+      "text": "Clot Manage Agents. I'm Lance Martin, DevX team and I do whatever Jess tells me. That's news to me.",
+      "start": 72.36,
+      "duration": 6.200000000000003
+    },
+    {
+      "text": "But today we have a great agenda for you guys. First we'll be starting with the AI",
+      "start": 78.56,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "exponential and how that has materially changed to agentic development. We'll talk about the",
+      "start": 84.32,
+      "duration": 5.200000000000003
+    },
+    {
+      "text": "motivations for why you built Clot Manage Agents, a deep dive into the primitives, a couple of",
+      "start": 89.52,
+      "duration": 5.840000000000003
+    },
+    {
+      "text": "demos to bring some sizzle to life, and then we'll walk you through our getting started resources",
+      "start": 95.36,
+      "duration": 5.439999999999998
+    },
+    {
+      "text": "so that you can start building some agents of your own. All right, so we're all familiar with how",
+      "start": 100.8,
+      "duration": 6.8799999999999955
+    },
+    {
+      "text": "our model capabilities are increasing exponentially. But as these capabilities increase, so do the task",
+      "start": 107.67999999999999,
+      "duration": 5.920000000000002
+    },
+    {
+      "text": "horizons and the complexity of the work that we're delegating to our agents. We're seeing that the",
+      "start": 113.6,
+      "duration": 5.840000000000003
+    },
+    {
+      "text": "bottleneck is increasingly infrastructure and not intelligence. So a couple years ago, you might",
+      "start": 119.44,
+      "duration": 7.759999999999991
+    },
+    {
+      "text": "have had Opus write and test a single component. You might be testing a debug a flaky test suite.",
+      "start": 127.19999999999999,
+      "duration": 8.159999999999997
+    },
+    {
+      "text": "And this would be minutes, maybe an hour of focus work, you'd be steering it heavily along the",
+      "start": 135.35999999999999,
+      "duration": 4.800000000000011
+    },
+    {
+      "text": "way and you'd be correcting it as it went off course. More recently with our latest models, we're seeing",
+      "start": 140.16,
+      "duration": 7.439999999999998
+    },
+    {
+      "text": "that people are running things overnight, walking away, waking up the next morning and seeing that",
+      "start": 147.6,
+      "duration": 5.280000000000001
+    },
+    {
+      "text": "their entire linear backlog has been resolved by an agent. In the not too distant future, we might",
+      "start": 152.88,
+      "duration": 6.560000000000002
+    },
+    {
+      "text": "see agents take on work that historically took quarters of teams working on it. Multi-agent",
+      "start": 159.44,
+      "duration": 6.400000000000006
+    },
+    {
+      "text": "coordinated teams will be running a full M&A pipeline and to end. And as tasks evolve from prompts",
+      "start": 165.84,
+      "duration": 7.759999999999991
+    },
+    {
+      "text": "to hours and hours and days of work, we need not just prompting scaffolding, but a true",
+      "start": 173.6,
+      "duration": 5.840000000000003
+    },
+    {
+      "text": "agentic runtime. That's right. With managed agents, one of the main things we've solved is reliability",
+      "start": 179.44,
+      "duration": 8.240000000000009
+    },
+    {
+      "text": "and security. So with long horizon tasks, these become much greater issues. You've been agents",
+      "start": 187.68,
+      "duration": 4.960000000000008
+    },
+    {
+      "text": "working for hours, weeks or days and need to be reliable. You also need to be secure.",
+      "start": 192.64,
+      "duration": 5.599999999999994
+    },
+    {
+      "text": "And also new interaction modes become possible when you have agents working over long time horizons.",
+      "start": 201.51999999999998,
+      "duration": 5.360000000000014
+    },
+    {
+      "text": "So for example, with chat bots, there's pretty instantaneous or short horizon interactions.",
+      "start": 206.88,
+      "duration": 5.439999999999998
+    },
+    {
+      "text": "Logarized agents require something we call outcome-oriented tasks. You give an agent a task",
+      "start": 213.2,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "and an outcome like a rubric that indicates what completion means. We also need the ability for agents",
+      "start": 219.52,
+      "duration": 5.599999999999994
+    },
+    {
+      "text": "to stop and resume over the course of long execution, potentially to ask questions to clarify",
+      "start": 225.12,
+      "duration": 4.319999999999993
+    },
+    {
+      "text": "their work. Famously, start and resume is the most human like of interaction patterns because",
+      "start": 229.44,
+      "duration": 5.680000000000007
+    },
+    {
+      "text": "there's nothing more human than procrastination. Right. So it's clear that we expect a lot of our",
+      "start": 235.12,
+      "duration": 6.0
+    },
+    {
+      "text": "agents. And that means historically, we've pushed that burden onto you guys, the developers. We've",
+      "start": 241.12,
+      "duration": 5.680000000000007
+    },
+    {
+      "text": "expected a lot of you as well. In research that we conducted prior to launching managed agents,",
+      "start": 246.8,
+      "duration": 5.599999999999994
+    },
+    {
+      "text": "we found that developers were seriously struggling. So one in three were struggling with context",
+      "start": 252.4,
+      "duration": 6.880000000000024
+    },
+    {
+      "text": "management. Context at the right time can be incredibly powerful. It's the knowledge that the",
+      "start": 259.28000000000003,
+      "duration": 4.8799999999999955
+    },
+    {
+      "text": "agent needs to do work. But context at the wrong time can be a huge distraction. Half of our",
+      "start": 264.16,
+      "duration": 7.199999999999989
+    },
+    {
+      "text": "developers were citing that infra concerns were their number one production blocker. This is some",
+      "start": 271.36,
+      "duration": 4.560000000000002
+    },
+    {
+      "text": "of the concerns that Lance was talking about. About credential management, security and access,",
+      "start": 275.92,
+      "duration": 5.199999999999989
+    },
+    {
+      "text": "keeping a human in the loop. And then lastly, a majority of our users are saying that their agents",
+      "start": 281.12,
+      "duration": 6.0
+    },
+    {
+      "text": "are running with no formal observability. These agents are running off of predictive models,",
+      "start": 287.12,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "randomized outputs. And this is very unlike traditional software development of the past. How do",
+      "start": 293.44,
+      "duration": 5.600000000000023
+    },
+    {
+      "text": "you know if your agent is doing something good if it is producing random or probabilistic outputs?",
+      "start": 299.04,
+      "duration": 6.800000000000011
+    },
+    {
+      "text": "So enter a cloud manage agents. We built this platform so that you don't have to. We combined",
+      "start": 307.92,
+      "duration": 6.800000000000011
+    },
+    {
+      "text": "infrastructure and harness. So tool permissioning, tool execution, automatic context management,",
+      "start": 314.72,
+      "duration": 6.159999999999968
+    },
+    {
+      "text": "check pointing retries with foundational building blocks that Lance will go into in a bit later.",
+      "start": 320.88,
+      "duration": 6.160000000000025
+    },
+    {
+      "text": "That makes it easy to understand how to compose a customizable agent quickly.",
+      "start": 327.04,
+      "duration": 4.079999999999984
+    },
+    {
+      "text": "And then lastly, we paired it with a rich observability platform. We don't want these agents to be",
+      "start": 332.0,
+      "duration": 5.760000000000048
+    },
+    {
+      "text": "running on vibes. You should be able to understand exactly what your agent is doing and how you can",
+      "start": 337.76000000000005,
+      "duration": 4.9599999999999795
+    },
+    {
+      "text": "improve it. Yeah, that's right. And so using manage agents is actually really simple. The mental",
+      "start": 342.72,
+      "duration": 5.839999999999975
+    },
+    {
+      "text": "model is basically as follows. You're defining an agent. Aging you can think of as a configuration.",
+      "start": 348.56,
+      "duration": 5.520000000000039
+    },
+    {
+      "text": "It has particular model. It has a prompt. It has tools. It has skills. You're laying that out.",
+      "start": 354.08,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "And then you're allowing that agent to use an environment which you can figure. You can figure",
+      "start": 360.56,
+      "duration": 4.319999999999993
+    },
+    {
+      "text": "the networking packages. And this is where the agent can for example write code. And any given",
+      "start": 364.88,
+      "duration": 5.039999999999964
+    },
+    {
+      "text": "execution of the agent is a session. Now sessions can have resources. For example, get a repose.",
+      "start": 369.91999999999996,
+      "duration": 4.32000000000005
+    },
+    {
+      "text": "They can have something like an outcome, which we'll talk about a little bit more later.",
+      "start": 374.24,
+      "duration": 2.9599999999999795
+    },
+    {
+      "text": "And these sessions emit events, which Jess will cover here briefly, that you can then handle",
+      "start": 378.0,
+      "duration": 4.7999999999999545
+    },
+    {
+      "text": "and process and use to understand what the agent is doing.",
+      "start": 382.88,
+      "duration": 2.8000000000000114
+    },
+    {
+      "text": "So let's walk the event topology. As agents do more and more complex tasks, the event types that",
+      "start": 387.36,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "are produced are more and more complex as well. And so we've separated them into four broad categories.",
+      "start": 393.84000000000003,
+      "duration": 6.639999999999986
+    },
+    {
+      "text": "So there are user events. You steer the agent, you guide it, you interrupt it, you define exit",
+      "start": 400.48,
+      "duration": 5.839999999999975
+    },
+    {
+      "text": "criteria. There are agent events. These convey what the agent is doing. What tools it's running,",
+      "start": 406.32,
+      "duration": 6.400000000000034
+    },
+    {
+      "text": "how it's compacting its context over time, who it's delegating to. There are session events,",
+      "start": 413.68,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "which help you track the life cycle of your work. So is the agent running? Is it idle? Is it waiting",
+      "start": 419.92,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "for your inputs? And then lastly, there are span events. This is broader instrumentation that",
+      "start": 425.68,
+      "duration": 6.319999999999993
+    },
+    {
+      "text": "lets you group related events together. So we'll pivot to an example agent that we've built.",
+      "start": 432.0,
+      "duration": 7.520000000000039
+    },
+    {
+      "text": "We call it Pascal. It runs on a hypothetical grocery store's dataset, a grocery store called",
+      "start": 440.47999999999996,
+      "duration": 7.360000000000014
+    },
+    {
+      "text": "Justin Time. And it produces rich analytics and insights in minutes. Leveraging its pre-loaded",
+      "start": 447.84,
+      "duration": 7.28000000000003
+    },
+    {
+      "text": "container loaded with a set of Python packages. You can see every event in console, and you can even",
+      "start": 455.12,
+      "duration": 6.7999999999999545
+    },
+    {
+      "text": "diagnose the event stream after the fact. So we'll walk through it with a bit of a demo.",
+      "start": 461.91999999999996,
+      "duration": 5.439999999999998
+    },
+    {
+      "text": "So we're starting the agent execution right now. You can see that the events are updating real time",
+      "start": 467.36,
+      "duration": 8.399999999999977
+    },
+    {
+      "text": "in console. And console supports a single pane of glass that lets you analyze the agent's configuration,",
+      "start": 475.76,
+      "duration": 6.640000000000043
+    },
+    {
+      "text": "as well as its environment, as you're looking at the event produced. Pascal has started to cook.",
+      "start": 483.04,
+      "duration": 7.759999999999991
+    },
+    {
+      "text": "It's starting to produce some outputs. It first starts with an analysis of the products.",
+      "start": 490.8,
+      "duration": 5.28000000000003
+    },
+    {
+      "text": "We're learning that bananas are really, really popular. The second output that it'll create",
+      "start": 496.8,
+      "duration": 6.559999999999945
+    },
+    {
+      "text": "is an analysis of the shoppers. And we're learning that Sunday morning is peak grocery time.",
+      "start": 503.35999999999996,
+      "duration": 5.520000000000039
+    },
+    {
+      "text": "And lastly, my favorite output is a bit of a predictive model where it's analyzing what is the",
+      "start": 509.59999999999997,
+      "duration": 5.599999999999966
+    },
+    {
+      "text": "reorder probability for a single customer given its demographic profile. Now that the agent has",
+      "start": 515.1999999999999,
+      "duration": 6.080000000000041
+    },
+    {
+      "text": "finished its completion, the full event stream is available in console, and we can analyze its",
+      "start": 521.28,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "performance. We offer debug agent in console so that you can look at the event stream,",
+      "start": 526.56,
+      "duration": 5.840000000000032
+    },
+    {
+      "text": "analyze bottlenecks, figure out ways to improve the agent going forward, and take recommended actions.",
+      "start": 532.4,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "So it looks like it has identified a few bottlenecks, which we can then go fix directly in",
+      "start": 538.4,
+      "duration": 13.279999999999973
+    },
+    {
+      "text": "Cloud Code. Yeah, so what you saw is the console showing two really cool things. It's showing you",
+      "start": 551.68,
+      "duration": 8.080000000000041
+    },
+    {
+      "text": "the trace for everything that happened in the session, and it allows you to analyze what happened",
+      "start": 559.76,
+      "duration": 4.240000000000009
+    },
+    {
+      "text": "using Cloud to look at the session log and give you analytics insights and so forth.",
+      "start": 564.0,
+      "duration": 3.840000000000032
+    },
+    {
+      "text": "Now how do you practically get started? First, I want to promote something that worked on quite a",
+      "start": 568.56,
+      "duration": 4.160000000000082
+    },
+    {
+      "text": "bit is a skill built into Cloud Code and shipped globally. In Cloud Code today, if you used to",
+      "start": 572.72,
+      "duration": 5.039999999999964
+    },
+    {
+      "text": "backslash Cloud.API, you'll access our skill, which understands managing it, manages it extremely",
+      "start": 577.76,
+      "duration": 5.360000000000014
+    },
+    {
+      "text": "well. And I use this all the time. In fact, I don't write a lot of management code myself. I have",
+      "start": 583.12,
+      "duration": 4.080000000000041
+    },
+    {
+      "text": "Cloud Code do it. It's a very nice trick, and I'll show you some very nice tricks later for how it",
+      "start": 587.2,
+      "duration": 4.079999999999927
+    },
+    {
+      "text": "can also be used to grab session logs and so forth. It uses the CLI to grab those logs. CLI is",
+      "start": 591.28,
+      "duration": 6.399999999999977
+    },
+    {
+      "text": "very powerful. It lets you configure agents. As for example, YAML files, which you can check in,",
+      "start": 597.68,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "it allows you to grab sessions programmatically, which is very useful for code agents, and we also have",
+      "start": 602.4,
+      "duration": 4.8799999999999955
+    },
+    {
+      "text": "cookbooks. Our T'snal code. Yes. So this is what we've been building with since we launched, but I",
+      "start": 607.28,
+      "duration": 7.279999999999973
+    },
+    {
+      "text": "wanted to also touch on some of the more advanced capabilities that we've been shipping over the last",
+      "start": 614.56,
+      "duration": 4.080000000000041
+    },
+    {
+      "text": "couple weeks. Each one extends the capabilities of the agent experiences that you can offer.",
+      "start": 618.64,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "So first, there's multi-agent orchestration. Cloud can clone itself. Cloud can delegate to",
+      "start": 625.84,
+      "duration": 5.3599999999999
+    },
+    {
+      "text": "pre-configured additional agents. And this allows complex tasks to be decomposed into smaller units",
+      "start": 631.1999999999999,
+      "duration": 6.800000000000068
+    },
+    {
+      "text": "that are achieved with better fidelity. We have outcomes, which we've talked about a little",
+      "start": 638.0,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "bit earlier in this presentation, where Cloud iterates until it satisfies predefined exit criteria.",
+      "start": 644.48,
+      "duration": 6.159999999999968
+    },
+    {
+      "text": "You define the goal, Cloud keeps going until it's finished. A couple weeks ago, we launched memory",
+      "start": 651.2,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "to public beta. And with memory solutions, Cloud doesn't have to start each new session fresh. Instead,",
+      "start": 656.96,
+      "duration": 7.199999999999932
+    },
+    {
+      "text": "it's reading and writing to persistent memory stores. And then lastly, today, my colleague Mahesh",
+      "start": 664.16,
+      "duration": 6.720000000000027
+    },
+    {
+      "text": "announced our dreaming platform. Here, Cloud is reflecting and codifying new learnings into new memories.",
+      "start": 670.88,
+      "duration": 6.960000000000036
+    },
+    {
+      "text": "Agents can literally improve between every single run. So we'll showcase another demo now that",
+      "start": 677.84,
+      "duration": 7.360000000000014
+    },
+    {
+      "text": "showcases how Cloud manage agents uses outcomes and multi-agent to produce great outputs.",
+      "start": 685.2,
+      "duration": 7.1200000000000045
+    },
+    {
+      "text": "Previously, so on console, our analysis of a single session,",
+      "start": 693.04,
+      "duration": 3.519999999999982
+    },
+    {
+      "text": "Lansel walks through how we can do this programmatically at scale through the course of multiple sessions.",
+      "start": 696.56,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "Yeah, so this is actually one of the most fun demos I'd have built for this conference. And",
+      "start": 702.88,
+      "duration": 3.919999999999959
+    },
+    {
+      "text": "it came from a number of weeks ago, Angela, her head of product, actually prompted me with question,",
+      "start": 706.8,
+      "duration": 4.639999999999986
+    },
+    {
+      "text": "what would the AGI-pilled CEO have at his disposal, his heart disposal? So this is an interface,",
+      "start": 712.2399999999999,
+      "duration": 5.680000000000064
+    },
+    {
+      "text": "where you just type in a question. It will query fake organizational data in render visualizations",
+      "start": 717.92,
+      "duration": 5.67999999999995
+    },
+    {
+      "text": "based upon the input for anything that this fake CEO wants to know. If you use, for example,",
+      "start": 723.6,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "the Cloud app, you understand artifacts. It's basically just cloud producing SVG and rendering that",
+      "start": 728.88,
+      "duration": 5.360000000000014
+    },
+    {
+      "text": "in this case in a browser as a visualization. So we'll show this right now.",
+      "start": 734.24,
+      "duration": 3.759999999999991
+    },
+    {
+      "text": "Now, all I'm doing is I set up a manage agent. You can see session, it has a sandbox,",
+      "start": 739.44,
+      "duration": 5.039999999999964
+    },
+    {
+      "text": "orchestration to handle things like retries. I'm giving it one custom tool. The ability to render",
+      "start": 744.48,
+      "duration": 6.32000000000005
+    },
+    {
+      "text": "code to a browser. And what's going to do is based upon the user's input, it's going to render",
+      "start": 750.8,
+      "duration": 5.360000000000014
+    },
+    {
+      "text": "visualization. We'll see that in a bit, which will show different, for example, graphs or tables",
+      "start": 756.16,
+      "duration": 5.67999999999995
+    },
+    {
+      "text": "based upon what this fake CEO wants to know. Now, this is where I used outcomes. And I want to",
+      "start": 761.8399999999999,
+      "duration": 8.480000000000018
+    },
+    {
+      "text": "make sure this is really clear because I thought this was really cool. So outcomes allows you",
+      "start": 770.3199999999999,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "specify a rubric. You're passing instructions, which means the agent runs. And when the agent finishes",
+      "start": 775.28,
+      "duration": 7.2000000000000455
+    },
+    {
+      "text": "a separate sub agent spins up, looks at the artifacts produced, in this case, my page. And,",
+      "start": 782.48,
+      "duration": 6.639999999999986
+    },
+    {
+      "text": "for example, in this case, I specified, produce timing and take a screenshot. Do an analysis,",
+      "start": 789.12,
+      "duration": 6.319999999999936
+    },
+    {
+      "text": "send those analysis back to the main agent. So what was really cool here is I used outcomes",
+      "start": 795.4399999999999,
+      "duration": 5.680000000000064
+    },
+    {
+      "text": "to make this much faster. As you'll see shortly, the CEO will ask a question, it's going to render",
+      "start": 801.12,
+      "duration": 5.440000000000055
+    },
+    {
+      "text": "visualizations. And I want it to be fast. And I used outcomes to do that. Now, one nice thing is when",
+      "start": 806.5600000000001,
+      "duration": 6.7999999999999545
+    },
+    {
+      "text": "I kick off a run with outcomes, the manager will iterate against that outcome over time. And when",
+      "start": 813.36,
+      "duration": 6.960000000000036
+    },
+    {
+      "text": "it finishes, in my particular case, I would look at the result, see the dashboard. And I might",
+      "start": 820.32,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "have feedback. I say, I don't like this. What I would do is I would then tell Cloud Code, my feedback.",
+      "start": 825.84,
+      "duration": 6.559999999999945
+    },
+    {
+      "text": "And it could use our CLI to pull the session log, reflect on the session, look at the rubric,",
+      "start": 832.4,
+      "duration": 5.040000000000077
+    },
+    {
+      "text": "look at the agent instructions, update those and kick off a new session. This is what I call the",
+      "start": 837.44,
+      "duration": 4.639999999999986
+    },
+    {
+      "text": "outer loop. These two things work together really nicely. You have an interloop that's using",
+      "start": 842.08,
+      "duration": 3.6000000000000227
+    },
+    {
+      "text": "outcomes with manage agents, give it a rubric, cook against that rubric, produce an output. And then",
+      "start": 845.6800000000001,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "this outer loop is look at that output as a user and saying, okay, I don't like this. And",
+      "start": 851.2,
+      "duration": 4.399999999999977
+    },
+    {
+      "text": "allowing, for example, the code agent, like Cloud Code, to modify the rubric or modify instructions",
+      "start": 855.6,
+      "duration": 4.8799999999999955
+    },
+    {
+      "text": "and kick off a new session. So these two work really nicely together. And these are actually my",
+      "start": 860.48,
+      "duration": 4.8799999999999955
+    },
+    {
+      "text": "results. And you'll see the demo very shortly. I start with a pretty inefficient baseline. And",
+      "start": 865.36,
+      "duration": 4.639999999999986
+    },
+    {
+      "text": "these are all discovered autonomously with manage agent just using the rubric to optimize timing.",
+      "start": 870.0,
+      "duration": 6.960000000000036
+    },
+    {
+      "text": "It figured out how to optimize or basically parallelize tool calls. It figured out to use fast",
+      "start": 876.96,
+      "duration": 4.639999999999986
+    },
+    {
+      "text": "mode, perform prop optimization and for inputs that produce multiple charts. It uses multi agent,",
+      "start": 881.6,
+      "duration": 6.32000000000005
+    },
+    {
+      "text": "which saves your own seven seconds, going from around 37 seconds down to 10 seconds for rendering.",
+      "start": 887.9200000000001,
+      "duration": 4.559999999999945
+    },
+    {
+      "text": "And all figured out autonomously with a manage agent using outcomes.",
+      "start": 892.48,
+      "duration": 4.0
+    },
+    {
+      "text": "So now we can see the results. Here's boss agent in action. We're able to analyze top line",
+      "start": 900.24,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "metrics. Yep. And I'm glad my music got included here.",
+      "start": 906.0,
+      "duration": 5.919999999999959
+    },
+    {
+      "text": "Did Cloud make that music? Yes. Nice.",
+      "start": 911.92,
+      "duration": 2.240000000000009
+    },
+    {
+      "text": "Yeah, so this one is actually cool. This is actually using multi agent to produce three",
+      "start": 916.16,
+      "duration": 3.6000000000000227
+    },
+    {
+      "text": "visualization simultaneously on my hypothetical, AGI-pilled CEO dashboard.",
+      "start": 919.76,
+      "duration": 6.0
+    },
+    {
+      "text": "Cool.",
+      "start": 926.0,
+      "duration": 4.240000000000009
+    },
+    {
+      "text": "So I want to wrap some of these demos with just saying that the process of building Cloud",
+      "start": 933.6,
+      "duration": 5.839999999999918
+    },
+    {
+      "text": "managed agents was made so much more meaningful because we were working with users like you.",
+      "start": 939.4399999999999,
+      "duration": 4.720000000000027
+    },
+    {
+      "text": "Throughout the whole course of this whole build of the platform, we got to partner with",
+      "start": 945.36,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "super innovative, uh, agente partners who are trying to use Cloud to extend the capabilities",
+      "start": 951.12,
+      "duration": 5.440000000000055
+    },
+    {
+      "text": "other platforms. So Asana and Noosh and our highlighted here, but we we heard feedback from",
+      "start": 956.5600000000001,
+      "duration": 5.839999999999918
+    },
+    {
+      "text": "all of you guys throughout the course of our, uh, public release. And it's been so gratifying to",
+      "start": 962.4,
+      "duration": 5.600000000000023
+    },
+    {
+      "text": "see what you guys are building on top of our platform. Um, we're really excited to help you",
+      "start": 968.0,
+      "duration": 4.32000000000005
+    },
+    {
+      "text": "guys ship faster and faster. Um, we're excited to keep pushing this platform forward. And, um,",
+      "start": 972.32,
+      "duration": 5.839999999999918
+    },
+    {
+      "text": "please always reach out to us if you have feedback. Um, these QR codes are where you can get started.",
+      "start": 978.16,
+      "duration": 7.039999999999964
+    },
+    {
+      "text": "So one links to our developer docs, uh, one links to a rich interactive quick start where",
+      "start": 985.76,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "where you're able to walk our primitives and build an agent in minutes.",
+      "start": 992.48,
+      "duration": 3.599999999999909
+    },
+    {
+      "text": "And then yeah, just another thank you to our great developer community.",
+      "start": 997.28,
+      "duration": 3.759999999999991
+    },
+    {
+      "text": "Yeah, thank you.",
+      "start": 1001.04,
+      "duration": 2.0
+    }
+  ]
+}

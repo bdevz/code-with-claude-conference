@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angela Jiang &amp; Guillermo Rauch: Vercel and the Agent Infrastructure -- Code with Claude 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg-primary: #faf8f5;
+    --bg-secondary: #f0ece4;
+    --bg-card: #ffffff;
+    --bg-code: #1a1a2e;
+    --bg-quote: #fdf6ee;
+    --text-primary: #2d2d2d;
+    --text-secondary: #5a5a5a;
+    --text-tertiary: #8a8a8a;
+    --text-inverse: #f0ece4;
+    --accent-primary: #c45d3e;
+    --accent-secondary: #3d6b5e;
+    --accent-tertiary: #5b7fa5;
+    --accent-highlight: #d4a853;
+    --accent-purple: #7c5cbf;
+    --border-light: #e0dcd4;
+    --border-medium: #c8c2b6;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+h1, h2, h3 { line-height: 1.3; font-weight: 700; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); letter-spacing: -0.01em; }
+h3 { font-size: clamp(1.05rem, 2vw, 1.25rem); }
+
+a { color: var(--accent-primary); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-secondary); }
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+.badge-accent { background: var(--accent-primary); color: white; }
+.badge-green { background: var(--accent-secondary); color: white; }
+.badge-blue { background: var(--accent-tertiary); color: white; }
+.badge-gold { background: var(--accent-highlight); color: var(--text-primary); }
+.badge-purple { background: var(--accent-purple); color: white; }
+.badge-outline { border: 1.5px solid var(--border-medium); color: var(--text-secondary); }
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: clamp(1.2rem, 3vw, 2rem);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--border-light); margin-bottom: 1.5rem; overflow-x: auto; }
+.tab {
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: inherit;
+    font-size: inherit;
+}
+.tab:hover { color: var(--text-primary); }
+.tab.active { color: var(--accent-primary); border-bottom-color: var(--accent-primary); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Collapsible */
+details { margin: 0.75rem 0; }
+details summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    color: var(--accent-primary);
+    list-style: none;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s;
+}
+details summary:hover { background: var(--border-light); }
+details summary::before { content: '\25B8  '; transition: transform 0.2s; }
+details[open] summary::before { content: '\25BE  '; }
+details[open] summary { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+details > div {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border-light);
+    border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: var(--bg-card);
+}
+
+/* Header */
+.hero {
+    padding: clamp(2rem, 6vw, 4rem) 0;
+    border-bottom: 1px solid var(--border-light);
+}
+.hero .meta { color: var(--text-secondary); margin-top: 0.5rem; }
+
+/* Quote block */
+.quote-block {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1.25rem 1.75rem;
+    margin: 1rem 0;
+    background: var(--bg-quote);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    position: relative;
+}
+.quote-block::before {
+    content: '\201C';
+    font-size: 3.5rem;
+    color: var(--accent-primary);
+    opacity: 0.2;
+    position: absolute;
+    top: -0.25rem;
+    left: 0.5rem;
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+.quote-text {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.7;
+    padding-left: 1rem;
+}
+.quote-attribution {
+    font-size: 0.85rem;
+    color: var(--accent-primary);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+    font-style: normal;
+}
+
+/* Legacy quote (simple) */
+.quote {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: var(--bg-secondary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+/* Key point list */
+.kp-list { list-style: none; padding: 0; }
+.kp-list li {
+    padding: 0.6rem 0 0.6rem 1.5rem;
+    position: relative;
+    border-bottom: 1px solid var(--border-light);
+}
+.kp-list li:last-child { border-bottom: none; }
+.kp-list li::before {
+    content: '\2192';
+    position: absolute;
+    left: 0;
+    color: var(--accent-primary);
+    font-weight: bold;
+}
+
+/* Transcript highlight list */
+.transcript-lines { list-style: none; padding: 0; }
+.transcript-lines li {
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    border-bottom: 1px dotted var(--border-light);
+}
+.transcript-lines li:last-child { border-bottom: none; }
+.transcript-lines li::before {
+    content: '\25AA';
+    position: absolute;
+    left: 0;
+    color: var(--accent-tertiary);
+    font-size: 0.7rem;
+    top: 0.7rem;
+}
+
+/* Speaker mismatch note */
+.actual-speakers-note {
+    background: linear-gradient(135deg, #fef3c7, #fdf6ee);
+    border: 1px solid #f59e0b;
+    border-left: 4px solid #f59e0b;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.actual-speakers-note strong {
+    color: #92400e;
+}
+
+/* Session summary paragraphs */
+.session-summary p {
+    margin-bottom: 1rem;
+    line-height: 1.85;
+}
+.session-summary p:last-child { margin-bottom: 0; }
+
+/* Footer */
+.footer {
+    padding: 2rem 0;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .tabs { gap: 0; }
+    .tab { padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+    .quote-block { padding: 1rem 1.25rem; }
+    .quote-text { font-size: 0.95rem; }
+}
+</style>
+</head>
+<body>
+    <div class="wrap">
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:1rem 0; border-bottom:1px solid var(--border-light); font-size:0.9rem;">
+            <div><a href="07-conversation-dario-daniela-amodei.html" style="color:var(--text-secondary);">&larr; Startup Panel: Harvey, Cognition/Devon, and Gamma</a></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div><a href="09-managed-agents-asana-ai.html" style="color:var(--text-secondary);">Machine Tools for Agent-Built Software: Datadog&#x27;s Temper &rarr;</a></div>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+            <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap;">
+                <span class="badge badge-accent">Session 8</span>
+                <span class="badge badge-outline">~30 min</span>
+            </div>
+            <h1>Angela Jiang &amp; Guillermo Rauch: Vercel and the Agent Infrastructure</h1>
+            <div class="tag-row" style="margin-top:1rem;"><span class="badge badge-green">Agent Infrastructure</span><span class="badge badge-blue">VZero</span><span class="badge badge-gold">Vercel</span><span class="badge badge-purple">Sandboxes</span><span class="badge badge-green">Security</span><span class="badge badge-blue">Autonomous</span></div>
+        </div>
+
+        
+        <div class="actual-speakers-note">
+            <strong>Note on session content:</strong> Despite the video title referencing Boris/Jarred live coding, this session is actually a conversation between Angela Jiang and Guillermo Rauch (Vercel CEO) about agent infrastructure, VZero, and the future of autonomous companies.
+        </div>
+        
+
+        <!-- Speakers -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:0.5rem;">Speakers</h2>
+            
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-primary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">A</div>
+            <div>
+                <div style="font-weight:600;">Angela Jiang</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Product, Anthropic</div>
+            </div>
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-secondary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">G</div>
+            <div>
+                <div style="font-weight:600;">Guillermo Rauch</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">CEO, Vercel</div>
+            </div>
+        </div>
+        
+        </section>
+
+        <!-- Notable Quotes -->
+        
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Notable Quotes</h2>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-primary);">
+                <div class="quote-text">People really chase the best intelligence they can find.</div>
+                <div class="quote-attribution" style="color: var(--accent-primary);">-- Guillermo Rauch</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-secondary);">
+                <div class="quote-text">One of the things striking to us is because this model is smarter, we could simplify the architecture.</div>
+                <div class="quote-attribution" style="color: var(--accent-secondary);">-- Guillermo Rauch</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-tertiary);">
+                <div class="quote-text">We&#x27;re now firmly in this world where not only can you ship software, but you can create the most ergonomic tools for your own team.</div>
+                <div class="quote-attribution" style="color: var(--accent-tertiary);">-- Guillermo Rauch</div>
+            </div>
+            
+        </section>
+        
+
+        <!-- Key Points -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Key Points</h2>
+            <ul class="kp-list">
+                <li>Vercel mission: bridge the gap from idea to reality, now with agent infrastructure</li>
+<li>AI gateway economics: Opus tokens = 20% of usage but 70% of spend</li>
+<li>&#x27;People really chase the best intelligence they can find&#x27;</li>
+<li>VZero backed by Claude Code Fast mode; 1/3 of Vercel&#x27;s total signups now from VZero</li>
+<li>Sandbox as key concept: &#x27;give each agent its own computer&#x27;</li>
+<li>DeepSec: Claude Code + Codex running in parallel sandboxes finding security bugs</li>
+<li>Agent browser CLI for visual debugging of agent-generated applications</li>
+<li>&#x27;Autonomous companies&#x27; as the next evolution beyond autonomous coding</li>
+<li>Internal &#x27;software factory&#x27; culture; design factory &#x27;Leap&#x27;</li>
+<li>Smarter models paradoxically simplify architecture: fewer workarounds needed</li>
+            </ul>
+        </section>
+
+        <!-- Diagram -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Concept Map</h2>
+            
+    <svg width="100%" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg"
+         style="background:var(--bg-card); border-radius:var(--radius-md); border:1px solid var(--border-light);">
+        <style>text { font-family: Inter, sans-serif; }</style>
+        <line x1="350" y1="200" x2="350.0" y2="45.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="459.60155108391484" y2="90.39844891608514" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="505.0" y2="200.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="459.60155108391484" y2="309.60155108391484" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="350.0" y2="355.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="240.39844891608516" y2="309.60155108391484" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="195.0" y2="200.00000000000003" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="240.3984489160851" y2="90.39844891608514" stroke="#e0dcd4" stroke-width="1.5"/>
+        
+        <g>
+            <rect x="221.0" y="31.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="49.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Vercel mission: bridge the gap from idea t...</text>
+        </g>
+        
+        <g>
+            <rect x="330.60155108391484" y="76.39844891608514" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="459.60155108391484" y="94.39844891608514" text-anchor="middle" font-size="9.5" fill="#2d2d2d">AI gateway economics: Opus tokens = 20% of...</text>
+        </g>
+        
+        <g>
+            <rect x="376.0" y="186.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="505.0" y="204.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">&#x27;People really chase the best intelligence...</text>
+        </g>
+        
+        <g>
+            <rect x="330.60155108391484" y="295.60155108391484" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="459.60155108391484" y="313.60155108391484" text-anchor="middle" font-size="9.5" fill="#2d2d2d">VZero backed by Claude Code Fast mode; 1/3...</text>
+        </g>
+        
+        <g>
+            <rect x="221.0" y="341.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="359.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Sandbox as key concept: &#x27;give each agent i...</text>
+        </g>
+        
+        <g>
+            <rect x="111.39844891608516" y="295.60155108391484" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="240.39844891608516" y="313.60155108391484" text-anchor="middle" font-size="9.5" fill="#2d2d2d">DeepSec: Claude Code + Codex running in pa...</text>
+        </g>
+        
+        <g>
+            <rect x="66.0" y="186.00000000000003" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="195.0" y="204.00000000000003" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Agent browser CLI for visual debugging of ...</text>
+        </g>
+        
+        <g>
+            <rect x="111.3984489160851" y="76.39844891608514" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="240.3984489160851" y="94.39844891608514" text-anchor="middle" font-size="9.5" fill="#2d2d2d">&#x27;Autonomous companies&#x27; as the next evoluti...</text>
+        </g>
+        
+        
+    <circle cx="350" cy="200" r="50" fill="#c45d3e" />
+    <text x="350" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="700">
+        Session 8
+    </text>
+    <text x="350" y="212" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">Key Points</text>
+    
+    </svg>
+    
+        </section>
+
+        <!-- Session Summary -->
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Session Summary</h2>
+            <div class="card session-summary" style="line-height:1.85; padding:clamp(1.5rem, 4vw, 2.5rem);">
+                <p>Angela Jiang and Guillermo Rauch (Vercel CEO) explored the intersection of
+Anthropic&#x27;s models and Vercel&#x27;s developer infrastructure, painting a picture of
+the emerging &quot;autonomous company.&quot;</p>
+<p>Guillermo shared Vercel&#x27;s AI gateway economics: Opus tokens represent just 20% of
+total usage but account for 70% of spend -- yet customers overwhelmingly choose
+the most capable model. &quot;People really chase the best intelligence they can find.&quot;
+This validates Anthropic&#x27;s strategy of continuing to push frontier capability.</p>
+<p>VZero, Vercel&#x27;s AI product builder backed by Claude Code Fast mode, has become a
+major growth driver -- accounting for one-third of Vercel&#x27;s total signups. The
+product demonstrates the &quot;idea to reality&quot; bridge that Vercel envisions, with
+users going from concept to deployed application in minutes.</p>
+<p>The sandbox concept emerged as architecturally central: &quot;give each agent its own
+computer.&quot; Each agent runs in an isolated environment where it can freely install
+packages, run servers, and modify code without affecting other agents or production.
+This isolation enables DeepSec, where Claude Code and Codex run in parallel sandboxes
+hunting for security vulnerabilities -- a competition between AI systems that finds
+bugs neither would catch alone.</p>
+<p>A counterintuitive observation: smarter models actually simplify architecture.
+&quot;Because this model is smarter, we could simplify the architecture&quot; -- fewer
+prompt-engineering workarounds, less scaffolding, more direct problem-solving.
+Guillermo described the agent browser CLI for visual debugging of agent-generated
+applications and his vision of &quot;autonomous companies&quot; where every team builds their
+own internal tools with AI. Vercel&#x27;s own &quot;software factory&quot; culture and design
+factory &quot;Leap&quot; exemplify this approach.</p>
+
+            </div>
+        </section>
+
+        <!-- Video -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Watch</h2>
+            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:var(--radius-md); box-shadow:var(--shadow-md);">
+                <iframe src="https://www.youtube.com/embed/bJKdXhnw7NU"
+                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Transcript Highlights (collapsible) -->
+        
+        <details style="margin-top:2rem;">
+            <summary>Transcript Highlights (20 key moments)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:1rem;">
+                    Curated excerpts from the session transcript, capturing key moments and insights.
+                </p>
+                <ul class="transcript-lines">
+                    <li>Vercel&#x27;s mission is to bridge the gap from idea to reality.</li>
+<li>Now we&#x27;re doing that with agent infrastructure.</li>
+<li>Opus tokens are 20% of usage but 70% of spend.</li>
+<li>People really chase the best intelligence they can find.</li>
+<li>VZero is backed by Claude Code Fast mode.</li>
+<li>One-third of Vercel&#x27;s total signups now come from VZero.</li>
+<li>Give each agent its own computer. That&#x27;s the sandbox concept.</li>
+<li>Isolation means agents can freely install, run, modify without affecting production.</li>
+<li>DeepSec: Claude Code and Codex running in parallel sandboxes finding security bugs.</li>
+<li>A competition between AI systems that finds bugs neither would catch alone.</li>
+<li>One of the things striking to us: because this model is smarter, we could simplify the architecture.</li>
+<li>Fewer prompt engineering workarounds. Less scaffolding. More direct problem solving.</li>
+<li>The agent browser CLI gives you visual debugging of agent-generated applications.</li>
+<li>Autonomous companies -- where every team builds their own internal tools with AI.</li>
+<li>We&#x27;re now firmly in this world where you can create the most ergonomic tools for your own team.</li>
+<li>Our internal software factory culture means everyone ships.</li>
+<li>Leap is our design factory. Design and engineering working at AI speed.</li>
+<li>The idea-to-reality bridge is getting shorter with every model generation.</li>
+<li>Users go from concept to deployed application in minutes.</li>
+<li>This is what the future of software development infrastructure looks like.</li>
+                </ul>
+            </div>
+        </details>
+        
+
+        <!-- Raw Transcript (collapsible) -->
+        
+        <details style="margin-top:1rem;">
+            <summary>Raw Transcript Preview (Whisper)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:0.75rem;">
+                    Raw Whisper transcription. May contain errors -- see curated highlights above for verified content.
+                </p>
+                <pre style="background:var(--bg-code); color:var(--text-inverse); padding:1.5rem;
+                            border-radius:var(--radius-sm); overflow-x:auto; font-size:0.8rem;
+                            line-height:1.6; font-family:var(--font-mono); max-height:400px; overflow-y:auto;"># ============================================================
+
+[0:00] Hurry up!
+[1:00] Please welcome to the stage CEO of Versel, Guillermo Rauch, and head of product cloud platform
+[1:18] Adian Thoropik, Angela Jai.
+[1:29] Gee, thanks for joining us.
+[1:31] It&#x27;s great to be here.
+[1:32] IRL.
+[1:33] Yes, she has sent me many requests for things over text.
+[1:38] So now we can do this in person in front of a bunch of people.
+[1:42] All right, folks.
+[1:43] So I&#x27;m Angela.
+[1:44] I&#x27;m from Renthoropik.
+[1:45] And everyone knows Gee.
+[1:48] Incredible, incredible.
+[1:50] I think thinker, builder, creator of some of the most popular technologies.
+[1:56] And I think been really incredible to actually see Versel become a place and a provider of technology
+[2:03] that almost so many startups and so many creators and builders have come to to actually build
+[2:09] their agents, build their products, experience a lot of the kind of more, I think, like,
+[2:13] EGI-pilled types of experiences out there.
+[2:18] I actually would love to maybe kick us off with kind of your point of view on how you&#x27;ve
+[2:23] seen kind of Versel like transform.
+[2:26] And I know you&#x27;ve kind of publicly talked a little bit about, or actually a lot about,
+[2:30] how AI is super transformative to technology, super transformative to the way that we build
+[2:34] these things.
+[2:35] And maybe give your perspective on how Versel sees that and how you kind of take that
+[2:40] in internally as well.
+[2:42] Yeah, it&#x27;s interesting because when Versel was born, the idea was to remove any friction
+[2:49] between an idea and bring it online.
+[2:51] Love that.
+[2:52] And the tools that we had to do that were, I mean, maybe to summarize it, it was developer
+[2:56] experience.
+[2:58] Many people credit us with introducing the developer experience obsession to cloud infrastructure.
+[3:05] And the mission was to just make it more generally available.
+[3:08] Like, if you only knew front end, for example, React was the bet that we placed for the
+[3:13] most part of the time.
+[3:14] If you could only learn JavaScript and React, now maybe you can wield infrastructure that
+[3:20] before that was only available to the massive mega manga or fang or whatever you call them
+[3:27] this days, those kind of massive corporations.
+[3:31] And fast forward to today, I think we&#x27;re still focused on this idea of bridging idea
+[3:36] to reality, but we have these new amazing superpowers.
+[3:41] It&#x27;s like you&#x27;ve been playing an RPG game and super weapons draft.
+[3:44] And that&#x27;s agents and AI.
+[3:47] So I spend a lot of my time this days thinking about agent ergonomics and the developer experience
+[3:53] for agents.
+[3:55] And we&#x27;re now living in a reality where that group of people that it could deploy to the
+[3:59] cloud is infinitely bigger, right?
+[4:03] The tools like VZero and Cloud Code, you know, you hear every single day of your life now
+[4:08] that everybody can ship.
+[4:10] So it&#x27;s been an accelerant of our mission, but it&#x27;s really changed how we think about
+</pre>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-top:0.5rem;">
+                    Full transcript available in <code>transcripts/08-live-coding-boris-jarred.txt</code>
+                </p>
+            </div>
+        </details>
+        
+
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:2rem 0; border-top:1px solid var(--border-light); font-size:0.9rem; margin-top:2rem;">
+            <div><a href="07-conversation-dario-daniela-amodei.html" style="color:var(--text-secondary);">&larr; Startup Panel: Harvey, Cognition/Devon, and Gamma</a></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div><a href="09-managed-agents-asana-ai.html" style="color:var(--text-secondary);">Machine Tools for Agent-Built Software: Datadog&#x27;s Temper &rarr;</a></div>
+        </div>
+
+        <div class="footer">
+            <p>Code with Claude SF 2026 -- Session Summary</p>
+            <p style="margin-top:0.25rem; font-size:0.8rem;">Content verified against Whisper transcripts</p>
+        </div>
+    </div>
+</body>
+</html>

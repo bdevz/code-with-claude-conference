@@ -1,0 +1,409 @@
+# Memory and Dreaming for Self-Learning Agents
+# Speakers: Mahesh Murag
+# YouTube: https://www.youtube.com/watch?v=y5TmF_6o6xk
+# Method: whisper-base
+# ============================================================
+
+[0:00] I'm going to do a little bit of the same thing.
+[0:07] I'm going to do a little bit of the same thing.
+[0:14] I'm going to do a little bit of the same thing.
+[0:19] I'm going to do a little bit of the same thing.
+[0:24] I'm going to do a little bit of the same thing.
+[0:31] I'm going to do a little bit of the same thing.
+[0:34] One, one, one.
+[0:37] One, one.
+[0:42] One, one.
+[0:46] One, one.
+[0:51] Please welcome to the stage Chief Product Officer of GitHub Mario Rodriguez.
+[1:07] Hello, hello everyone.
+[1:09] It's great to be back.
+[1:11] I had code workload.
+[1:12] I love developer conferences.
+[1:14] You know, they're a little bit messy.
+[1:16] They're vibrant.
+[1:17] They're still deaf first, not agent first.
+[1:20] This is what we took half fun.
+[1:23] We're here to have fun and to learn together.
+[1:27] Now, you're here because you want to learn more about the platform.
+[1:31] I'm here to share with you some of the top things that we end up doing
+[1:35] to running, co-pilot, and all of our inference on top of this platform.
+[1:40] Now, I want to get started with the why.
+[1:43] Like, I give a very mission driven.
+[1:46] Now, our vision is to kind of empower developers to provide the best tools out there to advance human progress.
+[1:54] But when I talk to customers overall, I'm telling them something that they want to achieve.
+[1:59] They want to achieve a set of outcomes.
+[2:01] And for them, they want to keep their people in flow.
+[2:05] They want to keep developers in flow.
+[2:08] They want their teams to gain velocity.
+[2:11] They want teams to actually achieve more with the people that they have.
+[2:15] And they want to do this at scale.
+[2:18] And to be able to do it at scale, you have to have efficiency.
+[2:22] And you also have to have trust.
+[2:25] And I start with this because almost every single product decision that I make
+[2:30] kind of is grounded on these pillars.
+[2:33] Even when we actually talk about the platform and integrated with our cloud platform,
+[2:37] I want to make sure that I keep developers in flow.
+[2:41] I want to make sure that teams gain that velocity.
+[2:44] And I want to make sure that companies can do that with intelligence and trust.
+[2:51] Now, as I think about it forward, I was thinking really hard.
+[2:55] Like, what do I want to say here?
+[2:58] If I was sitting there, what I would like to understand is, okay, how do you operate?
+[3:03] You know, we do billions and billions.
+[3:05] Probably over a big enough time since trillions of messages into against the platform.
+[3:12] So I wanted to kind of give you the best practices, or maybe not even best practices,
+[3:16] because things change so often almost at a weekly basis.
+[3:19] But kind of like the key learnings, the things that are at the bottom of almost all the decisions
+[3:24] that we make to be able to integrate with the platform and achieve that scale and that efficiency that is necessary.
+[3:30] So I'm going to divide it into three things.
+[3:33] Number one is prompt caching.
+[3:35] Without that, you know, we're not dead, but oh my god.
+[3:39] Like the amount of money that we spend compared to what we do, it's incredible, right?
+[3:44] So just one percent efficiency on this means a lot to us.
+[3:49] It's kind of like high frequency trading.
+[3:51] Just one percent efficiency means millions overall.
+[3:55] So I just want to spend a little bit more on how we're doing that.
+[3:59] The second thing is we're collaborating with anthropic on capabilities to make sure that our customers are using the right inference
+[4:07] that write a amount of intelligence at the right time.
+[4:11] And then one of those is this advisor model.
+[4:14] And we have two ways of looking at it both through an advisor and a critic.
+[4:18] So Brad and I will share a little bit more about that too.
+[4:22] And then the third one is, okay, every time a new model drops,
+[4:26] and if you're integrating with the platform, you know that this happens constantly.
+[4:29] And you get a call at five, you know, am on a Saturday, it's like, hey, we're launching on Tuesday.
+[4:35] So how do we actually go through that the right way?
+[4:38] How do we make decisions like what is the default model to keep developers in flow?
+[4:44] And how do we make the decisions to actually route to the right intelligence at the right time overall?
+[4:51] So I'll start with this.
+[4:53] And this is a dashboard.
+[4:54] This is not our dashboard.
+[4:55] But if you are on top of the platform, I believe anthropic released this last week.
+[4:59] We got a little bit preview of it.
+[5:01] And what allows you to understand is how are you doing, you know, like your cash hit ratios,
+[5:06] how many messages you're sending, against messages, API, right?
+[5:10] And I think this is great.
+[5:11] This is the first step because without data, it's really, really hard to make decisions.
+[5:18] Really, really hard.
+[5:19] So if you haven't checked it out, please do so.
+[5:22] Now, the one that I want to spend a little bit more time on, it's ours.
+[5:27] And this is just one look.
+[5:29] This is not the entirety of all of our dashboards that we have.
+[5:32] But it's one where we take a look at deltas between models.
+[5:37] In this case, I want you to look mainly at the left hand side that's Opus 4.6.
+[5:42] And then on the right is 4.7.
+[5:44] And then the next kernel is the delta between them.
+[5:47] So when a new model drops, and sometimes we get it in EAP,
+[5:51] we go ahead and run a set of benchmarks against it.
+[5:54] So think about terminal benchmark 2.
+[5:56] And then, or one of the sweet, we have our own ones as well.
+[6:00] And then we try to decide, OK, how is the model performing?
+[6:04] And then we ship it, and then we pay attention to that data again.
+[6:07] And then after a period of probably 30 days, we're probably done,
+[6:11] or maybe sometimes even sooner, we're done with all of the optimizations for that model.
+[6:15] Now, you can see over here, kind of the median cash tokens,
+[6:20] and at the end, the cash rate, for us to operate the service at scale,
+[6:25] we need to run above 94, usually 94, 95, 96%.
+[6:31] If we operate at 70%, that means usually that we have a bug, believe it or not.
+[6:35] Like we're doing something not right.
+[6:38] And then we need to change the approach on how we're calling the model,
+[6:41] how we assemble in the prompt, how we're doing the end to end to keep that developer in flow.
+[6:48] So we pay attention to that.
+[6:50] The same thing, if I want to actually change the default model from 4.6 to 4.7,
+[6:57] I need to understand what's the cash rate difference, and what actually means to me.
+[7:01] Again, we make billions and billions of calls over all.
+[7:05] So just 1% in that, in this case, is 1.3%.
+[7:08] It means a lot to us.
+[7:10] Now, you also have to take into account that from an input perspective,
+[7:16] your cash rate is only 10% of the cost.
+[7:19] So there's a 10x difference in there.
+[7:21] So you're constantly invalidating that cash.
+[7:23] That is not a very good thing.
+[7:26] Overall, because you're going to be paying 10x more.
+[7:30] And then we kind of go across that, in this case,
+[7:32] we did a baseline against 4.6 on it, and then also on high queue.
+[7:37] Now, imagine a state like this for a second,
+[7:40] and there's a bunch of red, as you can see in this screen, overall.
+[7:44] Then we have a decision to make.
+[7:46] We have a decision to make to try to figure out how to get all of those reds into green.
+[7:51] And it's not a look. It's a lot of hard work.
+[7:54] And I want to make sure you understand that.
+[7:56] It's a lot of hard work to get it, you know, maybe from 50% to 70% is not,
+[7:59] because you're just kind of easy, kind of, hanging through it.
+[8:01] But from 70 to 80, from 80 to 90, and 90 and above,
+[8:05] there's a lot of hard work that goes into this, an engineer.
+[8:08] And there's three things that we take a look at.
+[8:11] Number one is, we make sure that there's no,
+[8:14] and these are lessons learned. Like, we have made these mistakes before,
+[8:17] and that's why I wanted to share it with you.
+[8:20] We put no dynamic content in the prefix, right?
+[8:24] Like, you need to keep that prefix as static as possible.
+[8:27] And as an example, at one moment, we had UUIDs in the actual system prompt,
+[8:32] and then we're getting constantly reset, and then that was invalidating the entirety of the cache rate.
+[8:38] So remember, the system, then there's tools, then there's the conversation,
+[8:43] and then there's the last message that you're sending.
+[8:46] That's kind of the hierarchy.
+[8:48] So you want to keep that system prompt as stable as humanly possible,
+[8:52] no dynamic content on it.
+[8:55] Then those tools, we made a lot of mistakes in tools at times.
+[8:59] If you actually load in tools dynamically, and you're changing that tools prefix,
+[9:03] then all of a sudden, everything, the entire conversation gets invalidated again.
+[9:07] So you have to do work, and you have to make sure you have a lot of regression tests,
+[9:12] because you're going to be experimental with what?
+[9:15] Skills and tools, overall, in your end to end, you have to have regression tests to make sure
+[9:20] that you're not affecting your tools.
+[9:23] And then the third thing, then, overall, is that we need to have that cache affinity.
+[9:28] And let me tell you, it's really hard when you're doing a multi-hard, a multi-modal hardness.
+[9:33] So take, for example, Copilot, the customer can be calling, let's say,
+[9:38] opus, then calling a GPT model, and then going to an OSS model,
+[9:43] and then coming back into opus again.
+[9:45] And then through all of that, I have to make sure that the next opus call,
+[9:50] that last one that happened, actually has the right cache affinity too.
+[9:54] So we do a lot of work when it comes to our multi-modal hardness to make sure that that is guaranteed.
+[10:01] So, the next slide.
+[10:04] So here's an example on something that we ran, in also to the bonken myths.
+[10:10] So one of the key things that I heard many times, actually, when I go to customers,
+[10:14] and they asked me about integrating with a platform is,
+[10:17] hey, its long context means that it's more expensive.
+[10:21] And the answer to us is no.
+[10:23] And this is a quick test that we ended up running.
+[10:25] So there's a smaller context window, and you can see in there that my average compaction
+[10:30] went up three times, compared to a largest context window.
+[10:34] This was something that we simulated.
+[10:36] We kept the same model with the same context window.
+[10:38] We just ended up doing more compaction on it and filling it at a rate.
+[10:43] Now, the key thing over here, if you remember the math of how many input and output tokens,
+[10:48] and sub-happening is, is 5x, right?
+[10:51] So for ops, it would be $5.25 as an example.
+[10:55] In that case, whenever you do compaction, you get 4,000 tokens of output.
+[11:00] And then you have, because you have to summarize the message, etc.
+[11:03] So whenever that happens, then you end up usually paying more,
+[11:08] because you end up doing a lot more compaction, which means that your output tokens go through the roof,
+[11:13] and then your cache rate also gets a little bit more invalidated because of that, too.
+[11:17] Well, significantly invalidated because of that, too.
+[11:20] So longer context windows is not being your spending more.
+[11:23] In fact, what you have to understand is how compaction is being done.
+[11:27] And depending on the scenario, you want to manage that for the user appropriately.
+[11:33] So, at a high level, then, instrument your cache rate,
+[11:40] have a dashboard that actually shows it to you.
+[11:43] Invest the time to do it.
+[11:45] They're already shipping one for you.
+[11:47] The very least used that one, but go and invest in delta,
+[11:50] go and invest in pre-the-modal launch, and then post-the-modal launch as well.
+[11:56] Now, no other efficiency matters until you see that one again.
+[11:59] Like you want to be driving that from 50, 70, 90s overall,
+[12:03] and it will take a lot of hard work, a lot of engineering time.
+[12:07] And then you want to measure per surface.
+[12:09] We have VS Code, which is one of the dashboards that we show you there.
+[12:13] But we also have the Kobaylo CLI.
+[12:15] We also have our coding agent in the cloud.
+[12:18] We also have IntelliJ, and we have mobile too.
+[12:21] So, it's a lot of surfaces that you're going to have to go and understand,
+[12:24] either share the hardness across them, or then tweak individually.
+[12:28] So, you want to have a very good sense of, we ship something,
+[12:32] we regress or not, we ship something we improved or not.
+[12:36] Now, another thing that I was telling you about is,
+[12:39] okay, if you've got prompt cache already done,
+[12:42] you're right about making sure that the writing intelligence is used
+[12:45] at the right time.
+[12:47] And for that, I'm probably going to, I'm probably going to ask,
+[12:50] have been partnering on this advisor model.
+[12:53] And what I want to do is bring Brad Adams from the Anthropic Train
+[12:56] to talk more about it.
+[12:58] Go ahead.
+[12:59] Right.
+[13:00] Thank you, Mario.
+[13:03] Oh.
+[13:06] Thank you, Mario, for being here.
+[13:09] I'm so grateful to have a partner like GitHub Copilot.
+[13:12] We get the Copilot team get such great feedback.
+[13:16] We give them very little time to evaluate models before we launch,
+[13:20] and they give great and insightful feedback.
+[13:23] And it's true on our API features as well.
+[13:26] In fact, if you're using the Cloud Platform,
+[13:29] a lot of what you're seeing is thanks to the things Mario and his team
+[13:34] are doing on Copilot.
+[13:36] And one of those pieces of feedback that I want to talk about today,
+[13:39] one of the pieces of feedback we got from the Copilot team,
+[13:42] is they really wanted Opus level intelligence,
+[13:45] but it's at high-coup level prices.
+[13:48] That sounds like a good deal, right? Opus intelligence.
+[13:51] So I don't get to write the deals,
+[13:53] but what I do get to do is build fun API features.
+[13:57] So I want to talk about the advisor strategy.
+[14:02] And really the insight on the advisor strategy comes from software development teams.
+[14:08] We all know if you take a junior engineer and you give them a mentor
+[14:13] who's a senior engineer, that junior engineer gets a lot better.
+[14:17] Because the senior engineer looks over their shoulders,
+[14:20] they review code, they review code, they look at design docs together.
+[14:25] The senior engineer can make the junior engineer a lot more productive
+[14:28] without taking too much time from the senior engineer.
+[14:31] And it turns out the same thing is true for models.
+[14:34] You can take a junior model like Haiku,
+[14:37] who we're listing here is the executor,
+[14:39] and give it access to Opus,
+[14:42] and you can very conservatively use those Opus tokens.
+[14:46] So in this beautiful diagram that Claude created for me,
+[14:50] what you see is the executor, Haiku,
+[14:54] is able to identify every shape as it comes in, no problem,
+[14:58] except for one little weird shape.
+[15:00] That weird shape, it's beyond what Haiku can do.
+[15:03] So Haiku has a tool, it calls the advisor.
+[15:07] It calls Opus, Opus, then because it's a bigger model,
+[15:11] it does more reasoning and it knows that.
+[15:13] And what we see from this in our eVals is that we get close to Opus level intelligence
+[15:22] at much lower prices, because we're being very conservative about the tokens
+[15:27] that advisor actually sends.
+[15:30] And because of the price difference between the two,
+[15:32] it works out really well.
+[15:33] And what I'm excited about is an integration that we work with
+[15:38] with the co-pilot team.
+[15:39] So let's switch over to the demo machine.
+[15:43] Yeah, let's switch over to the demo machine.
+[15:47] And what you're seeing is GitHub co-pilot.
+[15:52] On the left hand side, it's just GitHub co-pilot with Haiku.
+[15:56] And on the right hand side, you're seeing GitHub co-pilot with Haiku plus
+[16:01] the new advisor tool hooked up.
+[16:04] So I'm going to hit Enter here to give this time to run.
+[16:07] And there's a little kind of brain-teasery problem here that it has to solve.
+[16:12] It has to give the exact same problem.
+[16:15] And we see Haiku is taken off, whereas on the right hand side is consulting advisor.
+[16:20] So it's going a little bit slowly.
+[16:22] So keeping my fingers crossed here, that Haiku will, I mean, Opus will come back.
+[16:27] And so on the left hand side, Haiku is just spinning away, trying a bunch of things.
+[16:34] Just like you would see a junior engineer who's very eager, trying the lots of things,
+[16:38] but hasn't found it yet.
+[16:40] On the right side, the Opus advisor just returned.
+[16:44] And because it's Opus, it actually knows this bit of data.
+[16:49] And so it's able to bring that back into context.
+[16:52] And now we're done with Opus.
+[16:55] And everything's still in Haiku.
+[16:57] But because it got that little bit of hint, the right hand side has finished here.
+[17:03] So we see the right hand side finished.
+[17:08] The left is still trying to figure out which way is up here.
+[17:12] So just that little bit of hint from Opus, very small cost, very small latency.
+[17:17] And the hint makes Haiku so much more powerful.
+[17:21] So this is an experiment we're doing in the GitHub Copilot CLI that we'll release soon.
+[17:28] And looking forward to you playing with it.
+[17:31] Thank you.
+[17:32] And welcome back, Mario.
+[17:34] Thank you, thank you.
+[17:38] I love some Opus intelligence, a Haiku crisis.
+[17:41] That's kind of what we've got to do.
+[17:44] So we'll show you some advice from Opus.
+[17:47] There's another algorithm that you could actually employ as well as your team carrying more
+[17:52] how to get the right call to the right intelligence.
+[17:55] And we call, you know, we're GitHub, we're a little bit weird on some of the things.
+[17:58] We'll call it Robert Duck.
+[18:00] And what Robert Duck is really all about.
+[18:02] And here's a demo I'm going to show you in a second.
+[18:05] It's really about inserting a critique at the right moments in time.
+[18:10] I have a feature that feature, you know, it had an issue and over here I'm implemented at the moment.
+[18:16] And when I want to highlight and it's going to come really soon,
+[18:19] it's the model now is asking for a critique.
+[18:22] And you can see how it's asking for a critique from 4.6 and 4.5 Opus.
+[18:27] Then it receives that critique and then is able to actually change the plan prior to implementation
+[18:33] and then continue with that implementation the right way.
+[18:37] And then we get that feature and we deploy it.
+[18:40] So that's very, very quick.
+[18:42] But really what I wanted to highlight is a different model.
+[18:45] It's a different model that acts more, less as an advice for a more such a critique on,
+[18:51] hey, here's what I think you should do.
+[18:53] And we insert this in three core places.
+[18:56] One of them is after drafting a plan.
+[18:58] We have a lot of our users that do a plan first.
+[19:01] And then after drafting the plan, they go in through execution.
+[19:04] We have another one after a complex implementation.
+[19:08] So think about it.
+[19:09] I just finished all of this.
+[19:11] Go on critique.
+[19:12] It's kind of like a pre-code review to a degree.
+[19:15] And we do it sometimes there because it ends up saving tokens then to wait all the way
+[19:20] into an official code review as well.
+[19:22] And then the other one is after writing tests, but we four run in them.
+[19:27] And in certain places where your CI suite with tests takes a significant amount of time,
+[19:32] then you can see how that at the end gets you to that flow faster.
+[19:37] And it keeps that developer in flow.
+[19:39] So those are the three places that we're doing it right now.
+[19:42] And from my end, what I really have seen work well is kind of at the plan phase.
+[19:48] Like a lot of these systems are getting really, really good at planning.
+[19:52] And then if you catch it there, then you end up with the most gains post as well.
+[19:57] Now Robert Dog is already an experimental.
+[20:00] So if you download the compiler CLI and you enable that experiment,
+[20:04] you're going to see it there.
+[20:05] And you could invoke it whenever you want.
+[20:07] So you could just say, hey, create a plan on this and consult with Robert Dog.
+[20:11] And then you get a quick critique across model families as well.
+[20:16] Now, let's continue moving.
+[20:19] The third thing that we wanted to talk about is, okay, how do we at scale take new models?
+[20:25] Like, what is the process that we do?
+[20:28] You know, at the very beginning, it was messy for us.
+[20:31] But since over the last kind of two and a half years,
+[20:34] we've done a lot of work to make sure we're very methodical about how we take this model.
+[20:39] So you can see, and Robert has a model to try.
+[20:41] We onboard that model into what we call capy, which is our copilot API.
+[20:46] And then we have an endpoint.
+[20:48] And then from that endpoint, three things really need to happen.
+[20:52] Number one, as you all know, you have to go ahead and work in the harness and work in your prompt.
+[20:57] We have a multi-modal harness, right?
+[20:59] So it's not just one model family.
+[21:01] So we have to go over there and make sure that we update the system prompts.
+[21:05] We partnered very, very closely with Anthropic on that.
+[21:08] We have to then make sure the two interfaces are right and optimized.
+[21:12] We then have to, and we don't do this anymore as much.
+[21:15] But we have to tweak the agent loop a little bit.
+[21:18] And then a lot more work goes into context management, into compaction,
+[21:22] and to making sure that we're heading the right cache hit rates overall.
+[21:27] Then from there, we do two things.
+[21:29] We run offline benchmarks.
+[21:31] And then we also do internal dogfruiting.
+[21:34] Think of that as online benchmarks overall.
+[21:37] So a lot of the Microsoft developers.
+[21:39] You said a lot of GitHub developers.
+[21:41] You see, and we have a set of other users that we kind of partner very closely with as well to give us feedback.
+[21:47] So we have that offline.
+[21:49] And then we have that internal dogfruiting.
+[21:51] Then from there, we sure find this for Anthropic.
+[21:54] And this is a presentation, you know, before we used to write a document,
+[21:57] now we write a document and kind of expand it in detail.
+[22:01] Where we're like, this is everything that we're seeing.
+[22:03] And then we go on a loop with them on changes that we need either at the API,
+[22:08] or even changes on some of those models as well on the checkpoints that we end up getting.
+[22:13] And then from there, we kind of do another loop all the way onto the release of the model.
+[22:19] Now, it's very important to things like, yes, we do offline.
+[22:24] And offline gives you an indication, but I would say it's not going to be a time's reality.
+[22:30] You learn a lot more from your online evals overall,
+[22:34] and the online experiments after launch, then really the offline offline just kind of sets a base.
+[22:39] And if that base is consistent, you kind of know what to expect out there.
+[22:43] And it gives you a pretty good indication on that of what to expect.
+[22:46] But all of the details do not get done through offline.
+[22:50] So it takes us usually days, sometimes even weeks, to tune everything of that model out through those online experiments.
+[22:57] We do a lot of A, B testing, and we're very methodical about that.
+[23:02] And we do weekly reporting that we report up to and tropic and also across the entire of the teams that we have,
+[23:08] to make sure that we're tuning up the right model at the right time.
+[23:13] So when it comes to optimizing the hardness for us, there are kind of four things.
+[23:18] One is there's the build prompt and context.
+[23:21] There's calling the model, it's their execute in the tool, and then depending on the results and pull back and look back.
+[23:27] And what I was saying here, the places where I spend the most time with the team is usually in the execute tool and that build prompt and context.
+[23:35] Tools are very important to us.
+[23:38] The more tools you have, the more confusion.
+[23:40] And so, happening, the more you have to turn.
+[23:42] So hundreds and hundreds of tools is not a good thing.
+[23:45] So you want to make sure you're tuning by surface and you're tuning for the exact scenarios with the right tools in that package.
+[23:52] So we spend a lot of time in there, and optimizing that model.
+[23:56] And then the check permissions and then run.
+[23:59] We end up, again, in that execution of the tool, you have to do the right things to pass the right context on it,
+[24:05] and then to read the right results overall.
+[24:07] So whenever we want to introduce a new tool as an example, we spend a lot of time making sure that we optimize in the hardness both at the model level and at the tool execution level.
+[24:16] Okay, so what does this mean at high level?
+[24:19] There's two things.
+[24:21] You have to go in and have both published benchmark and turn of benchmark, but more importantly, dog food with A and B and make sure that you have online evil setup and make sure you have to, you could trust them with stats as well.
+[24:34] Then the second thing is you want to measure outcomes, not activity.
+[24:39] When I talked about the tools like, you know, as an example, acceptance rate on a code line, that's okay.
+[24:45] Survival rate is actually an even better metric overall because if you ended up accepting it and then you ended up deleting it after, well, that actually not accomplished the outcome overall.
+[24:56] Even though I could have an amazing acceptance rate, if the survival rate and so being very low, that means that we did not do the right work.
+[25:03] So it's very important if you're in product and product really changes in the era of AI that you're optimizing for the outcomes and not just the individual rows.
+[25:12] Like I said, you end up then optimizing for metric that then tax tanks the measurement of your entire product.
+[25:20] So then with that, again, we walked through prompt caching, the advice of strategy, and then we talked a little bit about measurement and how we improved our harness.
+[25:29] And then for us, you just want to leave you and say, thank you, really excited again to be with you.
+[25:34] Hopefully you learn a couple of things today.
+[25:36] Thank you.
+[26:06] You

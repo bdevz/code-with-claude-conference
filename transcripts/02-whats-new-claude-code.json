@@ -1,0 +1,1416 @@
+{
+  "session": {
+    "id": "02-whats-new-claude-code",
+    "title": "What's New in Claude Code",
+    "speakers": "Dickson Tsai",
+    "video_id": "IMZa42k6L6M"
+  },
+  "method": "whisper-base",
+  "transcript": [
+    {
+      "text": "Please welcome to the stage member of technical staff,",
+      "start": 0.0,
+      "duration": 27.0
+    },
+    {
+      "text": "the",
+      "start": 27.0,
+      "duration": 2.0
+    },
+    {
+      "text": "team.",
+      "start": 29.0,
+      "duration": 2.0
+    },
+    {
+      "text": "We will be back with a new",
+      "start": 31.0,
+      "duration": 2.0
+    },
+    {
+      "text": "topic.",
+      "start": 33.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Good morning, everyone.",
+      "start": 34.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm Dixon from the",
+      "start": 36.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Cloud Code team.",
+      "start": 39.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I work on plugins and",
+      "start": 41.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Cloud code on the web.",
+      "start": 42.0,
+      "duration": 2.0
+    },
+    {
+      "text": "This session is about what's new in",
+      "start": 44.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Cloud Code.",
+      "start": 46.0,
+      "duration": 1.0
+    },
+    {
+      "text": "If you've seen our public",
+      "start": 47.0,
+      "duration": 1.0
+    },
+    {
+      "text": "change log recently, you'll know that our",
+      "start": 48.0,
+      "duration": 3.0
+    },
+    {
+      "text": "team ships a lot.",
+      "start": 51.0,
+      "duration": 1.0
+    },
+    {
+      "text": "It could be kind of hard to keep up.",
+      "start": 52.0,
+      "duration": 2.0
+    },
+    {
+      "text": "We'll be back with a new feature that we have",
+      "start": 54.0,
+      "duration": 2.0
+    },
+    {
+      "text": "to help you get back from the change log and give you the",
+      "start": 56.0,
+      "duration": 4.0
+    },
+    {
+      "text": "story.",
+      "start": 60.0,
+      "duration": 1.0
+    },
+    {
+      "text": "How are new features fit together and why we love them?",
+      "start": 61.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Our new features fall into two themes.",
+      "start": 63.0,
+      "duration": 3.0
+    },
+    {
+      "text": "There we go.",
+      "start": 66.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Our new features fall into two themes.",
+      "start": 68.0,
+      "duration": 2.0
+    },
+    {
+      "text": "First, developer experience.",
+      "start": 70.0,
+      "duration": 3.0
+    },
+    {
+      "text": "How we're making Cloud code nicer to live in as you spend more",
+      "start": 73.0,
+      "duration": 4.0
+    },
+    {
+      "text": "of your day with it.",
+      "start": 77.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Second, autonomy.",
+      "start": 79.0,
+      "duration": 2.0
+    },
+    {
+      "text": "How we're enabling Cloud to do more?",
+      "start": 81.0,
+      "duration": 2.0
+    },
+    {
+      "text": "While you're away from your keyboard.",
+      "start": 83.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Finally, I'll cover how to learn more for everything I don't get to.",
+      "start": 85.0,
+      "duration": 4.0
+    },
+    {
+      "text": "As daily users of Cloud code, we're still very invested in the",
+      "start": 89.0,
+      "duration": 5.0
+    },
+    {
+      "text": "human experience.",
+      "start": 94.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Even this cloud can handle more long running tasks on its own.",
+      "start": 96.0,
+      "duration": 3.0
+    },
+    {
+      "text": "For developer experience, first up is remote control.",
+      "start": 99.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Remote control lets you start a session on your machine and",
+      "start": 103.0,
+      "duration": 4.0
+    },
+    {
+      "text": "pick it up on the go.",
+      "start": 107.0,
+      "duration": 2.0
+    },
+    {
+      "text": "From your phone, you can access the same session, same data,",
+      "start": 109.0,
+      "duration": 3.0
+    },
+    {
+      "text": "and then run the session, same dev setup.",
+      "start": 112.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Why not kick off a long running task and run some errands?",
+      "start": 115.0,
+      "duration": 3.0
+    },
+    {
+      "text": "We wanted more convenience on our team when building",
+      "start": 118.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Cloud code and remote control gives us that.",
+      "start": 122.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Let me show you how to set up remote control with a demo.",
+      "start": 125.0,
+      "duration": 4.0
+    },
+    {
+      "text": "All right.",
+      "start": 129.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So we are in a new session.",
+      "start": 132.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Let's just see it with some content.",
+      "start": 135.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Now we can enable remote control by typing remote control.",
+      "start": 139.0,
+      "duration": 7.0
+    },
+    {
+      "text": "What you get is a link in Cloud code on the web.",
+      "start": 146.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Let's open that and put these side by side.",
+      "start": 150.0,
+      "duration": 4.0
+    },
+    {
+      "text": "You can see the content of your terminal online.",
+      "start": 154.0,
+      "duration": 4.0
+    },
+    {
+      "text": "From your mobile browser, this can be your mobile app.",
+      "start": 158.0,
+      "duration": 7.0
+    },
+    {
+      "text": "You can type 3 plus 3 or something like that and it will appear in the terminal.",
+      "start": 165.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Same dev setup that's running in your terminal.",
+      "start": 170.0,
+      "duration": 3.0
+    },
+    {
+      "text": "You can also type in your terminal and see it in Cloud code on the web.",
+      "start": 173.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So my favorite pattern here is to enable remote control on a long running",
+      "start": 179.0,
+      "duration": 6.0
+    },
+    {
+      "text": "session that has accumulated context over multiple PRs.",
+      "start": 185.0,
+      "duration": 4.0
+    },
+    {
+      "text": "That way, when I'm on the go, I can ask that long running session to spin up",
+      "start": 189.0,
+      "duration": 5.0
+    },
+    {
+      "text": "a sub agent and get my idea implemented.",
+      "start": 194.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Back to the slides.",
+      "start": 199.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Next is Flickr free rendering.",
+      "start": 205.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Show of hands.",
+      "start": 209.0,
+      "duration": 1.0
+    },
+    {
+      "text": "How many of you have encountered Flickering at some point when using Cloud code?",
+      "start": 210.0,
+      "duration": 6.0
+    },
+    {
+      "text": "That's how you know that you're an OG.",
+      "start": 216.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So we've heard from you loud and clear that Flickering ruins the terminal experience.",
+      "start": 219.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Our previous approach of appending to the existing terminal scroll back was tricky to get right.",
+      "start": 225.0,
+      "duration": 6.0
+    },
+    {
+      "text": "One misalignment could trigger repainting that would cause the flickering that you see.",
+      "start": 231.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Now, Cloud code's terminal UI has full screen mode where we virtualize scroll back.",
+      "start": 235.0,
+      "duration": 7.0
+    },
+    {
+      "text": "By doing so, we can guarantee Flickr free output.",
+      "start": 242.0,
+      "duration": 4.0
+    },
+    {
+      "text": "On top of that, we can make elements of Cloud code in the terminal clickable.",
+      "start": 246.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And we can keep memory usage flat even for very long sessions.",
+      "start": 251.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Our team has switched to this for the most part and you'll feel the difference immediately if you do as well.",
+      "start": 256.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Let me show you how to use it in a demo.",
+      "start": 263.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So in a new session, I'll expand this.",
+      "start": 269.0,
+      "duration": 5.0
+    },
+    {
+      "text": "You can enable full screen mode by saying 2E full screen.",
+      "start": 274.0,
+      "duration": 5.0
+    },
+    {
+      "text": "2E is short for terminal UI.",
+      "start": 279.0,
+      "duration": 4.0
+    },
+    {
+      "text": "By the way, did you know that there's a voice mode in Cloud code?",
+      "start": 283.0,
+      "duration": 4.0
+    },
+    {
+      "text": "How many of you have used voice mode already?",
+      "start": 287.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Okay, a fair number of you.",
+      "start": 289.0,
+      "duration": 2.0
+    },
+    {
+      "text": "You can toggle it on or off by using slash voice.",
+      "start": 291.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And now you can hold the space bar to say a prompt.",
+      "start": 296.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So I'll say, write me a file containing 10 jokes and another file containing 10 fun facts containing 10.",
+      "start": 300.0,
+      "duration": 10.0
+    },
+    {
+      "text": "There we go.",
+      "start": 310.0,
+      "duration": 3.0
+    },
+    {
+      "text": "All right.",
+      "start": 313.0,
+      "duration": 1.0
+    },
+    {
+      "text": "So as Cloud is working, you'll see how smooth the rendering is for full screen mode.",
+      "start": 314.0,
+      "duration": 9.0
+    },
+    {
+      "text": "Even for very long content, you don't see any rendering artifacts.",
+      "start": 323.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And one thing you can do is for these tool calls that are folded, you can expand them with a single quick.",
+      "start": 327.0,
+      "duration": 8.0
+    },
+    {
+      "text": "Now, let me show you how virtualized scrolling works with another prompt.",
+      "start": 335.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Create a file containing 10 career tips.",
+      "start": 341.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Career tips.",
+      "start": 346.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Okay, there we go.",
+      "start": 348.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And as it's working, let's say you are scrolling back and reviewing the existing output, we see this jump to bottom here that you can click.",
+      "start": 350.0,
+      "duration": 10.0
+    },
+    {
+      "text": "And our existing prompt does its processing and has alerted us that there's a new message.",
+      "start": 360.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So it doesn't affect your view above the transcripts.",
+      "start": 366.0,
+      "duration": 5.0
+    },
+    {
+      "text": "So we can then jump down and see what that new message is.",
+      "start": 371.0,
+      "duration": 4.0
+    },
+    {
+      "text": "This is full screen mode.",
+      "start": 375.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So if you're like me and you spend a lot of time in the terminal, full screen mode provides you a really smooth intuitive experience back to the slides.",
+      "start": 377.0,
+      "duration": 12.0
+    },
+    {
+      "text": "Some engineers on our team prefer the terminal, but others are increasingly using the Cloud Code GUI across desktop and web.",
+      "start": 389.0,
+      "duration": 9.0
+    },
+    {
+      "text": "We've revamped the GUI into a much better experience for managing one multiple sessions at once and two presenting all of the relevant context you need for the session so that you can work more efficiently.",
+      "start": 398.0,
+      "duration": 14.0
+    },
+    {
+      "text": "Let's take a look at some of these new features in a demo.",
+      "start": 412.0,
+      "duration": 4.0
+    },
+    {
+      "text": "This demo is based on Excalodra.",
+      "start": 416.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Excalodra is an open source whiteboarding app and the original experience has three basic shapes, rectangles, diamonds, and ellipses.",
+      "start": 421.0,
+      "duration": 11.0
+    },
+    {
+      "text": "But let's say I wanted to draw trapezoids.",
+      "start": 432.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Well, I have a Cloud Code desktop session cooking with this session.",
+      "start": 435.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Sorry, with this feature.",
+      "start": 439.0,
+      "duration": 3.0
+    },
+    {
+      "text": "If you haven't seen Cloud Code desktop in a while, a lot has changed.",
+      "start": 442.0,
+      "duration": 5.0
+    },
+    {
+      "text": "In the sidebar, we have a pin section and also more advanced filtering and grouping capabilities.",
+      "start": 447.0,
+      "duration": 8.0
+    },
+    {
+      "text": "In fact, you can group by your project, for example.",
+      "start": 455.0,
+      "duration": 6.0
+    },
+    {
+      "text": "From the sidebar, you can also open up a split view, just like that, with drag and drop.",
+      "start": 461.0,
+      "duration": 7.0
+    },
+    {
+      "text": "On the top right corner, you can see a lot of views for your session because the transcripts kind of boring sometimes, right?",
+      "start": 468.0,
+      "duration": 8.0
+    },
+    {
+      "text": "You can open the plan to corresponding to this session.",
+      "start": 476.0,
+      "duration": 5.0
+    },
+    {
+      "text": "You can even highlight certain parts to leave comments and all the comments can get aggregated and resolved by Cloud later.",
+      "start": 481.0,
+      "duration": 9.0
+    },
+    {
+      "text": "So in addition to the plan, you can open a diff view and also leave comments on any line.",
+      "start": 490.0,
+      "duration": 7.0
+    },
+    {
+      "text": "If you're kind of lost, you can open the file of view where you have your entire working directory.",
+      "start": 497.0,
+      "duration": 7.0
+    },
+    {
+      "text": "And you can also make edits really quickly.",
+      "start": 504.0,
+      "duration": 4.0
+    },
+    {
+      "text": "But what we're betting here is that you're spending more and more of your time with Cloud as Cloud becomes more capable.",
+      "start": 508.0,
+      "duration": 6.0
+    },
+    {
+      "text": "And all these functionalities are more optional, right?",
+      "start": 514.0,
+      "duration": 4.0
+    },
+    {
+      "text": "They're not your default experience. They're just something you grab onto when you need them.",
+      "start": 518.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Now, let me show you this really cool experimental feature.",
+      "start": 523.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So you know that this transcript is really long.",
+      "start": 526.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Now, one thing we can do is we can hover over an assistant message and there's a pin as chapter button.",
+      "start": 530.0,
+      "duration": 10.0
+    },
+    {
+      "text": "You should try to guess what this does.",
+      "start": 540.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So let me click here.",
+      "start": 543.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And then you can see that above this assistant message, we now have a title for this message in the context of this transcript.",
+      "start": 545.0,
+      "duration": 10.0
+    },
+    {
+      "text": "You can rename this title, debug pointer down event.",
+      "start": 555.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Let's maybe add one more.",
+      "start": 559.0,
+      "duration": 3.0
+    },
+    {
+      "text": "How about this one?",
+      "start": 562.0,
+      "duration": 1.0
+    },
+    {
+      "text": "So we'll pin this as a chapter two and see what its title is.",
+      "start": 563.0,
+      "duration": 4.0
+    },
+    {
+      "text": "The title is add missing distance to trapezoid element function.",
+      "start": 567.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Cool. So we now have two titles.",
+      "start": 572.0,
+      "duration": 2.0
+    },
+    {
+      "text": "What can we build with this?",
+      "start": 574.0,
+      "duration": 2.0
+    },
+    {
+      "text": "We can build a table of contents.",
+      "start": 576.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So now in the top left corner, you can jump between different parts of your transcript.",
+      "start": 578.0,
+      "duration": 6.0
+    },
+    {
+      "text": "You can rename these chapter titles or you can even delete them if you want.",
+      "start": 584.0,
+      "duration": 7.0
+    },
+    {
+      "text": "So that's an experimental feature and we think that we can make a lot more and Cloud Code desktop.",
+      "start": 591.0,
+      "duration": 8.0
+    },
+    {
+      "text": "Just let Anthony Morris, our Cloud Code desktop, lead no on X and he'll probably ship it for you tomorrow.",
+      "start": 599.0,
+      "duration": 10.0
+    },
+    {
+      "text": "So one last thing here is we haven't looked at trapezoids.",
+      "start": 609.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So let's actually run a server.",
+      "start": 612.0,
+      "duration": 3.0
+    },
+    {
+      "text": "We can open up the terminal right here.",
+      "start": 615.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Start the server.",
+      "start": 619.0,
+      "duration": 2.0
+    },
+    {
+      "text": "It's going to run and local has three thousand two.",
+      "start": 621.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And now you can draw trapezoids and you can even make them orange.",
+      "start": 625.0,
+      "duration": 6.0
+    },
+    {
+      "text": "All right, let's go back to the slides.",
+      "start": 631.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So that's for developer experience now onto our second theme, autonomy.",
+      "start": 634.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Each of these next features came from the same place.",
+      "start": 639.0,
+      "duration": 4.0
+    },
+    {
+      "text": "I'd hand-clod something long running and one small thing.",
+      "start": 643.0,
+      "duration": 4.0
+    },
+    {
+      "text": "A permission prompt, a branch conflict, a forgotten build command,",
+      "start": 647.0,
+      "duration": 4.0
+    },
+    {
+      "text": "would lead me to wonder, Cloud, why'd you do that?",
+      "start": 651.0,
+      "duration": 3.0
+    },
+    {
+      "text": "When I come back to my laptop, the features I'll cover next will give you more confidence",
+      "start": 654.0,
+      "duration": 5.0
+    },
+    {
+      "text": "that Cloud will do what you want when you step away.",
+      "start": 659.0,
+      "duration": 4.0
+    },
+    {
+      "text": "First feature I'll cover.",
+      "start": 663.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Show of hands.",
+      "start": 665.0,
+      "duration": 1.0
+    },
+    {
+      "text": "How many of you have become tired of permission prompts?",
+      "start": 666.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Where you go, one, one, one.",
+      "start": 669.0,
+      "duration": 3.0
+    },
+    {
+      "text": "You can probably start a wave, right?",
+      "start": 672.0,
+      "duration": 2.0
+    },
+    {
+      "text": "With your hands.",
+      "start": 674.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Automode is a new permissions mode and Cloud code where Cloud makes permission decisions",
+      "start": 676.0,
+      "duration": 6.0
+    },
+    {
+      "text": "on your behalf using a classifier.",
+      "start": 682.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So when you have a tool call that would otherwise hit a permission prompt,",
+      "start": 685.0,
+      "duration": 4.0
+    },
+    {
+      "text": "the classifier will look for two things.",
+      "start": 689.0,
+      "duration": 3.0
+    },
+    {
+      "text": "One is the action destructive and two doesn't look like prompt injection.",
+      "start": 692.0,
+      "duration": 5.0
+    },
+    {
+      "text": "If the classifier determines a tool call it safe, it just lets it run.",
+      "start": 697.0,
+      "duration": 5.0
+    },
+    {
+      "text": "If not, then Cloud will block the tool call and the agent will have to figure out what to do next.",
+      "start": 702.0,
+      "duration": 6.0
+    },
+    {
+      "text": "This has saved us a bunch of time at Anthropic and helps us eliminate the number of instances",
+      "start": 708.0,
+      "duration": 6.0
+    },
+    {
+      "text": "where we started a long running task just to come back and be like,",
+      "start": 714.0,
+      "duration": 6.0
+    },
+    {
+      "text": "oh, a permission prompt.",
+      "start": 720.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Next is, sorry, next is work trees.",
+      "start": 723.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Next pain point is how do we work with multiple features without your cloud stepping on each other?",
+      "start": 730.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Work trees are my favorite feature because they've helped me overcome this pain.",
+      "start": 736.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Get work trees have existed long before Cloud code where it will create a new branch",
+      "start": 743.0,
+      "duration": 7.0
+    },
+    {
+      "text": "and it will copy all the files of your repo.",
+      "start": 750.0,
+      "duration": 3.0
+    },
+    {
+      "text": "But there are so many sharp edges.",
+      "start": 753.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And so we've taken the time to think about what those edges are and to smooth them out",
+      "start": 756.0,
+      "duration": 4.0
+    },
+    {
+      "text": "into a friendlier interface for us and for Cloud.",
+      "start": 760.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So for instance, we've integrated in Cloud code settings a field where you can declare",
+      "start": 764.0,
+      "duration": 5.0
+    },
+    {
+      "text": "the files that should be shared across your work trees like node modules.",
+      "start": 769.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So then, if you wanted to start a new session, you can just use dash dash work tree",
+      "start": 775.0,
+      "duration": 6.0
+    },
+    {
+      "text": "and that new session will be accompanied by a new work tree.",
+      "start": 781.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Or you can ask Cloud to create a work tree for you.",
+      "start": 785.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Let's take a look at this in a demo.",
+      "start": 788.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So again, our demo is based on Excalibur in the original experience.",
+      "start": 794.0,
+      "duration": 7.0
+    },
+    {
+      "text": "You see here, we're going to add two things for our demo.",
+      "start": 801.0,
+      "duration": 3.0
+    },
+    {
+      "text": "One is we're going to add a new color and two, we're going to add a slider to help us make these corners more round.",
+      "start": 804.0,
+      "duration": 8.0
+    },
+    {
+      "text": "So we're going to start a work tree by using cloud dash W, which is short for dash dash work tree.",
+      "start": 812.0,
+      "duration": 11.0
+    },
+    {
+      "text": "So we have a work tree for colors, a work tree for border radius.",
+      "start": 823.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And I'm just going to write in the prompt right now.",
+      "start": 827.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Add a sixth color to stroke slash background.",
+      "start": 831.0,
+      "duration": 6.0
+    },
+    {
+      "text": "And then for this work tree, I'm going to say add a slider to adjust border radius.",
+      "start": 837.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Alright, so as these two sessions are cooking their respective features,",
+      "start": 844.0,
+      "duration": 6.0
+    },
+    {
+      "text": "let me show you how cloud can create work trees on its own.",
+      "start": 850.0,
+      "duration": 5.0
+    },
+    {
+      "text": "So I can say, for instance, create a work tree to add a star shape.",
+      "start": 855.0,
+      "duration": 7.0
+    },
+    {
+      "text": "And so it's not just dash dash work tree.",
+      "start": 862.0,
+      "duration": 3.0
+    },
+    {
+      "text": "We've actually given Cloud an enter work tree and exit work tree tool.",
+      "start": 865.0,
+      "duration": 5.0
+    },
+    {
+      "text": "So cloud can determine for itself, whether it should start implementing a new feature in an isolated environment.",
+      "start": 870.0,
+      "duration": 7.0
+    },
+    {
+      "text": "So you can see that cloud has created a work tree.",
+      "start": 877.0,
+      "duration": 3.0
+    },
+    {
+      "text": "I'm being explicit in this demo, but you can put this prompt in your cloud MD.",
+      "start": 880.0,
+      "duration": 4.0
+    },
+    {
+      "text": "You don't have to be as explicit.",
+      "start": 884.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Cloud will know what your intent is.",
+      "start": 886.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Okay.",
+      "start": 889.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And cloud is polite enough to ask me when to start implementing.",
+      "start": 891.0,
+      "duration": 3.0
+    },
+    {
+      "text": "I'll actually say just leave the work tree.",
+      "start": 894.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And you can see that our harness cleans up the work tree for you.",
+      "start": 899.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So it's very convenient.",
+      "start": 904.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And that way you can have a long running session that works on many different PR simultaneously.",
+      "start": 906.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Okay.",
+      "start": 912.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So let's take a look at our features now.",
+      "start": 914.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Looks like the colors are ready.",
+      "start": 918.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So let's start.",
+      "start": 920.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Run yarn start in the background and tell me the port.",
+      "start": 923.0,
+      "duration": 4.0
+    },
+    {
+      "text": "The other feature is still working.",
+      "start": 927.0,
+      "duration": 5.0
+    },
+    {
+      "text": "So this will take a little moment.",
+      "start": 932.0,
+      "duration": 9.0
+    },
+    {
+      "text": "All right.",
+      "start": 941.0,
+      "duration": 1.0
+    },
+    {
+      "text": "So this is ready in local host 30003.",
+      "start": 942.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And you can see I still have the original experience running on my main checkout of Excala draw.",
+      "start": 946.0,
+      "duration": 7.0
+    },
+    {
+      "text": "This new experience has the sixth color.",
+      "start": 953.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So this feature, the agent was working independently on this feature.",
+      "start": 956.0,
+      "duration": 6.0
+    },
+    {
+      "text": "And then we can see how this other one is doing.",
+      "start": 962.0,
+      "duration": 3.0
+    },
+    {
+      "text": "It's still working.",
+      "start": 965.0,
+      "duration": 1.0
+    },
+    {
+      "text": "But I think you get the idea.",
+      "start": 966.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Work trees are just super convenient for launching multiple agents to work on multiple features.",
+      "start": 968.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Back to the slides.",
+      "start": 975.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Next is auto memory.",
+      "start": 980.0,
+      "duration": 2.0
+    },
+    {
+      "text": "How many of you feel like you spend a lot of tokens on the same things over and over again?",
+      "start": 982.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Because you think cloud codes working on a blank slate.",
+      "start": 989.0,
+      "duration": 4.0
+    },
+    {
+      "text": "But with auto memory, we now let cloud accumulate knowledge across your session.",
+      "start": 993.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So you don't have to set it up yourself.",
+      "start": 999.0,
+      "duration": 2.0
+    },
+    {
+      "text": "You can ask it to remember things like key build commands, debugging insights, and any other project preferences.",
+      "start": 1001.0,
+      "duration": 8.0
+    },
+    {
+      "text": "And cloud will decide what's worth remembering based on whether the information could be useful for a future conversation.",
+      "start": 1009.0,
+      "duration": 7.0
+    },
+    {
+      "text": "In particular, cloud for every project will manage a directory.",
+      "start": 1016.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And within the directory is a memory.md file.",
+      "start": 1021.0,
+      "duration": 4.0
+    },
+    {
+      "text": "It's an index file that gets included in your conversation, just like cloud.md.",
+      "start": 1025.0,
+      "duration": 5.0
+    },
+    {
+      "text": "But it's exclusively managed by cloud.",
+      "start": 1030.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And from this index file, it can offer more files to, sorry, it can link to other files in the same directory that have more details.",
+      "start": 1033.0,
+      "duration": 12.0
+    },
+    {
+      "text": "So we leverage progressive disclosure, much like skills.",
+      "start": 1045.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So this feature is very handy.",
+      "start": 1049.0,
+      "duration": 3.0
+    },
+    {
+      "text": "It also works for sub agents.",
+      "start": 1052.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So if you have a custom sub agent, you can say memory user or memory project to establish a memory directory.",
+      "start": 1054.0,
+      "duration": 7.0
+    },
+    {
+      "text": "And this feature wouldn't be possible without recent breakthroughs in model development.",
+      "start": 1061.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So compared to Opus 4, Opus 4.7, and other recent models are more capable of managing its memory as a set of files in a directory.",
+      "start": 1067.0,
+      "duration": 11.0
+    },
+    {
+      "text": "So if you've been following along, cloud's been doing much better at Pokemon because of this capability.",
+      "start": 1078.0,
+      "duration": 9.0
+    },
+    {
+      "text": "Next up is code review.",
+      "start": 1087.0,
+      "duration": 2.0
+    },
+    {
+      "text": "At Anthropic, we have discovered a more effective code review pattern that's multi-phase and multi-agent.",
+      "start": 1089.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Spin up a team of reviewers to look at independent aspects of your code, then verify that the findings are actually worth reporting.",
+      "start": 1096.0,
+      "duration": 8.0
+    },
+    {
+      "text": "This process catches issues that would have otherwise taken you hours, or that you would have missed all together.",
+      "start": 1104.0,
+      "duration": 7.0
+    },
+    {
+      "text": "So you can set up this code review for all of your PRs through a GitHub app, or you can try it out manually in Cloud Code by using slash ultra review.",
+      "start": 1111.0,
+      "duration": 12.0
+    },
+    {
+      "text": "So between auto mode, work trees, auto memory, and code review, you now have fewer actions to approve, more agents safely working in parallel, sessions accumulating knowledge over time, and teams of cloud reviewing changes.",
+      "start": 1123.0,
+      "duration": 17.0
+    },
+    {
+      "text": "So all before you yourself have to look at each PR, your time is valuable, and we should leverage cloud's ability to make the most of your time.",
+      "start": 1140.0,
+      "duration": 12.0
+    },
+    {
+      "text": "And that brings us to the final feature we're covering today.",
+      "start": 1152.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Routines. Routines have shipped in research preview recently, and they help you create sessions in Cloud Code that can trigger without your intervention.",
+      "start": 1156.0,
+      "duration": 9.0
+    },
+    {
+      "text": "So we've talked about how we have features that help the agents work more autonomous, mostly from idea to PR, and now we're automating the idea generation itself.",
+      "start": 1165.0,
+      "duration": 13.0
+    },
+    {
+      "text": "The shape of a routine is simple.",
+      "start": 1178.0,
+      "duration": 3.0
+    },
+    {
+      "text": "You configure them once with your prompt, your repo, and relevant connectors, and then you can select a trigger, either a cron schedule, something that runs hourly or daily, a GitHub web hook event, or you can even set up an API endpoint that you hit for the routine to run.",
+      "start": 1181.0,
+      "duration": 21.0
+    },
+    {
+      "text": "From there, cloud runs without you. So you can have a routine that triages GitHub issues every day, and then if you enable the Slack connector, you can have it send a digest of those top issues to Slack.",
+      "start": 1202.0,
+      "duration": 14.0
+    },
+    {
+      "text": "Or you can have a routine that gets run every time your e-commerce website earns a sale, right? You can have cloud be happy with you as well.",
+      "start": 1216.0,
+      "duration": 9.0
+    },
+    {
+      "text": "So let's see how routines work with a demo.",
+      "start": 1225.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Now, routines are a feature that is very prominent now in the sidebar, but we also introduced slash loop.",
+      "start": 1231.0,
+      "duration": 13.0
+    },
+    {
+      "text": "So let's start a new session. What we can say is slash loop one minute. Tell me a joke, for instance.",
+      "start": 1244.0,
+      "duration": 8.0
+    },
+    {
+      "text": "And then I can use my backup side by side. So, you know, split view is kind of nice.",
+      "start": 1252.0,
+      "duration": 7.0
+    },
+    {
+      "text": "So slash loop can help you set up automation within a single cloud code session.",
+      "start": 1259.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So, cloud has a Cron create tool, similar to the enter work tree tool, where it can at its discretion start a schedule job for you.",
+      "start": 1265.0,
+      "duration": 11.0
+    },
+    {
+      "text": "And of course, you can always disable this tool in your settings if you don't like it.",
+      "start": 1276.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So now, I've had it scheduled. Tell me a joke every minute. And so there's a joke about why programmers prefer, prefer dark mode because light attracts bugs, etc.",
+      "start": 1280.0,
+      "duration": 13.0
+    },
+    {
+      "text": "Okay. So compare this against routines where you can kick off a new routine either locally on your desktop or remotely.",
+      "start": 1293.0,
+      "duration": 10.0
+    },
+    {
+      "text": "I prefer remote because if you set up a routine locally, you have to have your laptop open.",
+      "start": 1303.0,
+      "duration": 8.0
+    },
+    {
+      "text": "But if you run it remotely, our servers will schedule and run these jobs for you.",
+      "start": 1311.0,
+      "duration": 6.0
+    },
+    {
+      "text": "In fact, I have my own routine. I've been running a lot recently. Let's walk through it.",
+      "start": 1317.0,
+      "duration": 5.0
+    },
+    {
+      "text": "So, my instructions here are scan the latest open public GitHub issues with the most reacts created since the day before.",
+      "start": 1322.0,
+      "duration": 9.0
+    },
+    {
+      "text": "Look only at the issues with labels and area plugins and area hooks, which I'm responsible for, and respond with a separate list of the top 10 issues sorted by the most reacts.",
+      "start": 1331.0,
+      "duration": 12.0
+    },
+    {
+      "text": "And so it's been running for a week now. And you can see that every day I get a really nice report of the top issues.",
+      "start": 1343.0,
+      "duration": 8.0
+    },
+    {
+      "text": "And I don't have to think about prompting cloud to launch these reports. And you can imagine we can set up other automation to then ingest these reports, launch sub agents to fix them, etc.",
+      "start": 1351.0,
+      "duration": 14.0
+    },
+    {
+      "text": "Okay, let's go back to our jokes. So once we're done writing jokes, we can say stop the loop.",
+      "start": 1365.0,
+      "duration": 11.0
+    },
+    {
+      "text": "And cloud can interpret your prompt, map it to the proper tool call, and delete it.",
+      "start": 1376.0,
+      "duration": 7.0
+    },
+    {
+      "text": "So you'll also notice that we have a tool search tool now. What tool search does is it adds a layer of in direction between you and the actual tool definitions.",
+      "start": 1383.0,
+      "duration": 13.0
+    },
+    {
+      "text": "So now we can offer more tools at once without directly impacting your context.",
+      "start": 1396.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Right. Back to the slides. So we've covered developer experience. We covered autonomy. Now let's go through all the other items that I couldn't get to in this conversation.",
+      "start": 1402.0,
+      "duration": 16.0
+    },
+    {
+      "text": "So you can take a picture or you can just get a sense of the overwhelming number of features our team ships every day.",
+      "start": 1418.0,
+      "duration": 9.0
+    },
+    {
+      "text": "In particular, for those of you managing cloud code for your team or enterprise, we've built some features for you.",
+      "start": 1427.0,
+      "duration": 9.0
+    },
+    {
+      "text": "For example, we have much better Windows support than we've had months before. We have cloud provider setup, native installation, admin settings management, and plugin features for company wide harness improvements.",
+      "start": 1436.0,
+      "duration": 14.0
+    },
+    {
+      "text": "As always, you can follow along in our public change log.",
+      "start": 1450.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Beyond the change log, we have a few ways to keep up with what's new. You can follow cloud devs on X. You can read our weekly what's new digests in our documentation.",
+      "start": 1455.0,
+      "duration": 11.0
+    },
+    {
+      "text": "Or you can subscribe to our developer newsletter.",
+      "start": 1466.0,
+      "duration": 5.0
+    },
+    {
+      "text": "We hope you get a chance to try at least one of the features that we covered today and let us know what you think.",
+      "start": 1471.0,
+      "duration": 7.0
+    },
+    {
+      "text": "And then for those of you in the room with us, we'll be having a conversation with Dario and Daniela, moderated by Ami, right here on the main stage at 1pm. Thank you very much, everyone.",
+      "start": 1478.0,
+      "duration": 15.0
+    }
+  ]
+}

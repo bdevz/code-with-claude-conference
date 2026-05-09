@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Conversation with Dario &amp; Daniela Amodei -- Code with Claude 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg-primary: #faf8f5;
+    --bg-secondary: #f0ece4;
+    --bg-card: #ffffff;
+    --bg-code: #1a1a2e;
+    --bg-quote: #fdf6ee;
+    --text-primary: #2d2d2d;
+    --text-secondary: #5a5a5a;
+    --text-tertiary: #8a8a8a;
+    --text-inverse: #f0ece4;
+    --accent-primary: #c45d3e;
+    --accent-secondary: #3d6b5e;
+    --accent-tertiary: #5b7fa5;
+    --accent-highlight: #d4a853;
+    --accent-purple: #7c5cbf;
+    --border-light: #e0dcd4;
+    --border-medium: #c8c2b6;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+h1, h2, h3 { line-height: 1.3; font-weight: 700; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); letter-spacing: -0.01em; }
+h3 { font-size: clamp(1.05rem, 2vw, 1.25rem); }
+
+a { color: var(--accent-primary); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-secondary); }
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+.badge-accent { background: var(--accent-primary); color: white; }
+.badge-green { background: var(--accent-secondary); color: white; }
+.badge-blue { background: var(--accent-tertiary); color: white; }
+.badge-gold { background: var(--accent-highlight); color: var(--text-primary); }
+.badge-purple { background: var(--accent-purple); color: white; }
+.badge-outline { border: 1.5px solid var(--border-medium); color: var(--text-secondary); }
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: clamp(1.2rem, 3vw, 2rem);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--border-light); margin-bottom: 1.5rem; overflow-x: auto; }
+.tab {
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: inherit;
+    font-size: inherit;
+}
+.tab:hover { color: var(--text-primary); }
+.tab.active { color: var(--accent-primary); border-bottom-color: var(--accent-primary); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Collapsible */
+details { margin: 0.75rem 0; }
+details summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    color: var(--accent-primary);
+    list-style: none;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s;
+}
+details summary:hover { background: var(--border-light); }
+details summary::before { content: '\25B8  '; transition: transform 0.2s; }
+details[open] summary::before { content: '\25BE  '; }
+details[open] summary { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+details > div {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border-light);
+    border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: var(--bg-card);
+}
+
+/* Header */
+.hero {
+    padding: clamp(2rem, 6vw, 4rem) 0;
+    border-bottom: 1px solid var(--border-light);
+}
+.hero .meta { color: var(--text-secondary); margin-top: 0.5rem; }
+
+/* Quote block */
+.quote-block {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1.25rem 1.75rem;
+    margin: 1rem 0;
+    background: var(--bg-quote);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    position: relative;
+}
+.quote-block::before {
+    content: '\201C';
+    font-size: 3.5rem;
+    color: var(--accent-primary);
+    opacity: 0.2;
+    position: absolute;
+    top: -0.25rem;
+    left: 0.5rem;
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+.quote-text {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.7;
+    padding-left: 1rem;
+}
+.quote-attribution {
+    font-size: 0.85rem;
+    color: var(--accent-primary);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+    font-style: normal;
+}
+
+/* Legacy quote (simple) */
+.quote {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: var(--bg-secondary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+/* Key point list */
+.kp-list { list-style: none; padding: 0; }
+.kp-list li {
+    padding: 0.6rem 0 0.6rem 1.5rem;
+    position: relative;
+    border-bottom: 1px solid var(--border-light);
+}
+.kp-list li:last-child { border-bottom: none; }
+.kp-list li::before {
+    content: '\2192';
+    position: absolute;
+    left: 0;
+    color: var(--accent-primary);
+    font-weight: bold;
+}
+
+/* Transcript highlight list */
+.transcript-lines { list-style: none; padding: 0; }
+.transcript-lines li {
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    border-bottom: 1px dotted var(--border-light);
+}
+.transcript-lines li:last-child { border-bottom: none; }
+.transcript-lines li::before {
+    content: '\25AA';
+    position: absolute;
+    left: 0;
+    color: var(--accent-tertiary);
+    font-size: 0.7rem;
+    top: 0.7rem;
+}
+
+/* Speaker mismatch note */
+.actual-speakers-note {
+    background: linear-gradient(135deg, #fef3c7, #fdf6ee);
+    border: 1px solid #f59e0b;
+    border-left: 4px solid #f59e0b;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.actual-speakers-note strong {
+    color: #92400e;
+}
+
+/* Session summary paragraphs */
+.session-summary p {
+    margin-bottom: 1rem;
+    line-height: 1.85;
+}
+.session-summary p:last-child { margin-bottom: 0; }
+
+/* Footer */
+.footer {
+    padding: 2rem 0;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .tabs { gap: 0; }
+    .tab { padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+    .quote-block { padding: 1rem 1.25rem; }
+    .quote-text { font-size: 0.95rem; }
+}
+</style>
+</head>
+<body>
+    <div class="wrap">
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:1rem 0; border-bottom:1px solid var(--border-light); font-size:0.9rem;">
+            <div><a href="04-caching-harnesses-advisors-github.html" style="color:var(--text-secondary);">&larr; Getting to Production Faster with Managed Agents</a></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div><a href="06-production-faster-managed-agents.html" style="color:var(--text-secondary);">Live Coding: Boris Cherny &amp; Jarred Sumner (Bun) &rarr;</a></div>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+            <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap;">
+                <span class="badge badge-accent">Session 5</span>
+                <span class="badge badge-outline">~40 min</span>
+            </div>
+            <h1>A Conversation with Dario &amp; Daniela Amodei</h1>
+            <div class="tag-row" style="margin-top:1rem;"><span class="badge badge-green">Vision</span><span class="badge badge-blue">Strategy</span><span class="badge badge-gold">Growth</span><span class="badge badge-purple">Leadership</span><span class="badge badge-green">AI Future</span></div>
+        </div>
+
+        
+        <div class="actual-speakers-note">
+            <strong>Note on session content:</strong> Despite the video title &#x27;The Expanding Toolkit,&#x27; this session is actually the fireside conversation between Dario and Daniela Amodei, moderated by Ami Vora.
+        </div>
+        
+
+        <!-- Speakers -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:0.5rem;">Speakers</h2>
+            
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-primary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">D</div>
+            <div>
+                <div style="font-weight:600;">Dario Amodei</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">CEO, Anthropic</div>
+            </div>
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-secondary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">D</div>
+            <div>
+                <div style="font-weight:600;">Daniela Amodei</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">President, Anthropic</div>
+            </div>
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-tertiary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">A</div>
+            <div>
+                <div style="font-weight:600;">Ami Vora</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">CPO, Anthropic (Moderator)</div>
+            </div>
+        </div>
+        
+        </section>
+
+        <!-- Notable Quotes -->
+        
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Notable Quotes</h2>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-primary);">
+                <div class="quote-text">In the first quarter of this year, we saw 80x growth per year in revenue and usage.</div>
+                <div class="quote-attribution" style="color: var(--accent-primary);">-- Dario Amodei</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-secondary);">
+                <div class="quote-text">The most productive teams we see are those where humans and AI are deeply integrated.</div>
+                <div class="quote-attribution" style="color: var(--accent-secondary);">-- Dario Amodei</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-tertiary);">
+                <div class="quote-text">Developers are the most important users of Claude.</div>
+                <div class="quote-attribution" style="color: var(--accent-tertiary);">-- Daniela Amodei</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-highlight);">
+                <div class="quote-text">$1B one-person company... we got seven more months.</div>
+                <div class="quote-attribution" style="color: var(--accent-highlight);">-- Dario Amodei</div>
+            </div>
+            
+        </section>
+        
+
+        <!-- Key Points -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Key Points</h2>
+            <ul class="kp-list">
+                <li>80x annualized revenue growth in Q1 (original plan was 10x)</li>
+<li>SpaceX compute deal to address severe capacity constraints</li>
+<li>Developers are &#x27;the most important users of Claude&#x27;</li>
+<li>$1 billion one-person company prediction: &#x27;we got seven more months&#x27; in 2026</li>
+<li>Shift from single agents to teams of agents to &#x27;country of geniuses in the datacenter&#x27;</li>
+<li>Amdahl&#x27;s law applied to AI: speed up coding and security/verification become bottlenecks</li>
+<li>Product building in AI: new products that are impossible today &#x27;suddenly light up&#x27; with capability jumps</li>
+<li>Products reach saturation when models get too good (chatbots saturated, agentic is next frontier)</li>
+<li>API never really goes away as a market -- it&#x27;s foundational</li>
+<li>80x internal technical debt from shipping fast; must manage it deliberately</li>
+            </ul>
+        </section>
+
+        <!-- Diagram -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Concept Map</h2>
+            
+    <svg width="100%" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg"
+         style="background:var(--bg-card); border-radius:var(--radius-md); border:1px solid var(--border-light);">
+        <style>text { font-family: Inter, sans-serif; }</style>
+        <line x1="350" y1="200" x2="350.0" y2="45.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="459.60155108391484" y2="90.39844891608514" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="505.0" y2="200.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="459.60155108391484" y2="309.60155108391484" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="350.0" y2="355.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="240.39844891608516" y2="309.60155108391484" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="195.0" y2="200.00000000000003" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="240.3984489160851" y2="90.39844891608514" stroke="#e0dcd4" stroke-width="1.5"/>
+        
+        <g>
+            <rect x="221.0" y="31.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="49.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">80x annualized revenue growth in Q1 (origi...</text>
+        </g>
+        
+        <g>
+            <rect x="330.60155108391484" y="76.39844891608514" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="459.60155108391484" y="94.39844891608514" text-anchor="middle" font-size="9.5" fill="#2d2d2d">SpaceX compute deal to address severe capa...</text>
+        </g>
+        
+        <g>
+            <rect x="376.0" y="186.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="505.0" y="204.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Developers are &#x27;the most important users o...</text>
+        </g>
+        
+        <g>
+            <rect x="330.60155108391484" y="295.60155108391484" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="459.60155108391484" y="313.60155108391484" text-anchor="middle" font-size="9.5" fill="#2d2d2d">$1 billion one-person company prediction: ...</text>
+        </g>
+        
+        <g>
+            <rect x="221.0" y="341.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="359.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Shift from single agents to teams of agent...</text>
+        </g>
+        
+        <g>
+            <rect x="111.39844891608516" y="295.60155108391484" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="240.39844891608516" y="313.60155108391484" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Amdahl&#x27;s law applied to AI: speed up codin...</text>
+        </g>
+        
+        <g>
+            <rect x="66.0" y="186.00000000000003" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="195.0" y="204.00000000000003" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Product building in AI: new products that ...</text>
+        </g>
+        
+        <g>
+            <rect x="111.3984489160851" y="76.39844891608514" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="240.3984489160851" y="94.39844891608514" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Products reach saturation when models get ...</text>
+        </g>
+        
+        
+    <circle cx="350" cy="200" r="50" fill="#c45d3e" />
+    <text x="350" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="700">
+        Session 5
+    </text>
+    <text x="350" y="212" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">Key Points</text>
+    
+    </svg>
+    
+        </section>
+
+        <!-- Session Summary -->
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Session Summary</h2>
+            <div class="card session-summary" style="line-height:1.85; padding:clamp(1.5rem, 4vw, 2.5rem);">
+                <p>Dario and Daniela Amodei sat down with Ami Vora for a wide-ranging and candid
+fireside conversation that covered Anthropic&#x27;s explosive growth, strategic vision,
+and the future of AI-powered development.</p>
+<p>The growth numbers were staggering: 80x annualized revenue growth in Q1 2026,
+against an original internal plan of 10x. This hypergrowth drove the SpaceX
+Colossus compute partnership -- Anthropic simply could not meet demand with
+existing infrastructure. Daniela emphasized that &quot;developers are the most important
+users of Claude,&quot; framing the entire developer ecosystem as the foundation of
+Anthropic&#x27;s business.</p>
+<p>Dario revisited his $1 billion one-person company prediction with characteristic
+directness: &quot;we got seven more months&quot; left in 2026 to make it happen. He described
+the progression from single agents to teams of agents to eventually a &quot;country of
+geniuses in the datacenter&quot; -- but cautioned about Amdahl&#x27;s law: as AI dramatically
+speeds up coding, the bottlenecks shift to security, verification, testing, and
+human judgment. The teams that succeed are those where &quot;humans and AI are deeply
+integrated, not where AI replaces humans.&quot;</p>
+<p>The product strategy discussion was illuminating. Dario described how each major
+model capability jump causes certain product categories to &quot;suddenly light up&quot; --
+becoming possible for the first time -- while others reach saturation. Chatbots
+were the first to saturate; agentic products are the current frontier. But the API,
+he noted, &quot;never really goes away as a market&quot; because it underlies everything.</p>
+<p>On the operational side, both acknowledged the 80x internal technical debt that
+accumulates when shipping this fast. They discussed user stories that grounded the
+abstract: someone recovering corrupted wedding photos, another charting their tomato
+plant growth -- reminders that the technology touches real human lives.</p>
+
+            </div>
+        </section>
+
+        <!-- Video -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Watch</h2>
+            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:var(--radius-md); box-shadow:var(--shadow-md);">
+                <iframe src="https://www.youtube.com/embed/7xco5Qd2Oo8"
+                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Transcript Highlights (collapsible) -->
+        
+        <details style="margin-top:2rem;">
+            <summary>Transcript Highlights (20 key moments)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:1rem;">
+                    Curated excerpts from the session transcript, capturing key moments and insights.
+                </p>
+                <ul class="transcript-lines">
+                    <li>In the first quarter of this year, we saw 80x growth per year in revenue and usage.</li>
+<li>We had planned for 10x. We got 80x. That&#x27;s a good problem to have.</li>
+<li>The SpaceX deal was born of necessity. We couldn&#x27;t meet demand.</li>
+<li>Developers are the most important users of Claude.</li>
+<li>Every major product we have traces back to the API and the developer ecosystem.</li>
+<li>$1B one-person company... we got seven more months.</li>
+<li>First single agents. Then teams of agents. Then a country of geniuses in the datacenter.</li>
+<li>Amdahl&#x27;s law: speed up coding, and security and verification become the bottleneck.</li>
+<li>The most productive teams we see are those where humans and AI are deeply integrated.</li>
+<li>Not where AI replaces humans. Where humans and AI are partners.</li>
+<li>Each model capability jump causes new product categories to suddenly light up.</li>
+<li>Chatbots were the first to saturate. Agentic is the current frontier.</li>
+<li>The API never really goes away as a market. It&#x27;s foundational.</li>
+<li>80x growth means 80x technical debt when you&#x27;re shipping fast.</li>
+<li>Someone used Claude to recover their corrupted wedding photos.</li>
+<li>Another person is charting their tomato plant growth with Claude.</li>
+<li>These stories remind us that the technology touches real human lives.</li>
+<li>You have to build products for where the models will be, not where they are.</li>
+<li>Products that are impossible today will suddenly become possible with the next jump.</li>
+<li>This is still the beginning.</li>
+                </ul>
+            </div>
+        </details>
+        
+
+        <!-- Raw Transcript (collapsible) -->
+        
+        <details style="margin-top:1rem;">
+            <summary>Raw Transcript Preview (Whisper)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:0.75rem;">
+                    Raw Whisper transcription. May contain errors -- see curated highlights above for verified content.
+                </p>
+                <pre style="background:var(--bg-code); color:var(--text-inverse); padding:1.5rem;
+                            border-radius:var(--radius-sm); overflow-x:auto; font-size:0.8rem;
+                            line-height:1.6; font-family:var(--font-mono); max-height:400px; overflow-y:auto;"># ============================================================
+
+[0:00] I&#x27;m going to do a little bit of the same thing.
+[0:07] I&#x27;m going to do a little bit of the same thing.
+[0:12] I&#x27;m going to do a little bit of the same thing.
+[0:19] I&#x27;m going to do a little bit of the same thing.
+[0:24] I&#x27;m going to do a little bit of the same thing.
+[0:31] I&#x27;m going to do a little bit of the same thing.
+[0:36] I&#x27;m going to do a little bit of the same thing.
+[0:43] I&#x27;m going to do a little bit of the same thing.
+[0:49] I&#x27;m going to do a little bit of the same thing.
+[0:56] I&#x27;m going to do a little bit of the same thing.
+[1:03] I&#x27;m going to do a little bit of the same thing.
+[1:10] I&#x27;m going to do a little bit of the same thing.
+[1:17] I&#x27;m going to do a little bit of the same thing.
+[1:24] I&#x27;m going to do a little bit of the same thing.
+[1:31] Alright.
+[1:51] Alright, everyone.
+[1:53] Thank you for joining us again.
+[1:56] I&#x27;m so excited for this conversation with Dario and Danielle.
+[2:00] Let&#x27;s give them a round.
+[2:07] It is a delight to have you here at Code with Cloud.
+[2:10] We&#x27;ve been having a great day of sessions, demos, customer sessions, all sorts of fun stuff.
+[2:16] But I wanted to ask you maybe just a little bit zooming out.
+[2:20] We talked a lot about the exponential in some of our conversations this morning.
+[2:25] What it feels like to be on the exponential.
+[2:28] And so as two people who are definitely on the exponential, we&#x27;ve talked a lot about growth and what it feels like.
+[2:37] What does it feel like for you all?
+[2:40] Well, first of all, it&#x27;s great to be here.
+[2:42] Thank you so much for having us.
+[2:44] You know, at Anthropic, we have this little slack emoji of the roller coaster.
+[2:50] You guys know the one I&#x27;m talking about.
+[2:53] But it&#x27;s like an inflected roller coaster.
+[2:55] So it&#x27;s almost like it&#x27;s like going straight up.
+[2:58] And I think of me and Dario as writing at the front and the back of that roller coaster.
+[3:05] I don&#x27;t know if you all have ever maybe not recently been on a roller coaster.
+[3:09] I&#x27;m not always sure which one of us is in the front and which one of us is in the back.
+[3:13] But you get a different type of whiplash depending on which side you&#x27;re on.
+[3:17] And I think that&#x27;s probably the best encapsulation of what it has felt like.
+[3:21] It&#x27;s like we&#x27;re having a lot of fun.
+[3:23] There&#x27;s a ton of adrenaline.
+[3:25] We&#x27;re not totally sure that the operator of the roller coaster isn&#x27;t like a 15 year old.
+[3:30] It&#x27;s your cardinal job of like questionable level of sounds minds.
+[3:36] But it&#x27;s been great.
+[3:38] It&#x27;s fun. It&#x27;s an adventure. There&#x27;s a lot going on.
+[3:41] Yeah, you know, the way I always think about the exponential is, you know, it was, it was me and the other.
+[3:46] Co-founders who kind of, you know, first predicted it through the scaling laws, you know, over over 10 years ago.
+[3:52] And you know, we wrote down these lines on graphs that say like, well, first we&#x27;re going to spend $1,000 in AIMON, then $10,000, and then $100,000.
+[3:59] You know, it&#x27;s going to go all the way to hundreds of billions.
+[4:02] And you know, the model is going to be this good at this task and this good at this other task.
+</pre>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-top:0.5rem;">
+                    Full transcript available in <code>transcripts/05-expanding-toolkit.txt</code>
+                </p>
+            </div>
+        </details>
+        
+
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:2rem 0; border-top:1px solid var(--border-light); font-size:0.9rem; margin-top:2rem;">
+            <div><a href="04-caching-harnesses-advisors-github.html" style="color:var(--text-secondary);">&larr; Getting to Production Faster with Managed Agents</a></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div><a href="06-production-faster-managed-agents.html" style="color:var(--text-secondary);">Live Coding: Boris Cherny &amp; Jarred Sumner (Bun) &rarr;</a></div>
+        </div>
+
+        <div class="footer">
+            <p>Code with Claude SF 2026 -- Session Summary</p>
+            <p style="margin-top:0.25rem; font-size:0.8rem;">Content verified against Whisper transcripts</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,2101 @@
+{
+  "session": {
+    "id": "07-conversation-dario-daniela-amodei",
+    "title": "A Conversation with Dario Amodei & Daniela Amodei",
+    "speakers": "Dario Amodei, Daniela Amodei, Ami Vora",
+    "video_id": "OFDm3T7pVlc"
+  },
+  "method": "whisper-base",
+  "transcript": [
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 30.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 37.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 42.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 49.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 54.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 61.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 66.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 71.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 76.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 81.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 88.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I'm going to do a little bit of the same thing.",
+      "start": 93.0,
+      "duration": 6.0
+    },
+    {
+      "text": "These, welcome to the stage,",
+      "start": 99.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Head of product for AI at Gamma, Dini Patiha,",
+      "start": 101.0,
+      "duration": 4.0
+    },
+    {
+      "text": "co-founder of cognition, Waldenian,",
+      "start": 105.0,
+      "duration": 3.0
+    },
+    {
+      "text": "head of applied research,",
+      "start": 108.0,
+      "duration": 2.0
+    },
+    {
+      "text": "ship Harvey, Nico Gruppen,",
+      "start": 110.0,
+      "duration": 2.0
+    },
+    {
+      "text": "and head of startups and venture partnerships of Anthropic,",
+      "start": 112.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Beth Robertson.",
+      "start": 115.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Hello everyone.",
+      "start": 121.0,
+      "duration": 1.0
+    },
+    {
+      "text": "My name is Beth Robertson,",
+      "start": 122.0,
+      "duration": 2.0
+    },
+    {
+      "text": "and I lead the startup team here at Anthropic,",
+      "start": 124.0,
+      "duration": 2.0
+    },
+    {
+      "text": "and I am so excited to have all of you in the room with us today.",
+      "start": 126.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Now everyone in this room is working through the same architectural questions",
+      "start": 130.0,
+      "duration": 5.0
+    },
+    {
+      "text": "that come with building frontier AI companies.",
+      "start": 135.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And these three humans, next to me,",
+      "start": 138.0,
+      "duration": 2.0
+    },
+    {
+      "text": "are absolutely no strangers to them.",
+      "start": 140.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So I'm excited today to take us on a tour of how the bets that they've made,",
+      "start": 142.0,
+      "duration": 4.0
+    },
+    {
+      "text": "and kind of some of the nuances that they've had to navigate",
+      "start": 146.0,
+      "duration": 3.0
+    },
+    {
+      "text": "as they are building at the frontier.",
+      "start": 149.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So before we kick things off,",
+      "start": 151.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'd love to invite us to just go down the line.",
+      "start": 153.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Who are you?",
+      "start": 155.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Introduce yourself, please.",
+      "start": 156.0,
+      "duration": 1.0
+    },
+    {
+      "text": "What's your day job?",
+      "start": 157.0,
+      "duration": 2.0
+    },
+    {
+      "text": "What does your business do?",
+      "start": 159.0,
+      "duration": 1.0
+    },
+    {
+      "text": "And what is one core bet that you took when founding your company?",
+      "start": 160.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Core bet.",
+      "start": 164.0,
+      "duration": 1.0
+    },
+    {
+      "text": "All right.",
+      "start": 165.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Well, first of all, Beth and Anthropic,",
+      "start": 166.0,
+      "duration": 1.0
+    },
+    {
+      "text": "thanks for having us.",
+      "start": 167.0,
+      "duration": 1.0
+    },
+    {
+      "text": "This is an incredible event.",
+      "start": 168.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm Nico Gruppen.",
+      "start": 170.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I lead applied research at Harvey.",
+      "start": 171.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Harvey is the gender-to-vei platform for legal and professional services.",
+      "start": 174.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And I think Harvey, and I would argue this is the case for most application layer companies,",
+      "start": 178.0,
+      "duration": 7.0
+    },
+    {
+      "text": "is really a large bet that model capabilities are going to improve really rapidly,",
+      "start": 185.0,
+      "duration": 5.0
+    },
+    {
+      "text": "and that those capabilities are going to generalize well to the legal vertical.",
+      "start": 191.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Right. Like a lot of people that know this, when I joined Harvey,",
+      "start": 196.0,
+      "duration": 2.0
+    },
+    {
+      "text": "we were living and working out of an Airbnb,",
+      "start": 198.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Gabe and Winston were using what I think we would call small models now",
+      "start": 201.0,
+      "duration": 4.0
+    },
+    {
+      "text": "to essentially answer personal legal questions on Reddit.",
+      "start": 205.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Right.",
+      "start": 209.0,
+      "duration": 1.0
+    },
+    {
+      "text": "And so it's really this wave of this exponential progress at the model layer",
+      "start": 210.0,
+      "duration": 4.0
+    },
+    {
+      "text": "that's allowed us to kind of raise the ceiling on our ambition as a company.",
+      "start": 214.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Amazing.",
+      "start": 218.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 219.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Again, also, thank you for having me.",
+      "start": 220.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm Walden.",
+      "start": 222.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I'm one of the co-founders of cognition,",
+      "start": 223.0,
+      "duration": 2.0
+    },
+    {
+      "text": "and we build AI coding products like Devon and Windsorff.",
+      "start": 225.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And I think the key bet that I think of when it comes to Devon",
+      "start": 229.0,
+      "duration": 4.0
+    },
+    {
+      "text": "was really this bet on autonomous agents.",
+      "start": 233.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And this was even before we had agents to start with.",
+      "start": 236.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So in many ways, our product didn't work when we first came up with it.",
+      "start": 239.0,
+      "duration": 4.0
+    },
+    {
+      "text": "But the vision of having something that didn't just write the code for you",
+      "start": 243.0,
+      "duration": 3.0
+    },
+    {
+      "text": "but then actually had its own computer and would run the code",
+      "start": 246.0,
+      "duration": 3.0
+    },
+    {
+      "text": "and then actually pull up a desktop and test it",
+      "start": 249.0,
+      "duration": 3.0
+    },
+    {
+      "text": "and tell you when it isn't working and fix its issues",
+      "start": 252.0,
+      "duration": 2.0
+    },
+    {
+      "text": "and give you a finally working PR at the end of it.",
+      "start": 254.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Very much was not possible with the set of models we had two years ago.",
+      "start": 257.0,
+      "duration": 4.0
+    },
+    {
+      "text": "But lots of incremental things changed and improved since then.",
+      "start": 261.0,
+      "duration": 4.0
+    },
+    {
+      "text": "I think around this time last year you saw a lot of natively agentic models",
+      "start": 265.0,
+      "duration": 5.0
+    },
+    {
+      "text": "like Sonnet35, 36 come out.",
+      "start": 270.0,
+      "duration": 2.0
+    },
+    {
+      "text": "That helped a lot.",
+      "start": 272.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And we're going to be able to use test and capabilities",
+      "start": 274.0,
+      "duration": 3.0
+    },
+    {
+      "text": "and become more common nowadays.",
+      "start": 277.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And I think especially with the recent models we're seeing",
+      "start": 279.0,
+      "duration": 2.0
+    },
+    {
+      "text": "there's a large, long horizon autonomy that's becoming nearly possible",
+      "start": 281.0,
+      "duration": 4.0
+    },
+    {
+      "text": "where you can have it run on hours and you start to feel bottlenecked",
+      "start": 285.0,
+      "duration": 4.0
+    },
+    {
+      "text": "by trying to run too many agents locally.",
+      "start": 289.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And so we see explosion in cloud agent usage this year.",
+      "start": 292.0,
+      "duration": 3.0
+    },
+    {
+      "text": "I think one crazy stat we've seen as a result of new bottleneck capabilities",
+      "start": 295.0,
+      "duration": 3.0
+    },
+    {
+      "text": "is that our best week of 2025, like the end of 2025,",
+      "start": 298.0,
+      "duration": 5.0
+    },
+    {
+      "text": "the amount of agent usage has grown five to seven X in our customers",
+      "start": 303.0,
+      "duration": 5.0
+    },
+    {
+      "text": "just so far in 2026.",
+      "start": 308.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So it looks like it's going to be exposed to your cloud agents",
+      "start": 310.0,
+      "duration": 2.0
+    },
+    {
+      "text": "and the molecule capabilities are only going to keep growing from here.",
+      "start": 312.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Amazing. Well we'll get back to your current best that you're taking in a minute.",
+      "start": 316.0,
+      "duration": 3.0
+    },
+    {
+      "text": "But let's go down to you, Demy.",
+      "start": 319.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Well, excited to be here.",
+      "start": 321.0,
+      "duration": 1.0
+    },
+    {
+      "text": "First of all, especially excited to be here with all of you folks",
+      "start": 322.0,
+      "duration": 3.0
+    },
+    {
+      "text": "we're big dev and users, we're big clawed users, we're big gamma users,",
+      "start": 325.0,
+      "duration": 3.0
+    },
+    {
+      "text": "and Nico we're going to have to figure out how to get big car users.",
+      "start": 328.0,
+      "duration": 3.0
+    },
+    {
+      "text": "You're on Harvey.",
+      "start": 331.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Hey everyone, I'm Dene Fatihah, I'm head of AI product at gamma.",
+      "start": 332.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Gamma is a visual communication platform for professionals.",
+      "start": 337.0,
+      "duration": 3.0
+    },
+    {
+      "text": "We have 70 million users and growing.",
+      "start": 340.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Gamma started with the simple observation that people like us",
+      "start": 343.0,
+      "duration": 4.0
+    },
+    {
+      "text": "when we're communicating our highest stakes ideas,",
+      "start": 347.0,
+      "duration": 3.0
+    },
+    {
+      "text": "we're usually doing it through a visual artifact,",
+      "start": 350.0,
+      "duration": 2.0
+    },
+    {
+      "text": "presentations to your investors, proposals to your customers,",
+      "start": 352.0,
+      "duration": 4.0
+    },
+    {
+      "text": "marketing sites, social posts to spread your ideas.",
+      "start": 356.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And what do we do when we have to communicate those ideas?",
+      "start": 360.0,
+      "duration": 3.0
+    },
+    {
+      "text": "We spend like 10% of our time thinking about the core insight",
+      "start": 363.0,
+      "duration": 4.0
+    },
+    {
+      "text": "and 90% of the time on the design and the formatting and the fudzing of the details.",
+      "start": 367.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Gamma's big bet was that AI with AI that we could take away",
+      "start": 373.0,
+      "duration": 4.0
+    },
+    {
+      "text": "that 90% of the fudzing that people spend their time on.",
+      "start": 377.0,
+      "duration": 3.0
+    },
+    {
+      "text": "You as a professional bring the core insight that only you are capable of bringing.",
+      "start": 380.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Gamma will take it, flesh out the idea, structure the narrative,",
+      "start": 384.0,
+      "duration": 4.0
+    },
+    {
+      "text": "design it and make it look beautiful so that your ideas can be cast",
+      "start": 388.0,
+      "duration": 3.0
+    },
+    {
+      "text": "in the best light possible.",
+      "start": 391.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Yes, it's a beautiful experience.",
+      "start": 392.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I thank you all for building what you've built.",
+      "start": 394.0,
+      "duration": 2.0
+    },
+    {
+      "text": "We love it.",
+      "start": 396.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I want to just go back to the origin story before we kind of get to the present.",
+      "start": 397.0,
+      "duration": 4.0
+    },
+    {
+      "text": "There was presumably a window where you just had an idea",
+      "start": 401.0,
+      "duration": 4.0
+    },
+    {
+      "text": "and it was finally made possible.",
+      "start": 405.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Talk to me about what was happening kind of in the ecosystem,",
+      "start": 408.0,
+      "duration": 3.0
+    },
+    {
+      "text": "what shifted that made it first possible for the first time",
+      "start": 411.0,
+      "duration": 4.0
+    },
+    {
+      "text": "for your product or service to exist?",
+      "start": 415.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Was there a moment?",
+      "start": 417.0,
+      "duration": 1.0
+    },
+    {
+      "text": "What was kind of the moment?",
+      "start": 418.0,
+      "duration": 4.0
+    },
+    {
+      "text": "I'm happy to take the first step at this.",
+      "start": 422.0,
+      "duration": 3.0
+    },
+    {
+      "text": "To be honest with you, I do think there was a first moment,",
+      "start": 425.0,
+      "duration": 4.0
+    },
+    {
+      "text": "but I think honestly with every big wave in AI progress,",
+      "start": 429.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Gamma's had tailwinds that have also evolved our product.",
+      "start": 433.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Gamma actually started in 2020 before the recent AI wave really had hit and landed.",
+      "start": 436.0,
+      "duration": 6.0
+    },
+    {
+      "text": "When image models started to get come out and get good,",
+      "start": 443.0,
+      "duration": 3.0
+    },
+    {
+      "text": "and when LLM instruction tunings started changing how we interact with LLM",
+      "start": 446.0,
+      "duration": 5.0
+    },
+    {
+      "text": "and what we can get out of them, that's when Gamma really had an aha moment.",
+      "start": 451.0,
+      "duration": 3.0
+    },
+    {
+      "text": "That's the inflection point, that birthed Gamma as we know it today.",
+      "start": 454.0,
+      "duration": 4.0
+    },
+    {
+      "text": "But over time, again, like I said,",
+      "start": 458.0,
+      "duration": 3.0
+    },
+    {
+      "text": "tides of AI progress have evolved how we see and build our product.",
+      "start": 461.0,
+      "duration": 4.0
+    },
+    {
+      "text": "The next big thing that I think we did was when LLM toolcalling started getting really good,",
+      "start": 465.0,
+      "duration": 5.0
+    },
+    {
+      "text": "we jumped on it, we built our first agenteic experiences.",
+      "start": 470.0,
+      "duration": 3.0
+    },
+    {
+      "text": "To this day, editing using our agent is one of our biggest differentiators,",
+      "start": 473.0,
+      "duration": 4.0
+    },
+    {
+      "text": "and that happened because of the big wave in LLM toolcalling and agent orchestration.",
+      "start": 477.0,
+      "duration": 7.0
+    },
+    {
+      "text": "A big one for us as well was the MCP wave.",
+      "start": 484.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Again, we leaned into that early, we leaned into it heavy.",
+      "start": 487.0,
+      "duration": 4.0
+    },
+    {
+      "text": "It allowed us to build connectors into several other platforms.",
+      "start": 491.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Actually, I think we built our first connector into CLAWD.",
+      "start": 494.0,
+      "duration": 3.0
+    },
+    {
+      "text": "It really changed how we think about distribution, not just our product, but our GTM.",
+      "start": 497.0,
+      "duration": 6.0
+    },
+    {
+      "text": "All of a sudden, what that allowed us to do was we had Gamma as an agent",
+      "start": 503.0,
+      "duration": 4.0
+    },
+    {
+      "text": "in other surfaces and tools that our target users loved and were already living in.",
+      "start": 507.0,
+      "duration": 5.0
+    },
+    {
+      "text": "What we started seeing is that not only were our existing users now able to use Gamma",
+      "start": 512.0,
+      "duration": 5.0
+    },
+    {
+      "text": "much more frequently and regularly because they didn't have to break their workflow",
+      "start": 517.0,
+      "duration": 3.0
+    },
+    {
+      "text": "and go to Gamma to continue their work, they were just doing it already in CLAWD.",
+      "start": 520.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And just hitting like, yes, please make it presentation out of this.",
+      "start": 524.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Not just that, but also for new users.",
+      "start": 527.0,
+      "duration": 3.0
+    },
+    {
+      "text": "It was a huge acquisition channel for us.",
+      "start": 530.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Users started discovering us through platforms like CLAWD",
+      "start": 533.0,
+      "duration": 3.0
+    },
+    {
+      "text": "because that's where they were already working and living.",
+      "start": 536.0,
+      "duration": 3.0
+    },
+    {
+      "text": "That was another sort of, I would say, evolution that happened because of MCP.",
+      "start": 539.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And honestly, we're thinking about the next evolution of our product already now",
+      "start": 543.0,
+      "duration": 4.0
+    },
+    {
+      "text": "with communication being agent mediated.",
+      "start": 547.0,
+      "duration": 3.0
+    },
+    {
+      "text": "We're asking ourselves what does Gamma look like in this next evolution?",
+      "start": 550.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And that's going to be something that, you know, is I think something that we spent time on this year as well.",
+      "start": 553.0,
+      "duration": 4.0
+    },
+    {
+      "text": "So is the MCP acquisition channel your primary way that you're getting customers today?",
+      "start": 557.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Sorry.",
+      "start": 561.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Is the MCP kind of acquisition channel your primary product-led growth motion today?",
+      "start": 562.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Oh, it's a huge one.",
+      "start": 566.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I don't know if it's primary.",
+      "start": 568.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And we also have our, like, because of MCP who have connectors now, not just in CLAWD,",
+      "start": 570.0,
+      "duration": 3.0
+    },
+    {
+      "text": "but in several, there be to be tools.",
+      "start": 573.0,
+      "duration": 2.0
+    },
+    {
+      "text": "So it's becoming a really good acquisition channel, yeah.",
+      "start": 575.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Fascinating. How are you well done for Cognition?",
+      "start": 577.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Yeah, one of the things I think you learn when you're building agents starting in like 2024,",
+      "start": 580.0,
+      "duration": 5.0
+    },
+    {
+      "text": "you build a lot of things that you go delete.",
+      "start": 585.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And so one of the funniest examples of this, models back in the day,",
+      "start": 587.0,
+      "duration": 5.0
+    },
+    {
+      "text": "they didn't know how to edit code.",
+      "start": 592.0,
+      "duration": 2.0
+    },
+    {
+      "text": "They could only spit out entirely new files of code.",
+      "start": 594.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And so you had to go to really creative measures to get these things to edit code.",
+      "start": 597.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And if you look into it, it's actually really interesting tech that companies like Cognition",
+      "start": 601.0,
+      "duration": 4.0
+    },
+    {
+      "text": "worked on to make this happen.",
+      "start": 605.0,
+      "duration": 2.0
+    },
+    {
+      "text": "You know, like the combination of speculative decoding and inference techniques,",
+      "start": 607.0,
+      "duration": 3.0
+    },
+    {
+      "text": "but it's all changed once models are actually natively rL to be able to edit code,",
+      "start": 610.0,
+      "duration": 7.0
+    },
+    {
+      "text": "grab code on their own.",
+      "start": 617.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And so that was a huge leap for us.",
+      "start": 619.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I think another one that people underestimate is just like how natively these things use file systems now it is.",
+      "start": 621.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Like before, we had a whole custom planning system, the ability to like create",
+      "start": 627.0,
+      "duration": 4.0
+    },
+    {
+      "text": "a long rise in trajectories and follow the steps cleanly.",
+      "start": 631.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And now you can kind of just tell the agent, like,",
+      "start": 635.0,
+      "duration": 3.0
+    },
+    {
+      "text": "write your plan down and follow it.",
+      "start": 638.0,
+      "duration": 2.0
+    },
+    {
+      "text": "And it'll know how to like look at the file system and figure it out.",
+      "start": 640.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Same with memory, I think there's probably a lot of you in the audience right now thinking about how to make memory for your agents.",
+      "start": 643.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And it built a lot of very custom systems before.",
+      "start": 648.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Now you can use like your file system in a much deeper way.",
+      "start": 650.0,
+      "duration": 3.0
+    },
+    {
+      "text": "People moving from rag to file systems.",
+      "start": 653.0,
+      "duration": 3.0
+    },
+    {
+      "text": "I think that's like probably a pretty actionable thing that we found is like how you should like build your models and agents now that that capabilities improve the line.",
+      "start": 656.0,
+      "duration": 10.0
+    },
+    {
+      "text": "And it's unlocked a lot of long-rise in work you can do with Devon.",
+      "start": 666.0,
+      "duration": 3.0
+    },
+    {
+      "text": "You'll have that.",
+      "start": 669.0,
+      "duration": 1.0
+    },
+    {
+      "text": "So autonomous, agentech, work-ish.",
+      "start": 670.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Let's go over to you, Nico.",
+      "start": 673.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Sure. Yeah. No, I think actually I have of the phrase Walden used during the intros, which is that model capabilities make things that were impossible possible.",
+      "start": 675.0,
+      "duration": 8.0
+    },
+    {
+      "text": "So for Harvey, I think there were really three inflection points.",
+      "start": 683.0,
+      "duration": 3.0
+    },
+    {
+      "text": "The first is just the emergence of foundation models of scale leading to kind of emergent reasoning capabilities that brought us from this like reddit legal Q&A world to solving big law legal work.",
+      "start": 686.0,
+      "duration": 13.0
+    },
+    {
+      "text": "Second, of course, reasoning models kind of late 2024 early 2025.",
+      "start": 699.0,
+      "duration": 6.0
+    },
+    {
+      "text": "That was really where we started working on what I would call like workflow automation.",
+      "start": 705.0,
+      "duration": 5.0
+    },
+    {
+      "text": "So with enough kind of elbow grease and that kind of predetermined model calls retrieval steps search steps.",
+      "start": 710.0,
+      "duration": 5.0
+    },
+    {
+      "text": "You can really solve any individual task.",
+      "start": 715.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And then this past winter, I think Opus 4.5 was really the tip of the spear here with coding agents.",
+      "start": 718.0,
+      "duration": 6.0
+    },
+    {
+      "text": "You just offload planning an orchestration to these models.",
+      "start": 724.0,
+      "duration": 4.0
+    },
+    {
+      "text": "I think the coolest part about it for us at Harvey is not just what happens at the individual agent level, but with multi agent coordination.",
+      "start": 728.0,
+      "duration": 10.0
+    },
+    {
+      "text": "So work in law firms is very hierarchical, right?",
+      "start": 738.0,
+      "duration": 3.0
+    },
+    {
+      "text": "You have a partner who's working with Dario or your GC on a months long project.",
+      "start": 741.0,
+      "duration": 7.0
+    },
+    {
+      "text": "They're going to decompose that into a number of tasks they give to their senior associates are going to complete those tasks over weeks.",
+      "start": 748.0,
+      "duration": 5.0
+    },
+    {
+      "text": "We're going to break those down into tasks they can give junior associates to complete on the order of these.",
+      "start": 753.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And now with models like Opus 4.7 and increasingly infrastructure to orchestrate agents like CMA.",
+      "start": 758.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I don't know if Jess and team are in the audience right now, but it's been also working with them.",
+      "start": 765.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Sort of on board to this manage agents infrastructure.",
+      "start": 770.0,
+      "duration": 3.0
+    },
+    {
+      "text": "You can model age, agentic systems in the same kind of hierarchical fashion, which unlocks massive potential for.",
+      "start": 773.0,
+      "duration": 7.0
+    },
+    {
+      "text": "And also our supply of tasks.",
+      "start": 780.0,
+      "duration": 3.0
+    },
+    {
+      "text": "That's beautiful.",
+      "start": 783.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Thank you for sharing kind of like the early bets.",
+      "start": 785.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I think now just looking backwards at those bets that you made for better or worse, I think we all in hindsight, you know, may may have changed some things.",
+      "start": 787.0,
+      "duration": 9.0
+    },
+    {
+      "text": "What would this have been for your for your early bets and.",
+      "start": 796.0,
+      "duration": 4.0
+    },
+    {
+      "text": "How did you learn the hard way that kind of make that true for you today as a word of caution.",
+      "start": 800.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Anybody's kind of setting this up.",
+      "start": 804.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm happy to start here because I just mentioned these three inflection points.",
+      "start": 806.0,
+      "duration": 4.0
+    },
+    {
+      "text": "What I didn't mention is that for each of those three inflection points, we had to completely rearchitect the product.",
+      "start": 810.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Right.",
+      "start": 817.0,
+      "duration": 1.0
+    },
+    {
+      "text": "And so I think the hard the kind of like hard earned lesson here is you can't make point and time decisions and then stick to them.",
+      "start": 818.0,
+      "duration": 11.0
+    },
+    {
+      "text": "You almost have to like even like at this is kind of a new playbook for engineering where you kind of want to cut things once and then just scale it.",
+      "start": 829.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Right.",
+      "start": 836.0,
+      "duration": 1.0
+    },
+    {
+      "text": "You have to be able to project forward progress and in many cases like exponential progress.",
+      "start": 837.0,
+      "duration": 6.0
+    },
+    {
+      "text": "And so I think the coding agent example is a great one where six months ago, if you asked me what our architecture looks like, it's fundamentally different than what it looks like today.",
+      "start": 843.0,
+      "duration": 10.0
+    },
+    {
+      "text": "And if we hadn't been willing to say like, hey, we need to we need to scrap this and go agent native.",
+      "start": 853.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Like we just wouldn't have these capabilities in our platform.",
+      "start": 857.0,
+      "duration": 3.0
+    },
+    {
+      "text": "The ground is literally shifting under us is your planning timeline truncated them.",
+      "start": 860.0,
+      "duration": 4.0
+    },
+    {
+      "text": "Is it like months or weeks or how do you kind of think about that?",
+      "start": 864.0,
+      "duration": 3.0
+    },
+    {
+      "text": "So we still plan on a quarterly basis, but we have baked into sort of like the week to week execution, just like retro's.",
+      "start": 867.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Like, hey, do we need to just totally deprioritize this and prioritize.",
+      "start": 873.0,
+      "duration": 4.0
+    },
+    {
+      "text": "That's real.",
+      "start": 877.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah, it's like you need to be able to do that on a week basis.",
+      "start": 878.0,
+      "duration": 3.0
+    },
+    {
+      "text": "I totally agree that's kind of like the way of life of like building an AI right now is you have to accept that the thing you build today is like very likely going to be scrapped in like six months to year.",
+      "start": 881.0,
+      "duration": 9.0
+    },
+    {
+      "text": "Especially if you're keeping up with the time to doing your things correctly.",
+      "start": 890.0,
+      "duration": 3.0
+    },
+    {
+      "text": "And so I don't look back and regret the fact that we did any of like the previous things we did and had to get rid of them.",
+      "start": 893.0,
+      "duration": 6.0
+    },
+    {
+      "text": "I think the actual important part that was really important to invest in and we should have invested more in if anything was building everything you needed to actually make sure you can keep changing your product as.",
+      "start": 899.0,
+      "duration": 11.0
+    },
+    {
+      "text": "The quality of the model change and so that actually looks like the underlying logging observability.",
+      "start": 910.0,
+      "duration": 6.0
+    },
+    {
+      "text": "The ability to know like for your engineers to build dig into any decision your agent makes replay that figure out do new models make that decision better.",
+      "start": 916.0,
+      "duration": 9.0
+    },
+    {
+      "text": "Have evalus for those things.",
+      "start": 925.0,
+      "duration": 2.0
+    },
+    {
+      "text": "The easier it is for you to answer these questions about your system and why something went wrong.",
+      "start": 927.0,
+      "duration": 4.0
+    },
+    {
+      "text": "The easier it is for you to say, okay, new model capabilities mean that we have to do this differently now.",
+      "start": 931.0,
+      "duration": 5.0
+    },
+    {
+      "text": "We have to re architect this.",
+      "start": 936.0,
+      "duration": 3.0
+    },
+    {
+      "text": "I've seen a lot of companies that kind of like build in the dark they add a prompt and they're like, oh, hopefully this like makes things better.",
+      "start": 939.0,
+      "duration": 7.0
+    },
+    {
+      "text": "But you really don't know and so if you want to reliably work across like new model upgrades, different models.",
+      "start": 946.0,
+      "duration": 6.0
+    },
+    {
+      "text": "The observability your internal tooling is super super important to get right.",
+      "start": 952.0,
+      "duration": 4.0
+    },
+    {
+      "text": "The observability don't lock into anything for too long because everything changes.",
+      "start": 956.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I mean echoing a lot of what Nico and Walden saying we're actually living through this right now where we re architect that re orchestrating our entire generation architecture.",
+      "start": 961.0,
+      "duration": 10.0
+    },
+    {
+      "text": "And this is because if I take a step back in time when we first built our generation system in gamma.",
+      "start": 971.0,
+      "duration": 8.0
+    },
+    {
+      "text": "The breakthrough is speed right. You come to gamma, you put in a prompt, you choose some settings, you generate and you go from a blank page to a beautifully designed deck in a minute.",
+      "start": 979.0,
+      "duration": 12.0
+    },
+    {
+      "text": "And I remember the first time I experienced that as a gamma user and I thought it was mind blowing like that was the break sense.",
+      "start": 991.0,
+      "duration": 5.0
+    },
+    {
+      "text": "When AI, you know, again, the reason it wave of AI hit I felt like I feel like speed was the thing that everybody was so mesmerized by.",
+      "start": 996.0,
+      "duration": 8.0
+    },
+    {
+      "text": "But things have changed and evolved not only has AI gotten much smarter in terms of its ability to self critique and coach the user and push back and you know reason and research and so much more user expectations have evolved rightly along with that as well.",
+      "start": 1004.0,
+      "duration": 17.0
+    },
+    {
+      "text": "So today given the workflow a lot of the times users are willing to wait instead of having a wow that was fast moment they want to have a wow really nailed at moment and they're willing to wait for that moment.",
+      "start": 1021.0,
+      "duration": 13.0
+    },
+    {
+      "text": "And so now we're re thinking we're sort of re architecting our system to be able to take advantage of the latest sort of capabilities of AI at the expense of speed in some cases.",
+      "start": 1034.0,
+      "duration": 12.0
+    },
+    {
+      "text": "Because the thing that the nuance here isn't that it's speed versus quality it's always speed and quality because I just told you all about all the fact of all of the stuff about how generation people are willing to wait longer.",
+      "start": 1046.0,
+      "duration": 13.0
+    },
+    {
+      "text": "We find when they're editing and making the tweaks they want snappy responsive fast at the cost of quality sometimes.",
+      "start": 1059.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So it's one of those systems like we're sort of taking a step back and figuring out how do we build a system where it's not speed versus quality these are all parameters that we can dial up and down and often even depending on sort of the workflow past that choice onto the user so they can decide what they're in the mood for today and what they have time for today.",
+      "start": 1065.0,
+      "duration": 18.0
+    },
+    {
+      "text": "So designing a system that's sort of extensible across those parameters and flexible is is sort of the exercise that's happening again.",
+      "start": 1083.0,
+      "duration": 7.0
+    },
+    {
+      "text": "And are you using like different models to be able to play this whole field totally we were always using different models but I think we were sort of all almost optimizing them for a certain outcome and now what we're trying to do is well we have a whole layer of models that were orchestrating but then now we're also trying to sort of give the user the power to decide you know what today I need it fast.",
+      "start": 1090.0,
+      "duration": 22.0
+    },
+    {
+      "text": "I don't have time I have customers who are in their car who want to be make me a deck I'm on my way to my customer so that's when you need speed versus quality and we want to give that the power to the user sort of decide.",
+      "start": 1112.0,
+      "duration": 11.0
+    },
+    {
+      "text": "Fascinating I love that you brought us to the topic that I was going to logically flow to next which is like what is the big bet that you're making today.",
+      "start": 1123.0,
+      "duration": 8.0
+    },
+    {
+      "text": "That you're kind of betting the next three months will get a shorter time horizon on.",
+      "start": 1131.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Or we can pivot it.",
+      "start": 1136.0,
+      "duration": 5.0
+    },
+    {
+      "text": "That you're making today that founder in founder to this room should be paying attention to.",
+      "start": 1141.0,
+      "duration": 6.0
+    },
+    {
+      "text": "I'm happy to answer the the back question as well. No I'm very excited for like this next year.",
+      "start": 1147.0,
+      "duration": 6.0
+    },
+    {
+      "text": "It feels like cloud agents are kind of becoming very possible now with last few months and I think the thing that everyone kind of has really high demand for.",
+      "start": 1153.0,
+      "duration": 10.0
+    },
+    {
+      "text": "So you call it self driving code basis what you call the software factory is just how can you just take everything that you do as a software org and automate as much of that as possible and then whatever does need human.",
+      "start": 1163.0,
+      "duration": 13.0
+    },
+    {
+      "text": "To review to look at have the AI lift that up to human you going from a world where it's like default like human at the driving wheel and AI can take over to like the AI is the one driving the projects end to end doing the planning the coding the reviewing and testing.",
+      "start": 1176.0,
+      "duration": 15.0
+    },
+    {
+      "text": "So when it actually needs to pull the human in and when you make this shift that's that's absolutely crazy and it significantly increases the amount of work you can do as a software org.",
+      "start": 1191.0,
+      "duration": 10.0
+    },
+    {
+      "text": "So I've been telling people today who I've been like cognition as a company we're like 50 engineers right now.",
+      "start": 1201.0,
+      "duration": 5.0
+    },
+    {
+      "text": "But every engineer has like 10 devins that they're using to do everything they need to do.",
+      "start": 1206.0,
+      "duration": 4.0
+    },
+    {
+      "text": "And the role of the software engineer has to change when your code base becomes self driving and you have a self maintaining code base.",
+      "start": 1210.0,
+      "duration": 8.0
+    },
+    {
+      "text": "There's a lot of big companies in the world who have to make this change over the next three years and also a lot of what we're doing is going in and partnering with them to help them figure out how do you restructure the way you think about coding you think about project management to get to this point.",
+      "start": 1218.0,
+      "duration": 14.0
+    },
+    {
+      "text": "But there's a lot of really cool automations and setups you can do to actually get you to this frontier.",
+      "start": 1232.0,
+      "duration": 5.0
+    },
+    {
+      "text": "It's what we're hearing from all our customers and that's that's what we're building a product towards right now.",
+      "start": 1237.0,
+      "duration": 5.0
+    },
+    {
+      "text": "I mean, I definitely agree with this transition from like reactive intelligence to proactive intelligence.",
+      "start": 1242.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Yeah, where my brain went with this is actually more like back to the less I saw you part of it.",
+      "start": 1247.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Which is individual productivity gains from AI distributed widely.",
+      "start": 1253.0,
+      "duration": 8.0
+    },
+    {
+      "text": "Yeah does not equal organizational product.",
+      "start": 1261.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And so this is like almost exactly what Walden was just describing is like the nature of your role changes is like if you move 10x faster.",
+      "start": 1266.0,
+      "duration": 9.0
+    },
+    {
+      "text": "That means you can also move in the wrong direction.",
+      "start": 1275.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Yeah, faster make mistakes 10x more quickly or the blast radius is 10x larger.",
+      "start": 1278.0,
+      "duration": 5.0
+    },
+    {
+      "text": "So how do you actually move one layer of abstraction up in the decision making process right to like the engineering equivalent here would be like is this the right architectures the scale of this is secure etc.",
+      "start": 1283.0,
+      "duration": 9.0
+    },
+    {
+      "text": "I think we're going to see that brought it into more general knowledge work as well.",
+      "start": 1292.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And then I think the part that I'm really excited for harbiter playing this is collaboration right like what is the interface for that even look like.",
+      "start": 1297.0,
+      "duration": 6.0
+    },
+    {
+      "text": "Yeah right if you want to enable lawyers to collaborate within their firm you want to enable lawyers to collaborate with their clients outside of their firm.",
+      "start": 1303.0,
+      "duration": 8.0
+    },
+    {
+      "text": "And then you want humans to be able to collaborate with agents kind of all in the same workspace.",
+      "start": 1311.0,
+      "duration": 6.0
+    },
+    {
+      "text": "I think it's a really interesting problem from all aspects product AI infrastructure.",
+      "start": 1317.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And I think it's going to be a big part of the rest of our year and going into next year.",
+      "start": 1322.0,
+      "duration": 5.0
+    },
+    {
+      "text": "And knowing that like I know that you're planning three months ahead how are you thinking about that for Harvey and just like the personal productivity versus organizational productivity stands out to me.",
+      "start": 1327.0,
+      "duration": 9.0
+    },
+    {
+      "text": "Yeah so this actually is where I know the tendency especially on Twitter is just to like lean into the bleeding at like the frontier of model intelligence and try to pull it push it.",
+      "start": 1336.0,
+      "duration": 10.0
+    },
+    {
+      "text": "This is actually where we're taking a step back and focusing on infrastructure first so to give you an example.",
+      "start": 1346.0,
+      "duration": 5.0
+    },
+    {
+      "text": "If you have agents running around in these workspaces there are certain kind of like data constraints that law firms have this is extremely sensitive data right client data.",
+      "start": 1351.0,
+      "duration": 9.0
+    },
+    {
+      "text": "One thing we run into pretty frequently is what's called like ethical walls right so imagine like Walden and I are associates at the same law firm.",
+      "start": 1360.0,
+      "duration": 8.0
+    },
+    {
+      "text": "You'd be representing Pepsi as a client I could be representing Coca-Cola.",
+      "start": 1368.0,
+      "duration": 5.0
+    },
+    {
+      "text": "We then get staffed on the same project. How do you make sure there's no data contamination right of this very sensitive kind of client information.",
+      "start": 1373.0,
+      "duration": 7.0
+    },
+    {
+      "text": "That's maybe not something that you want to immediately offload onto an agent to manage right you want like hard data boundaries there same thing with jumping between public and private data sources.",
+      "start": 1380.0,
+      "duration": 11.0
+    },
+    {
+      "text": "So that's the immediate emphasis and then I think you back out from there into really interesting AI concepts like memory.",
+      "start": 1391.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Incredible. Do you have any thoughts on the future like bets that are going to happen on the next.",
+      "start": 1398.0,
+      "duration": 4.0
+    },
+    {
+      "text": "I mean from what Nico was saying yeah I think there's like two two sort of bets slash things should boundary should be looking out that are super top of mind for for me and it echoes some of what's been said.",
+      "start": 1402.0,
+      "duration": 11.0
+    },
+    {
+      "text": "Well the first one is it's a little bit different which is I think this year we really want to I mean we've always sort of taste is the new buzzword and Silicon Valley and guess what a gamma we've been agonizing over taste for years.",
+      "start": 1413.0,
+      "duration": 14.0
+    },
+    {
+      "text": "And so we're going to continue down that route we're really thinking about how to increase the visual range of what you can do in terms of design in gamma.",
+      "start": 1427.0,
+      "duration": 8.0
+    },
+    {
+      "text": "We've always been doing it we're going to double down on it a lot more and that's going to be something that's like super sort of critical for us in the next few months.",
+      "start": 1435.0,
+      "duration": 8.0
+    },
+    {
+      "text": "But also the thing that I both Nico mentioned and I mentioned earlier which is we are increasingly in a world where agents are everywhere and they're helping us and they're mediating our world.",
+      "start": 1443.0,
+      "duration": 12.0
+    },
+    {
+      "text": "And we're thinking about this very deeply like what does gamma look like in a world where communication is agent mediated where agents are supposed to be able to use your product just as humans.",
+      "start": 1455.0,
+      "duration": 9.0
+    },
+    {
+      "text": "How do you make your product delightful and useful both for humans and agents and human agent collaboration.",
+      "start": 1464.0,
+      "duration": 6.0
+    },
+    {
+      "text": "So that's going to be something really again that we're spending a lot of time on this year and a big area for a focus and I think it's something that I haven't at least seen enough people think about is what is your product look like does your product exist in a world in its current form in a world where it's all agent mediated.",
+      "start": 1470.0,
+      "duration": 17.0
+    },
+    {
+      "text": "I think that's something that everybody is thinking about.",
+      "start": 1487.0,
+      "duration": 2.0
+    },
+    {
+      "text": "A lot to chew on. Okay, I'm looking at the time when we are going to move to our lightning round. He's excited. Okay, one thing that A high has solved in your personal life that's been a massive unlock go by words.",
+      "start": 1489.0,
+      "duration": 14.0
+    },
+    {
+      "text": "I mean you guys popcorn.",
+      "start": 1503.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1505.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1507.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1509.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1511.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1513.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1515.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1517.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1519.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1521.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1523.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1524.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1525.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1526.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1527.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1528.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1529.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1530.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1531.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1532.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I'm not getting any of that.",
+      "start": 1533.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Now, one thing I",
+      "start": 1534.0,
+      "duration": 14.200000000000045
+    },
+    {
+      "text": "now, like I think is not drinking something.",
+      "start": 1548.2,
+      "duration": 3.7999999999999545
+    },
+    {
+      "text": "Kick that's tonight.",
+      "start": 1552.0,
+      "duration": 7.0
+    },
+    {
+      "text": "Yeah, er,dan, you need me to drink this,",
+      "start": 1559.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Yes, but I think I need you guys to drink this.",
+      "start": 1561.0,
+      "duration": 1.0
+    },
+    {
+      "text": "So, I think there will start to be AI tool consolidation in the next 12 months.",
+      "start": 1562.0,
+      "duration": 7.0
+    },
+    {
+      "text": "I think there will be a greater demand for software engineering jobs in a year than there are today.",
+      "start": 1569.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Even if they're not call software engineering jobs, I'm going to have a technical role.",
+      "start": 1574.0,
+      "duration": 2.0
+    },
+    {
+      "text": "But I think that might be a hot take until I can value today, but I do believe it.",
+      "start": 1576.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Love it.",
+      "start": 1579.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I actually don't think that's that hot of a take.",
+      "start": 1580.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I think Javon's paradox is real across all of knowledge work, and we're going to see that this year.",
+      "start": 1582.0,
+      "duration": 4.0
+    },
+    {
+      "text": "I'm going to piggyback on Walden's point earlier.",
+      "start": 1586.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I think proactive intelligence and specifically ambient intelligence, where the agents are just doing things on your behalf without you even knowing is going to be a big scene, especially consumer products.",
+      "start": 1588.0,
+      "duration": 10.0
+    },
+    {
+      "text": "Feels right.",
+      "start": 1598.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Okay, more compute or better e-vails.",
+      "start": 1599.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Better e-vails.",
+      "start": 1601.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Yeah, one on both.",
+      "start": 1603.0,
+      "duration": 2.0
+    },
+    {
+      "text": "But better e-vails in the short time.",
+      "start": 1605.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Okay, I'll be the better lesson person here than say more compute.",
+      "start": 1607.0,
+      "duration": 4.0
+    },
+    {
+      "text": "More compute will help you build better e-vails.",
+      "start": 1611.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Love it.",
+      "start": 1613.0,
+      "duration": 1.0
+    },
+    {
+      "text": "One generalist agent or many specialists.",
+      "start": 1614.0,
+      "duration": 6.0
+    },
+    {
+      "text": "I'm going to say false dichotomy.",
+      "start": 1620.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1622.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you, fish.",
+      "start": 1623.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Specialized agent is just a very nice generalized agent with the right skills and tools.",
+      "start": 1624.0,
+      "duration": 5.0
+    },
+    {
+      "text": "Okay, it looks like that answer.",
+      "start": 1629.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Part of your sentence down the line.",
+      "start": 1631.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Yeah.",
+      "start": 1632.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Okay, last one.",
+      "start": 1633.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Founders in this room.",
+      "start": 1634.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Parting advice in five or less words.",
+      "start": 1635.0,
+      "duration": 3.0
+    },
+    {
+      "text": "Let's go this way this time.",
+      "start": 1638.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I think ship it before it's ready.",
+      "start": 1640.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Okay.",
+      "start": 1642.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Prioritize hiring great people.",
+      "start": 1643.0,
+      "duration": 2.0
+    },
+    {
+      "text": "Love it.",
+      "start": 1645.0,
+      "duration": 1.0
+    },
+    {
+      "text": "That's a good one.",
+      "start": 1646.0,
+      "duration": 1.0
+    },
+    {
+      "text": "I would say seek uncomfortability.",
+      "start": 1647.0,
+      "duration": 2.0
+    },
+    {
+      "text": "I love it.",
+      "start": 1649.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Well, thank you all for being here.",
+      "start": 1650.0,
+      "duration": 1.0
+    },
+    {
+      "text": "We're so grateful.",
+      "start": 1651.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you guys for joining us.",
+      "start": 1652.0,
+      "duration": 2.0
+    },
+    {
+      "text": "We're grateful.",
+      "start": 1654.0,
+      "duration": 1.0
+    },
+    {
+      "text": "You're well.",
+      "start": 1655.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1656.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1657.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1658.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1659.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1660.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1661.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1662.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1663.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1664.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1665.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1666.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1667.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1668.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1669.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1670.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1671.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1672.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1673.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1674.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1675.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1676.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1677.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1678.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1679.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1680.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1681.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1682.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1683.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1684.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1685.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1686.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1687.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1688.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1689.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1690.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1691.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1692.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1693.0,
+      "duration": 1.0
+    },
+    {
+      "text": "Thank you.",
+      "start": 1694.0,
+      "duration": 1.0
+    }
+  ]
+}
