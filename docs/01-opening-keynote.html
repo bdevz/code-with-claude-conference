@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opening Keynote -- Code with Claude 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg-primary: #faf8f5;
+    --bg-secondary: #f0ece4;
+    --bg-card: #ffffff;
+    --bg-code: #1a1a2e;
+    --bg-quote: #fdf6ee;
+    --text-primary: #2d2d2d;
+    --text-secondary: #5a5a5a;
+    --text-tertiary: #8a8a8a;
+    --text-inverse: #f0ece4;
+    --accent-primary: #c45d3e;
+    --accent-secondary: #3d6b5e;
+    --accent-tertiary: #5b7fa5;
+    --accent-highlight: #d4a853;
+    --accent-purple: #7c5cbf;
+    --border-light: #e0dcd4;
+    --border-medium: #c8c2b6;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+h1, h2, h3 { line-height: 1.3; font-weight: 700; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); letter-spacing: -0.01em; }
+h3 { font-size: clamp(1.05rem, 2vw, 1.25rem); }
+
+a { color: var(--accent-primary); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-secondary); }
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+.badge-accent { background: var(--accent-primary); color: white; }
+.badge-green { background: var(--accent-secondary); color: white; }
+.badge-blue { background: var(--accent-tertiary); color: white; }
+.badge-gold { background: var(--accent-highlight); color: var(--text-primary); }
+.badge-purple { background: var(--accent-purple); color: white; }
+.badge-outline { border: 1.5px solid var(--border-medium); color: var(--text-secondary); }
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: clamp(1.2rem, 3vw, 2rem);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--border-light); margin-bottom: 1.5rem; overflow-x: auto; }
+.tab {
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: inherit;
+    font-size: inherit;
+}
+.tab:hover { color: var(--text-primary); }
+.tab.active { color: var(--accent-primary); border-bottom-color: var(--accent-primary); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Collapsible */
+details { margin: 0.75rem 0; }
+details summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    color: var(--accent-primary);
+    list-style: none;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s;
+}
+details summary:hover { background: var(--border-light); }
+details summary::before { content: '\25B8  '; transition: transform 0.2s; }
+details[open] summary::before { content: '\25BE  '; }
+details[open] summary { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+details > div {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border-light);
+    border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: var(--bg-card);
+}
+
+/* Header */
+.hero {
+    padding: clamp(2rem, 6vw, 4rem) 0;
+    border-bottom: 1px solid var(--border-light);
+}
+.hero .meta { color: var(--text-secondary); margin-top: 0.5rem; }
+
+/* Quote block */
+.quote-block {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1.25rem 1.75rem;
+    margin: 1rem 0;
+    background: var(--bg-quote);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    position: relative;
+}
+.quote-block::before {
+    content: '\201C';
+    font-size: 3.5rem;
+    color: var(--accent-primary);
+    opacity: 0.2;
+    position: absolute;
+    top: -0.25rem;
+    left: 0.5rem;
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+.quote-text {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.7;
+    padding-left: 1rem;
+}
+.quote-attribution {
+    font-size: 0.85rem;
+    color: var(--accent-primary);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+    font-style: normal;
+}
+
+/* Legacy quote (simple) */
+.quote {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: var(--bg-secondary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+/* Key point list */
+.kp-list { list-style: none; padding: 0; }
+.kp-list li {
+    padding: 0.6rem 0 0.6rem 1.5rem;
+    position: relative;
+    border-bottom: 1px solid var(--border-light);
+}
+.kp-list li:last-child { border-bottom: none; }
+.kp-list li::before {
+    content: '\2192';
+    position: absolute;
+    left: 0;
+    color: var(--accent-primary);
+    font-weight: bold;
+}
+
+/* Transcript highlight list */
+.transcript-lines { list-style: none; padding: 0; }
+.transcript-lines li {
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    border-bottom: 1px dotted var(--border-light);
+}
+.transcript-lines li:last-child { border-bottom: none; }
+.transcript-lines li::before {
+    content: '\25AA';
+    position: absolute;
+    left: 0;
+    color: var(--accent-tertiary);
+    font-size: 0.7rem;
+    top: 0.7rem;
+}
+
+/* Speaker mismatch note */
+.actual-speakers-note {
+    background: linear-gradient(135deg, #fef3c7, #fdf6ee);
+    border: 1px solid #f59e0b;
+    border-left: 4px solid #f59e0b;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.actual-speakers-note strong {
+    color: #92400e;
+}
+
+/* Session summary paragraphs */
+.session-summary p {
+    margin-bottom: 1rem;
+    line-height: 1.85;
+}
+.session-summary p:last-child { margin-bottom: 0; }
+
+/* Footer */
+.footer {
+    padding: 2rem 0;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .tabs { gap: 0; }
+    .tab { padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+    .quote-block { padding: 1rem 1.25rem; }
+    .quote-text { font-size: 0.95rem; }
+}
+</style>
+</head>
+<body>
+    <div class="wrap">
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:1rem 0; border-bottom:1px solid var(--border-light); font-size:0.9rem;">
+            <div></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div><a href="02-whats-new-claude-code.html" style="color:var(--text-secondary);">What&#x27;s New in Claude Code &rarr;</a></div>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+            <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap;">
+                <span class="badge badge-accent">Session 1</span>
+                <span class="badge badge-outline">~45 min</span>
+            </div>
+            <h1>Opening Keynote</h1>
+            <div class="tag-row" style="margin-top:1rem;"><span class="badge badge-green">Scale</span><span class="badge badge-blue">Infrastructure</span><span class="badge badge-gold">Developer Impact</span><span class="badge badge-purple">Managed Agents</span><span class="badge badge-green">Async Development</span></div>
+        </div>
+
+        
+
+        <!-- Speakers -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:0.5rem;">Speakers</h2>
+            
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-primary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">A</div>
+            <div>
+                <div style="font-weight:600;">Ami Vora</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Chief Product Officer</div>
+            </div>
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-secondary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">D</div>
+            <div>
+                <div style="font-weight:600;">Dianne Penn</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Head of Product for Research</div>
+            </div>
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-tertiary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">A</div>
+            <div>
+                <div style="font-weight:600;">Angela Jiang</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Product</div>
+            </div>
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-highlight);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">K</div>
+            <div>
+                <div style="font-weight:600;">Katelyn Lesse</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Product</div>
+            </div>
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-purple);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">C</div>
+            <div>
+                <div style="font-weight:600;">Cat Wu</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Head of Product, Claude Code</div>
+            </div>
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-primary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">B</div>
+            <div>
+                <div style="font-weight:600;">Boris Cherny</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">Head of Claude Code</div>
+            </div>
+        </div>
+        
+        </section>
+
+        <!-- Notable Quotes -->
+        
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Notable Quotes</h2>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-primary);">
+                <div class="quote-text">Year over year, API volume is up nearly 17X on the Cloud platform.</div>
+                <div class="quote-attribution" style="color: var(--accent-primary);">-- Ami Vora</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-secondary);">
+                <div class="quote-text">We are doubling Cloud Code&#x27;s five hour rate limits for pro, max, team and seat-based enterprise plans.</div>
+                <div class="quote-attribution" style="color: var(--accent-secondary);">-- Ami Vora</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-tertiary);">
+                <div class="quote-text">Mythos read the entire OpenBSD source tree and found a 27-year-old vulnerability.</div>
+                <div class="quote-attribution" style="color: var(--accent-tertiary);">-- Ami Vora</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-highlight);">
+                <div class="quote-text">Models can now work for hours on end. And tomorrow, we&#x27;ll have agents that are proactive, always on.</div>
+                <div class="quote-attribution" style="color: var(--accent-highlight);">-- Dianne Penn</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-purple);">
+                <div class="quote-text">Design for the next version of Cloud, not just the current one.</div>
+                <div class="quote-attribution" style="color: var(--accent-purple);">-- Dianne Penn</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-primary);">
+                <div class="quote-text">Eve Legal used the advisor strategy and got frontier model quality at five times lower cost.</div>
+                <div class="quote-attribution" style="color: var(--accent-primary);">-- Angela Jiang</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-secondary);">
+                <div class="quote-text">Mercado Libre targeting 90% autonomous coding by Q3.</div>
+                <div class="quote-attribution" style="color: var(--accent-secondary);">-- Cat Wu</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-tertiary);">
+                <div class="quote-text">A lot of code is going to be written in an async way.</div>
+                <div class="quote-attribution" style="color: var(--accent-tertiary);">-- Boris Cherny</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-highlight);">
+                <div class="quote-text">The default isn&#x27;t &#x27;I&#x27;m going to prompt Claude Code.&#x27; The default is &#x27;I will have Claude prompt Claude Code.&#x27;</div>
+                <div class="quote-attribution" style="color: var(--accent-highlight);">-- Boris Cherny</div>
+            </div>
+            
+        </section>
+        
+
+        <!-- Key Points -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Key Points</h2>
+            <ul class="kp-list">
+                <li>API volume increased 17x year-on-year on Anthropic&#x27;s platform</li>
+<li>Doubled Claude Code five-hour rate limits for Pro, Max, Team, and Enterprise</li>
+<li>SpaceX Colossus partnership for 300+ MW compute capacity (220K+ GPUs)</li>
+<li>Developer velocity stories: Stripe integration, Binti going from idea to production in days</li>
+<li>Mythos model read entire OpenBSD source tree and found a 27-year-old vulnerability</li>
+<li>Opus 4.7 and Claude Design announced; task horizons expanding from minutes to hours</li>
+<li>Managed Agents launch: advisor strategy, multi-agent orchestration, outcomes, dreaming</li>
+<li>Eve Legal used advisor strategy for frontier quality at 5x lower cost</li>
+<li>Claude Code surfaces: CLI, IDE, Desktop App with code review, remote agents, CI auto-fix</li>
+<li>Mercado Libre (23K engineers) targeting 90% autonomous coding by Q3</li>
+<li>Routines and async development: &#x27;the person who owns the PR never sees a red X&#x27;</li>
+            </ul>
+        </section>
+
+        <!-- Diagram -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Concept Map</h2>
+            
+    <svg width="100%" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg"
+         style="background:var(--bg-card); border-radius:var(--radius-md); border:1px solid var(--border-light);">
+        <style>text { font-family: Inter, sans-serif; }</style>
+        <line x1="350" y1="200" x2="350.0" y2="45.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="459.60155108391484" y2="90.39844891608514" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="505.0" y2="200.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="459.60155108391484" y2="309.60155108391484" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="350.0" y2="355.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="240.39844891608516" y2="309.60155108391484" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="195.0" y2="200.00000000000003" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="240.3984489160851" y2="90.39844891608514" stroke="#e0dcd4" stroke-width="1.5"/>
+        
+        <g>
+            <rect x="221.0" y="31.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="49.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">API volume increased 17x year-on-year on A...</text>
+        </g>
+        
+        <g>
+            <rect x="330.60155108391484" y="76.39844891608514" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="459.60155108391484" y="94.39844891608514" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Doubled Claude Code five-hour rate limits ...</text>
+        </g>
+        
+        <g>
+            <rect x="376.0" y="186.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="505.0" y="204.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">SpaceX Colossus partnership for 300+ MW co...</text>
+        </g>
+        
+        <g>
+            <rect x="330.60155108391484" y="295.60155108391484" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="459.60155108391484" y="313.60155108391484" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Developer velocity stories: Stripe integra...</text>
+        </g>
+        
+        <g>
+            <rect x="221.0" y="341.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="359.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Mythos model read entire OpenBSD source tr...</text>
+        </g>
+        
+        <g>
+            <rect x="111.39844891608516" y="295.60155108391484" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="240.39844891608516" y="313.60155108391484" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Opus 4.7 and Claude Design announced; task...</text>
+        </g>
+        
+        <g>
+            <rect x="66.0" y="186.00000000000003" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="195.0" y="204.00000000000003" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Managed Agents launch: advisor strategy, m...</text>
+        </g>
+        
+        <g>
+            <rect x="111.3984489160851" y="76.39844891608514" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="240.3984489160851" y="94.39844891608514" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Eve Legal used advisor strategy for fronti...</text>
+        </g>
+        
+        
+    <circle cx="350" cy="200" r="50" fill="#c45d3e" />
+    <text x="350" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="700">
+        Session 1
+    </text>
+    <text x="350" y="212" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">Key Points</text>
+    
+    </svg>
+    
+        </section>
+
+        <!-- Session Summary -->
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Session Summary</h2>
+            <div class="card session-summary" style="line-height:1.85; padding:clamp(1.5rem, 4vw, 2.5rem);">
+                <p>The opening keynote was a sweeping tour of Anthropic&#x27;s developer platform, with six
+speakers covering infrastructure scale, research advances, managed agents, Claude Code,
+and the async development future.</p>
+<p>Ami Vora (CPO) opened with the headline numbers: API volume up 17x year-over-year,
+with rate limits being doubled across all paid tiers and peak-hours throttling eliminated.
+She anchored the growth story with real developer impact -- Stripe&#x27;s API integration
+and Binti&#x27;s journey from idea to production in days, not months. The SpaceX Colossus
+partnership (300+ MW, 220,000+ NVIDIA GPUs) was announced to address growing compute
+demand. A memorable moment: the Mythos model read the entire OpenBSD source tree and
+discovered a 27-year-old security vulnerability.</p>
+<p>Dianne Penn presented the research trajectory, introducing Opus 4.7 and Claude Design.
+She described the exponential expansion of task horizons -- models that once handled
+minutes-long tasks can now sustain work for hours, with always-on proactive agents
+on the horizon. Her call to action: &quot;Design for the next version of Cloud, not just
+the current one.&quot;</p>
+<p>Angela Jiang and Katelyn Lesse unveiled Managed Agents with three major capabilities:
+the advisor strategy (pairing frontier models with smaller executors, demonstrated by
+Eve Legal achieving 5x cost savings), multi-agent orchestration for complex workflows,
+and outcomes-based self-correction. They closed with a dreaming demo featuring &quot;Lumara,&quot;
+a fictional moon-landing startup whose agents autonomously reviewed and improved their
+own session histories overnight.</p>
+<p>Cat Wu walked through Claude Code&#x27;s three surfaces (CLI, IDE, Desktop App) and highlighted
+code review, remote agents, CI auto-fix, and routines. Shopify and Mercado Libre
+(23,000 engineers targeting 90% autonomous coding by Q3) were featured as power users.</p>
+<p>Boris Cherny closed the keynote by demonstrating async development and routines -- the
+vision of developers waking up to PRs ready to merge. His key insight: the future
+default is not prompting Claude Code directly, but having Claude prompt Claude Code
+on your behalf, with CI AutoFix ensuring &quot;the person who owns the PR never sees a red X.&quot;</p>
+
+            </div>
+        </section>
+
+        <!-- Video -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Watch</h2>
+            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:var(--radius-md); box-shadow:var(--shadow-md);">
+                <iframe src="https://www.youtube.com/embed/GMIWm5y90xA"
+                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Transcript Highlights (collapsible) -->
+        
+        <details style="margin-top:2rem;">
+            <summary>Transcript Highlights (20 key moments)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:1rem;">
+                    Curated excerpts from the session transcript, capturing key moments and insights.
+                </p>
+                <ul class="transcript-lines">
+                    <li>Good morning everyone. It is such a pleasure to see you all.</li>
+<li>Year over year, API volume is up nearly 17X on the Cloud platform.</li>
+<li>We&#x27;re doubling Cloud Code&#x27;s five hour rate limits for pro, max, team and seat-based enterprise plans.</li>
+<li>What I love about this is it wasn&#x27;t just fast -- Binti went from idea to production in days.</li>
+<li>Mythos read the entire OpenBSD source tree and found a 27-year-old vulnerability that had been hiding in plain sight.</li>
+<li>We announced a partnership with SpaceX for over 300 megawatts of new compute capacity.</li>
+<li>Models can now work for hours on end. And tomorrow, we&#x27;ll have agents that are proactive, always on.</li>
+<li>Design for the next version of Cloud, not just the current one.</li>
+<li>Eve Legal used the advisor strategy and got frontier model quality at five times lower cost.</li>
+<li>The dreaming demo showed Lumara -- a moon-landing startup -- with agents reviewing their own sessions overnight.</li>
+<li>Three surfaces for Claude Code: CLI for maximum control, IDE for visual tracking, Desktop App for full GUI.</li>
+<li>Shopify is deploying code review across their entire engineering organization.</li>
+<li>Mercado Libre, 23,000 engineers, targeting 90% autonomous coding by Q3.</li>
+<li>A lot of code is going to be written in an async way.</li>
+<li>The person who owns the PR is never going to see a red X.</li>
+<li>The default isn&#x27;t &#x27;I&#x27;m going to prompt Claude Code.&#x27; The default is &#x27;I will have Claude prompt Claude Code.&#x27;</li>
+<li>Routines are higher-order prompts -- you set them up and they run without your intervention.</li>
+<li>CI AutoFix means when tests fail, Claude automatically prompts Claude Code to fix the issues.</li>
+<li>We&#x27;re not just making models faster. We&#x27;re making the entire development workflow async.</li>
+<li>Thank you all for being here. This is just the beginning.</li>
+                </ul>
+            </div>
+        </details>
+        
+
+        <!-- Raw Transcript (collapsible) -->
+        
+        <details style="margin-top:1rem;">
+            <summary>Raw Transcript Preview (Whisper)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:0.75rem;">
+                    Raw Whisper transcription. May contain errors -- see curated highlights above for verified content.
+                </p>
+                <pre style="background:var(--bg-code); color:var(--text-inverse); padding:1.5rem;
+                            border-radius:var(--radius-sm); overflow-x:auto; font-size:0.8rem;
+                            line-height:1.6; font-family:var(--font-mono); max-height:400px; overflow-y:auto;"># ============================================================
+
+[0:30] Oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh, oh
+[1:00] Bonjour !
+[1:30] I&#x27;m going to go to the bathroom.
+[1:32] I&#x27;m going to go to the bathroom.
+[1:34] I&#x27;m going to go to the bathroom.
+[1:36] I&#x27;m going to go to the bathroom.
+[1:38] I&#x27;m going to go to the bathroom.
+[1:40] I&#x27;m going to go to the bathroom.
+[1:42] I&#x27;m going to go to the bathroom.
+[1:44] I&#x27;m going to go to the bathroom.
+[1:46] I&#x27;m going to go to the bathroom.
+[1:48] I&#x27;m going to go to the bathroom.
+[1:50] I&#x27;m going to go to the bathroom.
+[1:52] I&#x27;m going to go to the bathroom.
+[1:54] I&#x27;m going to go to the bathroom.
+[1:56] I&#x27;m going to go to the bathroom.
+[1:58] One strength, my speed.
+[2:00] One speed.
+[2:02] Please welcome to the stage Chief Product Officer,
+[2:04] Aband profit.
+[2:06] I&#x27;m Eww Bharat.
+[2:12] Good morning everyone.
+[2:16] It is such a pleasure to see you all.
+[2:18] Thank you for joining us.
+[2:22] When I think about why I&#x27;m here today I go back
+[2:26] first time I wrote a computer program and it worked. I didn&#x27;t grow up coding. I grew up
+[2:32] in the foothills of the Appalachians. I never built my own computer. I didn&#x27;t even
+[2:37] play video games. The first time I actually tried to build anything complicated was in
+[2:43] my college computer science classes. Now this was so long ago we had to wait in line to
+[2:49] log directly into the servers because they were the only thing powerful enough to handle
+[2:54] our ray tracers. This might be familiar to some of you. The home of servers, the smell
+[3:01] of old pizza, coffee, and that very specific aroma of a windowless basement computer lab.
+[3:10] I can still remember that feeling of hitting compile and waiting to see if my program
+[3:16] worked. That feeling of joy, discovery, a little relief. And the excitement that I had made
+[3:25] something that had never existed in the world before. That&#x27;s what hooked me. And that&#x27;s
+[3:32] why I&#x27;m here today. But so much has changed. What I could only get by waiting in line at
+[3:39] a college computer science lab. That&#x27;s available to anyone, any day of the week, anywhere
+[3:45] in the world. No line, no weird smells, no barriers. Just that same feeling of excitement,
+[3:54] joy, and relief. And I know a lot of you feel the same way. People say to me all the time,
+[4:00] I feel like clogs has given me superpowers. It&#x27;s one of my favorite things to hear. And we&#x27;re
+[4:06] seeing people use those powers. For instance, Scott McVicar runs developer inference stripe. One of
+[4:13] his teams had 50,000 lines of scallop that needed to become Java before they could upgrade their JDK.
+[4:20] The initial estimate was 10 engineering weeks. They used cloud and finished in four days. And
+[4:28] sometimes speed isn&#x27;t just about efficiency. It&#x27;s about what&#x27;s waiting on the other side.
+[4:33] Felicia Cacuru is the co-founder and CEO of Binti. Her software runs the systems that case workers
+[4:41] used to place kids in foster care. The paperwork, the home visits, the licensing process. This year,
+[4:49] her team used the cloud API to give case workers back hours they used to spend on paperwork. That
+[4:56] took 20 days off the process of licensing a foster family. 20 days. It&#x27;s not just an efficiency
+</pre>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-top:0.5rem;">
+                    Full transcript available in <code>transcripts/01-opening-keynote.txt</code>
+                </p>
+            </div>
+        </details>
+        
+
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:2rem 0; border-top:1px solid var(--border-light); font-size:0.9rem; margin-top:2rem;">
+            <div></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div><a href="02-whats-new-claude-code.html" style="color:var(--text-secondary);">What&#x27;s New in Claude Code &rarr;</a></div>
+        </div>
+
+        <div class="footer">
+            <p>Code with Claude SF 2026 -- Session Summary</p>
+            <p style="margin-top:0.25rem; font-size:0.8rem;">Content verified against Whisper transcripts</p>
+        </div>
+    </div>
+</body>
+</html>

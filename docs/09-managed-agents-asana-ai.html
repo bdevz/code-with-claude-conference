@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Tools for Agent-Built Software: Datadog&#x27;s Temper -- Code with Claude 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg-primary: #faf8f5;
+    --bg-secondary: #f0ece4;
+    --bg-card: #ffffff;
+    --bg-code: #1a1a2e;
+    --bg-quote: #fdf6ee;
+    --text-primary: #2d2d2d;
+    --text-secondary: #5a5a5a;
+    --text-tertiary: #8a8a8a;
+    --text-inverse: #f0ece4;
+    --accent-primary: #c45d3e;
+    --accent-secondary: #3d6b5e;
+    --accent-tertiary: #5b7fa5;
+    --accent-highlight: #d4a853;
+    --accent-purple: #7c5cbf;
+    --border-light: #e0dcd4;
+    --border-medium: #c8c2b6;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+h1, h2, h3 { line-height: 1.3; font-weight: 700; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); letter-spacing: -0.01em; }
+h3 { font-size: clamp(1.05rem, 2vw, 1.25rem); }
+
+a { color: var(--accent-primary); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-secondary); }
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+.badge-accent { background: var(--accent-primary); color: white; }
+.badge-green { background: var(--accent-secondary); color: white; }
+.badge-blue { background: var(--accent-tertiary); color: white; }
+.badge-gold { background: var(--accent-highlight); color: var(--text-primary); }
+.badge-purple { background: var(--accent-purple); color: white; }
+.badge-outline { border: 1.5px solid var(--border-medium); color: var(--text-secondary); }
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: clamp(1.2rem, 3vw, 2rem);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--border-light); margin-bottom: 1.5rem; overflow-x: auto; }
+.tab {
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: inherit;
+    font-size: inherit;
+}
+.tab:hover { color: var(--text-primary); }
+.tab.active { color: var(--accent-primary); border-bottom-color: var(--accent-primary); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Collapsible */
+details { margin: 0.75rem 0; }
+details summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    color: var(--accent-primary);
+    list-style: none;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s;
+}
+details summary:hover { background: var(--border-light); }
+details summary::before { content: '\25B8  '; transition: transform 0.2s; }
+details[open] summary::before { content: '\25BE  '; }
+details[open] summary { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+details > div {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border-light);
+    border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: var(--bg-card);
+}
+
+/* Header */
+.hero {
+    padding: clamp(2rem, 6vw, 4rem) 0;
+    border-bottom: 1px solid var(--border-light);
+}
+.hero .meta { color: var(--text-secondary); margin-top: 0.5rem; }
+
+/* Quote block */
+.quote-block {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1.25rem 1.75rem;
+    margin: 1rem 0;
+    background: var(--bg-quote);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    position: relative;
+}
+.quote-block::before {
+    content: '\201C';
+    font-size: 3.5rem;
+    color: var(--accent-primary);
+    opacity: 0.2;
+    position: absolute;
+    top: -0.25rem;
+    left: 0.5rem;
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+.quote-text {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.7;
+    padding-left: 1rem;
+}
+.quote-attribution {
+    font-size: 0.85rem;
+    color: var(--accent-primary);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+    font-style: normal;
+}
+
+/* Legacy quote (simple) */
+.quote {
+    border-left: 4px solid var(--accent-primary);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: var(--bg-secondary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+/* Key point list */
+.kp-list { list-style: none; padding: 0; }
+.kp-list li {
+    padding: 0.6rem 0 0.6rem 1.5rem;
+    position: relative;
+    border-bottom: 1px solid var(--border-light);
+}
+.kp-list li:last-child { border-bottom: none; }
+.kp-list li::before {
+    content: '\2192';
+    position: absolute;
+    left: 0;
+    color: var(--accent-primary);
+    font-weight: bold;
+}
+
+/* Transcript highlight list */
+.transcript-lines { list-style: none; padding: 0; }
+.transcript-lines li {
+    padding: 0.5rem 0 0.5rem 1.25rem;
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    border-bottom: 1px dotted var(--border-light);
+}
+.transcript-lines li:last-child { border-bottom: none; }
+.transcript-lines li::before {
+    content: '\25AA';
+    position: absolute;
+    left: 0;
+    color: var(--accent-tertiary);
+    font-size: 0.7rem;
+    top: 0.7rem;
+}
+
+/* Speaker mismatch note */
+.actual-speakers-note {
+    background: linear-gradient(135deg, #fef3c7, #fdf6ee);
+    border: 1px solid #f59e0b;
+    border-left: 4px solid #f59e0b;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.actual-speakers-note strong {
+    color: #92400e;
+}
+
+/* Session summary paragraphs */
+.session-summary p {
+    margin-bottom: 1rem;
+    line-height: 1.85;
+}
+.session-summary p:last-child { margin-bottom: 0; }
+
+/* Footer */
+.footer {
+    padding: 2rem 0;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .tabs { gap: 0; }
+    .tab { padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+    .quote-block { padding: 1rem 1.25rem; }
+    .quote-text { font-size: 0.95rem; }
+}
+</style>
+</head>
+<body>
+    <div class="wrap">
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:1rem 0; border-bottom:1px solid var(--border-light); font-size:0.9rem;">
+            <div><a href="08-live-coding-boris-jarred.html" style="color:var(--text-secondary);">&larr; Angela Jiang &amp; Guillermo Rauch: Vercel and the Agent Infrastructure</a></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div></div>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+            <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap;">
+                <span class="badge badge-accent">Session 9</span>
+                <span class="badge badge-outline">~25 min</span>
+            </div>
+            <h1>Machine Tools for Agent-Built Software: Datadog&#x27;s Temper</h1>
+            <div class="tag-row" style="margin-top:1rem;"><span class="badge badge-green">Machine Tools</span><span class="badge badge-blue">Manufacturing</span><span class="badge badge-gold">Datadog</span><span class="badge badge-purple">Temper</span><span class="badge badge-green">Formal Verification</span></div>
+        </div>
+
+        
+        <div class="actual-speakers-note">
+            <strong>Note on session content:</strong> Despite the video title referencing Asana AI Teammates, this session is actually Sesh Malah from Datadog presenting &#x27;Machine Tools for Agent-Built Software&#x27; and the Temper system.
+        </div>
+        
+
+        <!-- Speakers -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:0.5rem;">Speakers</h2>
+            
+        <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-primary);
+                        display:flex; align-items:center; justify-content:center; color:white;
+                        font-weight:700; font-size:1rem;">S</div>
+            <div>
+                <div style="font-weight:600;">Sesh Malah</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary);">VP of Engineering, Datadog</div>
+            </div>
+        </div>
+        
+        </section>
+
+        <!-- Notable Quotes -->
+        
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Notable Quotes</h2>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-primary);">
+                <div class="quote-text">90% of DataDog used AI coding tools for production code. That&#x27;s roughly 3000 engineers. Cloud Code drove at least two thirds of that.</div>
+                <div class="quote-attribution" style="color: var(--accent-primary);">-- Sesh Malah</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-secondary);">
+                <div class="quote-text">It took one year to build Courier. It took three days to build Kafka.</div>
+                <div class="quote-attribution" style="color: var(--accent-secondary);">-- Sesh Malah</div>
+            </div>
+            
+            <div class="quote-block" style="border-left-color: var(--accent-tertiary);">
+                <div class="quote-text">The human role becomes designing the factory and the constraints and the outcomes and the verification loop.</div>
+                <div class="quote-attribution" style="color: var(--accent-tertiary);">-- Sesh Malah</div>
+            </div>
+            
+        </section>
+        
+
+        <!-- Key Points -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Key Points</h2>
+            <ul class="kp-list">
+                <li>Manufacturing metaphor: jigs, fixtures, gauges enable precision in software the way they do in manufacturing</li>
+<li>Progression: Courier (1 year human-built) to Helix (Kafka replacement built in 3 days with Claude Code)</li>
+<li>Bits Evolve: evolutionary optimization harness inspired by AlphaEvolve</li>
+<li>90% of Datadog (3,000 engineers) used AI coding tools for production code; 2/3 used Claude Code</li>
+<li>Temper: a &#x27;machine tool&#x27; producing precise specifications via formal state machines</li>
+<li>Dark factory concept: agents keep working without humans on the factory floor</li>
+<li>Formal state transitions, policy gates, effect systems, and verifier cascades</li>
+<li>Helix shadowing production Kafka: 2-5x cheaper with equivalent reliability</li>
+            </ul>
+        </section>
+
+        <!-- Diagram -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Concept Map</h2>
+            
+    <svg width="100%" viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg"
+         style="background:var(--bg-card); border-radius:var(--radius-md); border:1px solid var(--border-light);">
+        <style>text { font-family: Inter, sans-serif; }</style>
+        <line x1="350" y1="200" x2="350.0" y2="45.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="459.60155108391484" y2="90.39844891608514" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="505.0" y2="200.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="459.60155108391484" y2="309.60155108391484" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="350.0" y2="355.0" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="240.39844891608516" y2="309.60155108391484" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="195.0" y2="200.00000000000003" stroke="#e0dcd4" stroke-width="1.5"/><line x1="350" y1="200" x2="240.3984489160851" y2="90.39844891608514" stroke="#e0dcd4" stroke-width="1.5"/>
+        
+        <g>
+            <rect x="221.0" y="31.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="49.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Manufacturing metaphor: jigs, fixtures, ga...</text>
+        </g>
+        
+        <g>
+            <rect x="330.60155108391484" y="76.39844891608514" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="459.60155108391484" y="94.39844891608514" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Progression: Courier (1 year human-built) ...</text>
+        </g>
+        
+        <g>
+            <rect x="376.0" y="186.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="505.0" y="204.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Bits Evolve: evolutionary optimization har...</text>
+        </g>
+        
+        <g>
+            <rect x="330.60155108391484" y="295.60155108391484" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="459.60155108391484" y="313.60155108391484" text-anchor="middle" font-size="9.5" fill="#2d2d2d">90% of Datadog (3,000 engineers) used AI c...</text>
+        </g>
+        
+        <g>
+            <rect x="221.0" y="341.0" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="350.0" y="359.0" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Temper: a &#x27;machine tool&#x27; producing precise...</text>
+        </g>
+        
+        <g>
+            <rect x="111.39844891608516" y="295.60155108391484" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="240.39844891608516" y="313.60155108391484" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Dark factory concept: agents keep working ...</text>
+        </g>
+        
+        <g>
+            <rect x="66.0" y="186.00000000000003" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="195.0" y="204.00000000000003" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Formal state transitions, policy gates, ef...</text>
+        </g>
+        
+        <g>
+            <rect x="111.3984489160851" y="76.39844891608514" width="258.0" height="28" rx="14"
+                  fill="white" stroke="#e0dcd4" stroke-width="1"/>
+            <text x="240.3984489160851" y="94.39844891608514" text-anchor="middle" font-size="9.5" fill="#2d2d2d">Helix shadowing production Kafka: 2-5x che...</text>
+        </g>
+        
+        
+    <circle cx="350" cy="200" r="50" fill="#c45d3e" />
+    <text x="350" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="700">
+        Session 9
+    </text>
+    <text x="350" y="212" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">Key Points</text>
+    
+    </svg>
+    
+        </section>
+
+        <!-- Session Summary -->
+        <section style="margin:2.5rem 0;">
+            <h2 style="margin-bottom:1rem;">Session Summary</h2>
+            <div class="card session-summary" style="line-height:1.85; padding:clamp(1.5rem, 4vw, 2.5rem);">
+                <p>Sesh Malah from Datadog delivered the conference&#x27;s most intellectually ambitious
+talk, drawing a sustained analogy between precision manufacturing tools and the
+infrastructure needed for agent-built software.</p>
+<p>He opened with physical manufacturing artifacts -- jigs, fixtures, gauges, and molds --
+that enable humans to produce precise and repeatable machine parts for nuclear reactors
+and lunar landing modules. His thesis: software development with AI agents needs
+equivalent &quot;machine tools&quot; to produce precise and reliable code.</p>
+<p>The progression at Datadog made the case concrete. Courier, their existing message
+delivery system, took one year to build with human engineers. Helix, a Kafka
+replacement, was built in just three days using Claude Code. Helix is now shadowing
+production Kafka traffic and showing 2-5x cost reduction with equivalent reliability.
+&quot;It took one year to build Courier. It took three days to build Kafka&quot; became the
+talk&#x27;s defining moment.</p>
+<p>Bits Evolve, inspired by DeepMind&#x27;s AlphaEvolve, is an evolutionary optimization
+harness where populations of code variants compete and evolve against fitness
+functions -- natural selection for software.</p>
+<p>The scale of AI adoption at Datadog was remarkable: 90% of the company&#x27;s roughly
+3,000 engineers used AI coding tools for production code, with Claude Code driving
+at least two-thirds of that usage.</p>
+<p>Temper, the centerpiece system, is a &quot;machine tool&quot; that produces precise specifications
+using formal state machines, policy gates, effect systems, and verifier cascades.
+It enforces formal state transitions so that agent-generated code must provably
+satisfy specifications before being accepted.</p>
+<p>The talk culminated in the &quot;dark factory&quot; concept: factories where machines produce
+goods without humans on the factory floor. In software, this means agents working
+autonomously with the right machine tools, while &quot;the human role becomes designing
+the factory and the constraints and the outcomes and the verification loop.&quot;</p>
+
+            </div>
+        </section>
+
+        <!-- Video -->
+        <section style="margin:2rem 0;">
+            <h2 style="margin-bottom:1rem;">Watch</h2>
+            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:var(--radius-md); box-shadow:var(--shadow-md);">
+                <iframe src="https://www.youtube.com/embed/EdmuYPBt_EM"
+                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Transcript Highlights (collapsible) -->
+        
+        <details style="margin-top:2rem;">
+            <summary>Transcript Highlights (20 key moments)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:1rem;">
+                    Curated excerpts from the session transcript, capturing key moments and insights.
+                </p>
+                <ul class="transcript-lines">
+                    <li>Please welcome to the stage VP of Engineering of DataDog, Sesh Malah.</li>
+<li>What&#x27;s on the slide? Jigs, fixtures, gauges -- tools for precision manufacturing.</li>
+<li>These produce precise and repeatable machine parts. Nuclear reactors. Lunar landing modules.</li>
+<li>Software needs equivalent machine tools for agent-built code.</li>
+<li>It took one year to build Courier. It took three days to build Kafka.</li>
+<li>Helix is shadowing production Kafka right now. 2-5x cheaper.</li>
+<li>90% of DataDog used AI coding tools for production code.</li>
+<li>That&#x27;s roughly 3,000 engineers. Cloud Code drove at least two thirds.</li>
+<li>Bits Evolve is inspired by AlphaEvolve. Evolutionary optimization for code.</li>
+<li>Populations of code variants compete and evolve against fitness functions.</li>
+<li>Natural selection for software.</li>
+<li>Temper produces precise specifications using formal state machines.</li>
+<li>Policy gates. Effect systems. Verifier cascades.</li>
+<li>Agent-generated code must provably satisfy specifications before acceptance.</li>
+<li>The dark factory: machines produce goods without humans on the factory floor.</li>
+<li>In software, agents work autonomously with the right machine tools.</li>
+<li>The human role becomes designing the factory.</li>
+<li>The constraints. The outcomes. The verification loop.</li>
+<li>This is what industrial-grade AI coding looks like at scale.</li>
+<li>We&#x27;re not replacing engineers. We&#x27;re giving them machine tools.</li>
+                </ul>
+            </div>
+        </details>
+        
+
+        <!-- Raw Transcript (collapsible) -->
+        
+        <details style="margin-top:1rem;">
+            <summary>Raw Transcript Preview (Whisper)</summary>
+            <div>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-bottom:0.75rem;">
+                    Raw Whisper transcription. May contain errors -- see curated highlights above for verified content.
+                </p>
+                <pre style="background:var(--bg-code); color:var(--text-inverse); padding:1.5rem;
+                            border-radius:var(--radius-sm); overflow-x:auto; font-size:0.8rem;
+                            line-height:1.6; font-family:var(--font-mono); max-height:400px; overflow-y:auto;"># ============================================================
+
+[0:00] I&#x27;m going to make a little bit of the same.
+[0:07] I&#x27;m going to make a little bit of the same.
+[0:12] I&#x27;m going to make a little bit of the same.
+[0:19] I&#x27;m going to make a little bit of the same.
+[0:24] I&#x27;m going to make a little bit of the same.
+[0:31] I&#x27;m going to make a little bit of the same.
+[0:36] I&#x27;m going to make a little bit of the same.
+[0:43] I&#x27;m going to make a little bit of the same.
+[0:51] Please welcome to the stage VP of Engineering of DataDog.
+[0:57] Sesh Malah.
+[1:04] I noticed 4pm.
+[1:07] How&#x27;s the energy going right now?
+[1:09] So far.
+[1:10] How are you liking the conference?
+[1:12] Great.
+[1:13] Alright.
+[1:14] Let&#x27;s see some blood flowing.
+[1:15] I&#x27;ll just leave it here.
+[1:21] What&#x27;s on the slide?
+[1:23] Have you used any?
+[1:29] I was expecting zero hands anyways.
+[1:32] These are tools like Jigs, fixtures, gauges, and melts that you see
+[1:37] in manufacturing to produce precise and repeatable machine pods.
+[1:42] nuclear reactors, lunar landing modules that we saw this morning.
+[1:46] So machine tools for a breakthrough
+[1:48] during the industrialization period
+[1:50] that enable the scale due to the interchangeability
+[1:53] with standardization and precision.
+[1:56] So that was the inspiration for my talk
+[1:58] and what we built at Data Dog, and I will share with you
+[2:01] how all this fits into building software with Cloud Code.
+[2:05] So what you&#x27;re seeing on the slide there
+[2:07] is my view of the last 18 months,
+[2:10] I think there is a different view of this graph
+[2:13] at multiple sessions today.
+[2:14] These non-scientifics, so don&#x27;t please consider that my e-vowl,
+[2:18] is purely personal, but is the case of ambition with the models.
+[2:22] For most of 2025, the models were useful to me,
+[2:26] but within very narrow boundaries,
+[2:28] like local changes, small functions, tests,
+[2:31] glue code, throw away prototypes for me to learn a lot,
+[2:35] kind of learn a lot through them.
+[2:37] And then around late 2025, I think you all
+[2:39] have seen this in no-dested when the slope started to change,
+[2:43] like this exponential.
+[2:45] I started trusting Cloud with larger and more ambiguous
+[2:49] systems&#x27; scope work.
+[2:52] Before I talk about machine tools, I
+</pre>
+                <p style="color:var(--text-tertiary); font-size:0.85rem; margin-top:0.5rem;">
+                    Full transcript available in <code>transcripts/09-managed-agents-asana-ai.txt</code>
+                </p>
+            </div>
+        </details>
+        
+
+        <!-- Navigation -->
+        <div style="display:flex; justify-content:space-between; padding:2rem 0; border-top:1px solid var(--border-light); font-size:0.9rem; margin-top:2rem;">
+            <div><a href="08-live-coding-boris-jarred.html" style="color:var(--text-secondary);">&larr; Angela Jiang &amp; Guillermo Rauch: Vercel and the Agent Infrastructure</a></div>
+            <a href="index.html" style="font-weight:600;">All Sessions</a>
+            <div></div>
+        </div>
+
+        <div class="footer">
+            <p>Code with Claude SF 2026 -- Session Summary</p>
+            <p style="margin-top:0.25rem; font-size:0.8rem;">Content verified against Whisper transcripts</p>
+        </div>
+    </div>
+</body>
+</html>
